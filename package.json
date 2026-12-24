@@ -1,0 +1,60 @@
+{
+  "name": "marcha",
+  "productName": "Marcha",
+  "version": "1.0.0",
+  "description": "Editor de redes, horários e gráficos de marchas de comboios",
+  "author": "João Ferreira",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "site": "node desktop/site.js",
+    "instalador": "electron-builder --publish never",
+    "test": "node desktop/testa.js && node testes/testa.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "pt.marcha.editor",
+    "directories": {
+      "buildResources": "desktop",
+      "output": "instaladores"
+    },
+    "files": [
+      "desktop/main.js",
+      "desktop/preload.js",
+      "desktop/icon.png",
+      "docs/**"
+    ],
+    "artifactName": "Marcha-${os}.${ext}",
+    "fileAssociations": [
+      {
+        "ext": "fpl",
+        "name": "Projeto de horários",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "language": "2070"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "toolsets": {
+      "winCodeSign": "1.1.0"
+    },
+    "publish": null
+  }
+}

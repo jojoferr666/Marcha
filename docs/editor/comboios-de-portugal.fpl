@@ -1,0 +1,1488 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<jTrainGraph_timetable version="101" fpl-vroutes="1,85;575,590;92,105;106,92;105,92;90,3;1,168" d="1111111" sHor="false" sKm="false" tMin="00:00" tMax="02:00" fpl-sw="1" hpH="600.0" fpl-tw="2" shV="2" fpl-dnt="false">
+<stations>
+<sta name="Lisboa-Santa Apolónia" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:0;27:0" fpl-pos="1159;498" fpl-id="1" fpl-rt="0,27" />
+<sta name="Braço de Prata" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:3.992;1:10.5" fpl-pos="1216;401" fpl-id="2" fpl-rt="0,1" />
+<sta name="Lisboa-Gare do Oriente" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:6.4880" fpl-pos="1227;342" fpl-id="3" fpl-rt="0" />
+<sta name="Moscavide" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:7.644" fpl-pos="1226;310" fpl-id="4" fpl-rt="0" />
+<sta name="Sacavém" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:9.625" fpl-pos="1225;258" fpl-id="5" fpl-rt="0" />
+<sta name="Bobadela" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:11.013" fpl-pos="1240;222" fpl-id="6" fpl-rt="0" />
+<sta name="Santa Iria" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:14.904" fpl-pos="1283;121" fpl-id="7" fpl-rt="0" />
+<sta name="Póvoa" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:17.470" fpl-pos="1331;65" fpl-id="8" fpl-rt="0" />
+<sta name="Alverca" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:21.810" fpl-pos="1421;-27" fpl-id="9" fpl-rt="0" />
+<sta name="Alhandra" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:26.014" fpl-pos="1489;-128" fpl-id="10" fpl-rt="0" />
+<sta name="Vila Franca de Xira" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:30.164" fpl-pos="1566;-225" fpl-id="11" fpl-rt="0" />
+<sta name="Castanheira do Ribatejo" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:34.234" fpl-pos="1627;-323" fpl-id="12" fpl-rt="0" />
+<sta name="Carregado" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:36.45" fpl-pos="1662;-373" fpl-id="13" fpl-rt="0" />
+<sta name="Vila Nova da Rainha" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:40.553" fpl-pos="1740;-467" fpl-id="14" fpl-rt="0" />
+<sta name="Espadanal da Azambuja" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:43.196" fpl-pos="1814;-509" fpl-id="15" fpl-rt="0" />
+<sta name="Azambuja" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:46.945" fpl-pos="1924;-563" fpl-id="16" fpl-rt="0" />
+<sta name="Reguengo-Pontével" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:54.292" fpl-pos="2143;-656" fpl-id="17" fpl-rt="0" />
+<sta name="Setil" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:56.400" fpl-pos="2190;-698" fpl-id="18" fpl-rt="0" />
+<sta name="Santana-Cartaxo" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:60.300" fpl-pos="2247;-790" fpl-id="19" fpl-rt="0" />
+<sta name="Vale de Santarém" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:66.291" fpl-pos="2353;-923" fpl-id="20" fpl-rt="0" />
+<sta name="Santarém" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:74.400" fpl-pos="2498;-1085" fpl-id="21" fpl-rt="0" />
+<sta name="Vale de Figueira" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:83.826" fpl-pos="2634;-1298" fpl-id="22" fpl-rt="0" />
+<sta name="Mato de Miranda" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:93.654" fpl-pos="2861;-1463" fpl-id="23" fpl-rt="0" />
+<sta name="Riachos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:102.095" fpl-pos="3011;-1655" fpl-id="24" fpl-rt="0" />
+<sta name="Entroncamento" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:106.302;6:106.302" fpl-pos="3103;-1742" fpl-id="25" fpl-rt="0,6" />
+<sta name="Lamarosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:114.413;5:0" fpl-pos="3116;-1945" fpl-id="26" fpl-rt="0,5" />
+<sta name="Paialvo" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:120.678" fpl-pos="3103;-2096" fpl-id="27" fpl-rt="0" />
+<sta name="Fungalvaz" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:125.240" fpl-pos="3039;-2206" fpl-id="28" fpl-rt="0" />
+<sta name="Chão de Maçãs-Fátima" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:129.563" fpl-pos="3043;-2318" fpl-id="29" fpl-rt="0" />
+<sta name="Ourém" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:132.514" fpl-pos="3000;-2392" fpl-id="30" fpl-rt="0" />
+<sta name="Caxarias" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:139.011" fpl-pos="2889;-2500" fpl-id="31" fpl-rt="0" />
+<sta name="Albergaria dos Doze" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:149.293" fpl-pos="2757;-2739" fpl-id="32" fpl-rt="0" />
+<sta name="Litém" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:155.616" fpl-pos="2743;-2871" fpl-id="33" fpl-rt="0" />
+<sta name="Vermoil" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:161.232" fpl-pos="2568;-2910" fpl-id="34" fpl-rt="0" />
+<sta name="Pombal" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:169.604" fpl-pos="2633;-3108" fpl-id="35" fpl-rt="0" />
+<sta name="Pelariga" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:175.316" fpl-pos="2624;-3261" fpl-id="36" fpl-rt="0" />
+<sta name="Simões" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:180.137" fpl-pos="2624;-3390" fpl-id="37" fpl-rt="0" />
+<sta name="Soure" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:185.347" fpl-pos="2605;-3522" fpl-id="38" fpl-rt="0" />
+<sta name="Vila Nova de Anços" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:191.365" fpl-pos="2611;-3679" fpl-id="39" fpl-rt="0" />
+<sta name="Granja do Ulmeiro-Alfarelos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:198.339;4:221.380" fpl-pos="2620;-3852" fpl-id="40" fpl-rt="0,4" />
+<sta name="Formoselha" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:201.211" fpl-pos="2702;-3895" fpl-id="41" fpl-rt="0" />
+<sta name="Pereira" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:203.318" fpl-pos="2769;-3917" fpl-id="42" fpl-rt="0" />
+<sta name="Ameal" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:206.916" fpl-pos="2893;-3935" fpl-id="43" fpl-rt="0" />
+<sta name="Vila Pouca do Campo" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:208.544" fpl-pos="2949;-3936" fpl-id="44" fpl-rt="0" />
+<sta name="Taveiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:211.159" fpl-pos="3023;-3975" fpl-id="45" fpl-rt="0" />
+<sta name="Casais" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:212.562" fpl-pos="3073;-3972" fpl-id="46" fpl-rt="0" />
+<sta name="Espadaneira" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:213.800" fpl-pos="3112;-3985" fpl-id="47" fpl-rt="0" />
+<sta name="Bencanta" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:215.201" fpl-pos="3156;-4001" fpl-id="48" fpl-rt="0" />
+<sta name="Coimbra-B" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:217.294" fpl-pos="3202;-4034" fpl-id="49" fpl-rt="0" />
+<sta name="Adémia" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:220.490" fpl-pos="3173;-4111" fpl-id="50" fpl-rt="0" />
+<sta name="Souselas" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:224.971" fpl-pos="3247;-4216" fpl-id="51" fpl-rt="0" />
+<sta name="Vilela-Fornos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:222.097" fpl-pos="3200;-4148" fpl-id="52" fpl-rt="0" />
+<sta name="Pampilhosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:231.303;8:50.426" fpl-pos="3230;-4373" fpl-id="53" fpl-rt="0,8" />
+<sta name="Mealhada" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:236.086" fpl-pos="3163;-4483" fpl-id="54" fpl-rt="0" />
+<sta name="Aguim" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:240.653" fpl-pos="3154;-4603" fpl-id="55" fpl-rt="0" />
+<sta name="Curia" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:241.652" fpl-pos="3156;-4631" fpl-id="56" fpl-rt="0" />
+<sta name="Mogofores" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:244.643" fpl-pos="3145;-4710" fpl-id="57" fpl-rt="0" />
+<sta name="Paraimo-Sangalhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:248.482" fpl-pos="3084;-4801" fpl-id="58" fpl-rt="0" />
+<sta name="Oliveira do Bairro" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:252.240" fpl-pos="3028;-4888" fpl-id="59" fpl-rt="0" />
+<sta name="Oiã" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:258.046" fpl-pos="2874;-4988" fpl-id="60" fpl-rt="0" />
+<sta name="Quintãs" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:266.008" fpl-pos="2716;-5131" fpl-id="61" fpl-rt="0" />
+<sta name="Aveiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:272.676;16:37.7" fpl-pos="2602;-5288" fpl-id="62" fpl-rt="0,16" />
+<sta name="Cacia" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:278.718" fpl-pos="2729;-5412" fpl-id="63" fpl-rt="0" />
+<sta name="Canelas" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:283.383" fpl-pos="2832;-5507" fpl-id="64" fpl-rt="0" />
+<sta name="Salreu" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:284.815" fpl-pos="2829;-5545" fpl-id="65" fpl-rt="0" />
+<sta name="Estarreja" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:287.421" fpl-pos="2798;-5611" fpl-id="66" fpl-rt="0" />
+<sta name="Avanca" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:293.759" fpl-pos="2768;-5782" fpl-id="67" fpl-rt="0" />
+<sta name="Válega" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:296.973" fpl-pos="2720;-5860" fpl-id="68" fpl-rt="0" />
+<sta name="Ovar" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:300.776" fpl-pos="2674;-5950" fpl-id="69" fpl-rt="0" />
+<sta name="Carvalheira-Maceda" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:307.544" fpl-pos="2646;-6132" fpl-id="70" fpl-rt="0" />
+<sta name="Cortegaça" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:309.376" fpl-pos="2633;-6179" fpl-id="71" fpl-rt="0" />
+<sta name="Esmoriz" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:311.900" fpl-pos="2618;-6246" fpl-id="72" fpl-rt="0" />
+<sta name="Paramos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:313.313" fpl-pos="2613;-6284" fpl-id="73" fpl-rt="0" />
+<sta name="Silvalde" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:314.992" fpl-pos="2602;-6329" fpl-id="74" fpl-rt="0" />
+<sta name="Espinho" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:316.792;15:0" fpl-pos="2591;-6376" fpl-id="75" fpl-rt="0,15" />
+<sta name="Granja" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:320.394" fpl-pos="2573;-6437" fpl-id="76" fpl-rt="0" />
+<sta name="Aguda" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:321.808" fpl-pos="2570;-6509" fpl-id="77" fpl-rt="0" />
+<sta name="Miramar" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:323.815" fpl-pos="2574;-6558" fpl-id="78" fpl-rt="0" />
+<sta name="Francelos" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:325.365" fpl-pos="2581;-6602" fpl-id="79" fpl-rt="0" />
+<sta name="Valdares" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:327.800" fpl-pos="2627;-6653" fpl-id="80" fpl-rt="0" />
+<sta name="Madalena" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:329.319" fpl-pos="2611;-6692" fpl-id="81" fpl-rt="0" />
+<sta name="Coimbrões" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:330.943" fpl-pos="2622;-6730" fpl-id="82" fpl-rt="0" />
+<sta name="Vila Nova de Gaia - Devesas" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:332.239" fpl-pos="2664;-6747" fpl-id="83" fpl-rt="0" />
+<sta name="General Torres" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:333.342" fpl-pos="2698;-6758" fpl-id="84" fpl-rt="0" />
+<sta name="Porto-Campanhã" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:336.079;9:0;10:0" fpl-pos="2769;-6807" fpl-id="85" fpl-rt="0,9,10" />
+<sta name="Marvila" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="86" fpl-rt="1" km="1:9.684" fpl-pos="1196;423" />
+<sta name="Roma-Areeiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:7.014" fpl-pos="1117;405" fpl-id="87" fpl-rt="1" />
+<sta name="Entrecampos" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:5.930" fpl-pos="1078;405" fpl-id="88" fpl-rt="1" />
+<sta name="Sete Rios" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:4.050;26:3.081" fpl-pos="1024;422" fpl-id="89" fpl-rt="1,26" />
+<sta name="Alcântara-Terra" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:0;22:0" fpl-pos="1013;518" fpl-id="90" fpl-rt="1,22" />
+<sta name="Campolide" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:3.027;2:3.100;19:0" fpl-pos="1020;447" fpl-id="91" fpl-rt="1,2,19" />
+<sta name="Lisboa-Rossio" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="92" fpl-rt="2" km="2:0" fpl-pos="1099;499" />
+<sta name="Benfica" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:6.275;26:0" fpl-pos="924;407" fpl-id="93" fpl-rt="2,26" />
+<sta name="Santa Cruz-Damaia" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:7.468" fpl-pos="884;402" fpl-id="94" fpl-rt="2" />
+<sta name="Reboleira" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:8.400" fpl-pos="855;391" fpl-id="95" fpl-rt="2" />
+<sta name="Amadora" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:10.010" fpl-pos="817;363" fpl-id="96" fpl-rt="2" />
+<sta name="Queluz-Belas" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:12.054" fpl-pos="753;366" fpl-id="97" fpl-rt="2" />
+<sta name="Monte Abraão" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:12.975" fpl-pos="728;376" fpl-id="98" fpl-rt="2" />
+<sta name="Massamá-Barcarena" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:15.110" fpl-pos="672;388" fpl-id="99" fpl-rt="2" />
+<sta name="Agualva-Cacém" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:17.343;3:17.343" fpl-pos="629;343" fpl-id="100" fpl-rt="2,3" />
+<sta name="Rio de Mouro" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:20.740" fpl-pos="561;290" fpl-id="101" fpl-rt="2" />
+<sta name="Mercês" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:21.860" fpl-pos="532;263" fpl-id="102" fpl-rt="2" />
+<sta name="Algueirão" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:23.100" fpl-pos="501;249" fpl-id="103" fpl-rt="2" />
+<sta name="Portela de Sintra" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:26.307" fpl-pos="451;237" fpl-id="104" fpl-rt="2" />
+<sta name="Sintra" fpl-cd="" fpl-tp="" fpl-rq="0" km="2:27.170" fpl-pos="402;249" fpl-id="105" fpl-rt="2" />
+<sta name="Mira Sintra-Meleças" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="106" fpl-rt="3" km="3:20.320" fpl-pos="586;274" />
+<sta name="Telhal" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:22.932" fpl-pos="616;215" fpl-id="107" fpl-rt="3" />
+<sta name="Sabugo" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:25.377" fpl-pos="624;151" fpl-id="108" fpl-rt="3" />
+<sta name="Pedra Furada" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:29.931" fpl-pos="638;31" fpl-id="109" fpl-rt="3" />
+<sta name="Mafra" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:33.212" fpl-pos="650;-50" fpl-id="110" fpl-rt="3" />
+<sta name="Alcainça-Moinhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:35.574" fpl-pos="675;-106" fpl-id="111" fpl-rt="3" />
+<sta name="Malveira" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:38.367" fpl-pos="750;-143" fpl-id="112" fpl-rt="3" />
+<sta name="Jerumelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:41.650" fpl-pos="824;-207" fpl-id="113" fpl-rt="3" />
+<sta name="Sapataria" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:45.797" fpl-pos="926;-264" fpl-id="114" fpl-rt="3" />
+<sta name="Pero Negro" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:48.213" fpl-pos="932;-323" fpl-id="115" fpl-rt="3" />
+<sta name="Zibreira" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:50.550" fpl-pos="974;-377" fpl-id="116" fpl-rt="3" />
+<sta name="Feliteira" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:52.509" fpl-pos="986;-425" fpl-id="117" fpl-rt="3" />
+<sta name="Dois Portos" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:55.018" fpl-pos="970;-485" fpl-id="118" fpl-rt="3" />
+<sta name="Runa" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:59.310" fpl-pos="894;-576" fpl-id="119" fpl-rt="3" />
+<sta name="Conceição" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:57.210" fpl-pos="936;-523" fpl-id="120" fpl-rt="3" />
+<sta name="Macheia" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:61.900" fpl-pos="837;-606" fpl-id="121" fpl-rt="3" />
+<sta name="Torres Vedras" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:64.157" fpl-pos="761;-636" fpl-id="122" fpl-rt="3" />
+<sta name="Ramalhal" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:71.236" fpl-pos="876;-776" fpl-id="123" fpl-rt="3" />
+<sta name="Outeiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:78.166" fpl-pos="993;-931" fpl-id="124" fpl-rt="3" />
+<sta name="Camarão" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:82.840" fpl-pos="1026;-1040" fpl-id="125" fpl-rt="3" />
+<sta name="Bombarral" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:87.260" fpl-pos="1064;-1153" fpl-id="126" fpl-rt="3" />
+<sta name="Paúl" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:90.810" fpl-pos="1040;-1214" fpl-id="127" fpl-rt="3" />
+<sta name="São Mamede" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:94.367" fpl-pos="1016;-1305" fpl-id="128" fpl-rt="3" />
+<sta name="Dagorda-Peniche" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:97.033" fpl-pos="1007;-1391" fpl-id="129" fpl-rt="3" />
+<sta name="Óbidos" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:99.597" fpl-pos="1047;-1452" fpl-id="130" fpl-rt="3" />
+<sta name="Caldas da Rainha" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:105.014" fpl-pos="1103;-1578" fpl-id="131" fpl-rt="3" />
+<sta name="Campo-Serra" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:108.360" fpl-pos="1074;-1664" fpl-id="132" fpl-rt="3" />
+<sta name="Bouro" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:112.249" fpl-pos="1071;-1768" fpl-id="133" fpl-rt="3" />
+<sta name="Salir do Porto" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:114.770" fpl-pos="1082;-1835" fpl-id="134" fpl-rt="3" />
+<sta name="São Martinho do Porto" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:117.080" fpl-pos="1125;-1881" fpl-id="135" fpl-rt="3" />
+<sta name="Famalicão da Nazaré" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:122.084" fpl-pos="1267;-1952" fpl-id="136" fpl-rt="3" />
+<sta name="Cela" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:125.735" fpl-pos="1359;-2018" fpl-id="137" fpl-rt="3" />
+<sta name="Valado" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:130.617" fpl-pos="1471;-2111" fpl-id="138" fpl-rt="3" />
+<sta name="Fanhais" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:135.755" fpl-pos="1526;-2234" fpl-id="139" fpl-rt="3" />
+<sta name="Pataias" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:139.495" fpl-pos="1569;-2324" fpl-id="140" fpl-rt="3" />
+<sta name="Martingança" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:144.696" fpl-pos="1686;-2419" fpl-id="141" fpl-rt="3" />
+<sta name="Leiria" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:160.692" fpl-pos="2040;-2627" fpl-id="142" fpl-rt="3" />
+<sta name="Regueira de Pontes" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:165.355" fpl-pos="2013;-2750" fpl-id="143" fpl-rt="3" />
+<sta name="Monte Real" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:172.625" fpl-pos="1981;-2925" fpl-id="144" fpl-rt="3" />
+<sta name="Monte Redondo" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:177.782" fpl-pos="2021;-3058" fpl-id="145" fpl-rt="3" />
+<sta name="Guia" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:184.107" fpl-pos="2119;-3202" fpl-id="146" fpl-rt="3" />
+<sta name="Marinha Grande" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:150.666" fpl-pos="1744;-2567" fpl-id="147" fpl-rt="3" />
+<sta name="Carriço" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:187.889" fpl-pos="2091;-3297" fpl-id="148" fpl-rt="3" />
+<sta name="Louriçal" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:191.918" fpl-pos="2078;-3406" fpl-id="149" fpl-rt="3" />
+<sta name="Seiça" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:196.923" fpl-pos="2132;-3481" fpl-id="150" fpl-rt="3" />
+<sta name="Telhada" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:199.415" fpl-pos="2225;-3545" fpl-id="151" fpl-rt="3" />
+<sta name="Bicanho" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:202.663" fpl-pos="2267;-3598" fpl-id="152" fpl-rt="3" />
+<sta name="Amieira" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:204.887" fpl-pos="2280;-3693" fpl-id="153" fpl-rt="3" />
+<sta name="Bifurcação de Lares" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:207.247;4:207.247" fpl-pos="2233;-3723" fpl-id="154" fpl-rt="3,4" />
+<sta name="Lares" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:209.416" fpl-pos="2146;-3762" fpl-id="155" fpl-rt="3" />
+<sta name="Fontela" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:212.094" fpl-pos="2089;-3786" fpl-id="156" fpl-rt="3" />
+<sta name="Fontela-A" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:213.179" fpl-pos="2035;-3799" fpl-id="157" fpl-rt="3" />
+<sta name="Figueira da Foz" fpl-cd="" fpl-tp="" fpl-rq="0" km="3:215.185" fpl-pos="1984;-3803" fpl-id="158" fpl-rt="3" />
+<sta name="Reveles" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="159" fpl-rt="4" km="4:208.982" fpl-pos="2288;-3750" />
+<sta name="Verride" fpl-cd="" fpl-tp="" fpl-rq="0" km="4:213.835" fpl-pos="2414;-3776" fpl-id="160" fpl-rt="4" />
+<sta name="Marujal" fpl-cd="" fpl-tp="" fpl-rq="0" km="4:216.259" fpl-pos="2495;-3779" fpl-id="161" fpl-rt="4" />
+<sta name="Montemor" fpl-cd="" fpl-tp="" fpl-rq="0" km="4:219.569" fpl-pos="2562;-3838" fpl-id="162" fpl-rt="4" />
+<sta name="Soudos-Vila Nova" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="163" fpl-rt="5" km="5:1.3" fpl-pos="3126;-1980" />
+<sta name="Carrascal-Delongo" fpl-cd="" fpl-tp="" fpl-rq="0" km="5:2.4" fpl-pos="3159;-2002" fpl-id="164" fpl-rt="5" />
+<sta name="Curvaceiras" fpl-cd="" fpl-tp="" fpl-rq="0" km="5:5.7" fpl-pos="3235;-2001" fpl-id="165" fpl-rt="5" />
+<sta name="Santa Cita" fpl-cd="" fpl-tp="" fpl-rq="0" km="5:9.1" fpl-pos="3331;-2008" fpl-id="166" fpl-rt="5" />
+<sta name="Carvalhos de Figueiredo" fpl-cd="" fpl-tp="" fpl-rq="0" km="5:11.2" fpl-pos="3338;-2071" fpl-id="167" fpl-rt="5" />
+<sta name="Tomar" fpl-cd="" fpl-tp="" fpl-rq="0" km="5:14.8" fpl-pos="3291;-2147" fpl-id="168" fpl-rt="5" />
+<sta name="Atalaia" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="169" fpl-rt="6" km="6:108.580" fpl-pos="3140;-1748" />
+<sta name="Moita do Norte" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:109.200" fpl-pos="3182;-1750" fpl-id="170" fpl-rt="6" />
+<sta name="Barquinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:110.098" fpl-pos="3218;-1743" fpl-id="171" fpl-rt="6" />
+<sta name="Tancos" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:113.748" fpl-pos="3338;-1741" fpl-id="172" fpl-rt="6" />
+<sta name="Almourol" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:115.678" fpl-pos="3402;-1744" fpl-id="173" fpl-rt="6" />
+<sta name="Praia do Ribatejo" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:118.224" fpl-pos="3481;-1759" fpl-id="174" fpl-rt="6" />
+<sta name="Santa Margarida" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:124.046" fpl-pos="3604;-1759" fpl-id="175" fpl-rt="6" />
+<sta name="Tramagal" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:129.502" fpl-pos="3779;-1739" fpl-id="176" fpl-rt="6" />
+<sta name="Abrantes" fpl-cd="" fpl-tp="" fpl-rq="0" km="6:134.919;7:0" fpl-pos="3940;-1679" fpl-id="177" fpl-rt="6,7" />
+<sta name="Alferrarede" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="178" fpl-rt="7" km="7:5.577" fpl-pos="3965;-1779" />
+<sta name="Mouriscas-A" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:15.325" fpl-pos="4267;-1761" fpl-id="179" fpl-rt="7" />
+<sta name="Alvega-Ortiga" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:19.004" fpl-pos="4391;-1774" fpl-id="180" fpl-rt="7" />
+<sta name="Barragem de Belver" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:23.537" fpl-pos="4520;-1803" fpl-id="181" fpl-rt="7" />
+<sta name="Belver" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:27.512" fpl-pos="4650;-1834" fpl-id="182" fpl-rt="7" />
+<sta name="Barca da Amieira" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:40.994" fpl-pos="5019;-1926" fpl-id="183" fpl-rt="7" />
+<sta name="Fratel" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:56.796" fpl-pos="5376;-2201" fpl-id="184" fpl-rt="7" />
+<sta name="Ródão" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:63.548" fpl-pos="5506;-2324" fpl-id="185" fpl-rt="7" />
+<sta name="Tojeirinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:72.100" fpl-pos="5479;-2508" fpl-id="186" fpl-rt="7" />
+<sta name="Sarnadas" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:79.931" fpl-pos="5653;-2627" fpl-id="187" fpl-rt="7" />
+<sta name="Retaxo" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:83.106" fpl-pos="5750;-2666" fpl-id="188" fpl-rt="7" />
+<sta name="Benquerenças" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:86.506" fpl-pos="5837;-2722" fpl-id="189" fpl-rt="7" />
+<sta name="Castelo Branco" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:93.759" fpl-pos="6052;-2812" fpl-id="190" fpl-rt="7" />
+<sta name="Alcains" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:106.874" fpl-pos="6215;-3114" fpl-id="191" fpl-rt="7" />
+<sta name="Lardosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:114.585" fpl-pos="6202;-3323" fpl-id="192" fpl-rt="7" />
+<sta name="Soalheira" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:119.241" fpl-pos="6158;-3438" fpl-id="193" fpl-rt="7" />
+<sta name="Castelo Novo" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:124.343" fpl-pos="6141;-3550" fpl-id="194" fpl-rt="7" />
+<sta name="Alpedrinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:128.624" fpl-pos="6139;-3643" fpl-id="195" fpl-rt="7" />
+<sta name="Vale de Prazeres" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:132.600" fpl-pos="6253;-3702" fpl-id="196" fpl-rt="7" />
+<sta name="Fatela-Penamacor" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:138.878" fpl-pos="6293;-3805" fpl-id="197" fpl-rt="7" />
+<sta name="Alcaíde" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:142.779" fpl-pos="6208;-3798" fpl-id="198" fpl-rt="7" />
+<sta name="Donas" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:144.930" fpl-pos="6121;-3736" fpl-id="199" fpl-rt="7" />
+<sta name="Fundão" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:147.348" fpl-pos="6036;-3778" fpl-id="200" fpl-rt="7" />
+<sta name="Alcaria" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:155.318" fpl-pos="5972;-3959" fpl-id="201" fpl-rt="7" />
+<sta name="Tortosendo" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:160.325" fpl-pos="5986;-4073" fpl-id="202" fpl-rt="7" />
+<sta name="Covilhã" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:165.194" fpl-pos="6036;-4189" fpl-id="203" fpl-rt="7" />
+<sta name="Caria" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:178.907" fpl-pos="6413;-4276" fpl-id="204" fpl-rt="7" />
+<sta name="Belmonte-Manteigas" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:183.226" fpl-pos="6516;-4358" fpl-id="205" fpl-rt="7" />
+<sta name="Maçainhas" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:191.393" fpl-pos="6662;-4524" fpl-id="206" fpl-rt="7" />
+<sta name="Benespera" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:197.259" fpl-pos="6719;-4662" fpl-id="207" fpl-rt="7" />
+<sta name="Quinta do Valongo-Vacariça" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="208" fpl-rt="8" km="8:54.052" fpl-pos="3288;-4428" />
+<sta name="Pego" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:56.320" fpl-pos="3355;-4456" fpl-id="209" fpl-rt="8" />
+<sta name="Luso-Buçaco" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:59.220" fpl-pos="3368;-4528" fpl-id="210" fpl-rt="8" />
+<sta name="Trezói" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:63.200" fpl-pos="3502;-4542" fpl-id="211" fpl-rt="8" />
+<sta name="Soito" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:67.407" fpl-pos="3620;-4602" fpl-id="212" fpl-rt="8" />
+<sta name="Monte dos Lobos" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:70.800" fpl-pos="3731;-4582" fpl-id="213" fpl-rt="8" />
+<sta name="Mortágua" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:73.549" fpl-pos="3797;-4532" fpl-id="214" fpl-rt="8" />
+<sta name="Freixo" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:76.019" fpl-pos="3893;-4522" fpl-id="215" fpl-rt="8" />
+<sta name="Breda" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:82.009" fpl-pos="4043;-4522" fpl-id="216" fpl-rt="8" />
+<sta name="Santa Comba Dão" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:85.474;17:0" fpl-pos="4151;-4527" fpl-id="217" fpl-rt="8,17" />
+<sta name="Castelejo" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:89.830" fpl-pos="4271;-4582" fpl-id="218" fpl-rt="8" />
+<sta name="Papízios" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:93.629" fpl-pos="4386;-4614" fpl-id="219" fpl-rt="8" />
+<sta name="Póvoa da Arenosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:95.6" fpl-pos="4438;-4629" fpl-id="220" fpl-rt="8" />
+<sta name="Carregal do Sal" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:97.960" fpl-pos="4501;-4657" fpl-id="221" fpl-rt="8" />
+<sta name="Alvarelhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:99.7" fpl-pos="4567;-4679" fpl-id="222" fpl-rt="8" />
+<sta name="Oliveirinhas-Cabanas" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:102.368" fpl-pos="4646;-4709" fpl-id="223" fpl-rt="8" />
+<sta name="Fiais da Telha" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:103.901" fpl-pos="4692;-4737" fpl-id="224" fpl-rt="8" />
+<sta name="Lapa do Lobo" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:107.050" fpl-pos="4758;-4780" fpl-id="225" fpl-rt="8" />
+<sta name="Canas-Felgueiras" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:109.097" fpl-pos="4825;-4821" fpl-id="226" fpl-rt="8" />
+<sta name="Urgeiriça" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:111.900" fpl-pos="4884;-4866" fpl-id="227" fpl-rt="8" />
+<sta name="Folhadal" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:115.453" fpl-pos="4943;-4917" fpl-id="228" fpl-rt="8" />
+<sta name="Nelas" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:117.212" fpl-pos="4975;-4948" fpl-id="229" fpl-rt="8" />
+<sta name="Vilar Seco" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:120" fpl-pos="5035;-5003" fpl-id="230" fpl-rt="8" />
+<sta name="Moimenta-Alcafache" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:123.870" fpl-pos="5095;-5081" fpl-id="231" fpl-rt="8" />
+<sta name="Mangualde" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:128.509" fpl-pos="5241;-5116" fpl-id="232" fpl-rt="8" />
+<sta name="Contenças" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:133.799" fpl-pos="5377;-5058" fpl-id="233" fpl-rt="8" />
+<sta name="Abrunhosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:139.888" fpl-pos="5575;-5077" fpl-id="234" fpl-rt="8" />
+<sta name="Gouveia" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:144.208" fpl-pos="5719;-5078" fpl-id="235" fpl-rt="8" />
+<sta name="Fornos de Algodres" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:152.243" fpl-pos="5943;-5189" fpl-id="236" fpl-rt="8" />
+<sta name="Muxagata" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:157.617" fpl-pos="6093;-5240" fpl-id="237" fpl-rt="8" />
+<sta name="Vila Boa do Mondego" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:160.655" fpl-pos="6208;-5254" fpl-id="238" fpl-rt="8" />
+<sta name="Celorico da Beira" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:167.919" fpl-pos="6376;-5353" fpl-id="239" fpl-rt="8" />
+<sta name="Minhocal" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:170.98" fpl-pos="6469;-5373" fpl-id="240" fpl-rt="8" />
+<sta name="Baraçal" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:173.154" fpl-pos="6539;-5389" fpl-id="241" fpl-rt="8" />
+<sta name="Maçal do Chão" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:176.008" fpl-pos="6606;-5442" fpl-id="242" fpl-rt="8" />
+<sta name="Maçal da Ribeira" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:177.89" fpl-pos="6660;-5486" fpl-id="243" fpl-rt="8" />
+<sta name="Vila Franca das Naves" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:181.834" fpl-pos="6751;-5533" fpl-id="244" fpl-rt="8" />
+<sta name="Cerejo" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:184.682" fpl-pos="6823;-5530" fpl-id="245" fpl-rt="8" />
+<sta name="Pinhel" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:187.268" fpl-pos="6819;-5456" fpl-id="246" fpl-rt="8" />
+<sta name="Trajinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:191.670" fpl-pos="6794;-5358" fpl-id="247" fpl-rt="8" />
+<sta name="Sobral" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:199.572" fpl-pos="6787;-5282" fpl-id="248" fpl-rt="8" />
+<sta name="Alvendre" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:202.5" fpl-pos="6798;-5184" fpl-id="249" fpl-rt="8" />
+<sta name="Guarda" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:211.7;8:206.307" fpl-pos="6807;-5011" fpl-id="250" fpl-rt="7,8" />
+<sta name="Sabugal" fpl-cd="" fpl-tp="" fpl-rq="0" km="7:206.709" fpl-pos="6736;-4902" fpl-id="251" fpl-rt="7" />
+<sta name="Gata" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:210.395" fpl-pos="6878;-4921" fpl-id="252" fpl-rt="8" />
+<sta name="Vila Garcia" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:213.516" fpl-pos="6969;-4875" fpl-id="253" fpl-rt="8" />
+<sta name="Vila Fernando" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:216.894" fpl-pos="7080;-4851" fpl-id="254" fpl-rt="8" />
+<sta name="Rochoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:222.008" fpl-pos="7252;-4878" fpl-id="255" fpl-rt="8" />
+<sta name="Cerdeira" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:225.872" fpl-pos="7382;-4892" fpl-id="256" fpl-rt="8" />
+<sta name="Miuzela" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:229.085" fpl-pos="7484;-4916" fpl-id="257" fpl-rt="8" />
+<sta name="Noémi" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:232.712" fpl-pos="7594;-4961" fpl-id="258" fpl-rt="8" />
+<sta name="Castelo Mendo" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:237.275" fpl-pos="7700;-5034" fpl-id="259" fpl-rt="8" />
+<sta name="Malhada Sorda" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:239.606" fpl-pos="7775;-5057" fpl-id="260" fpl-rt="8" />
+<sta name="Freineda" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:244.241" fpl-pos="7811;-5137" fpl-id="261" fpl-rt="8" />
+<sta name="Aldeia" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:246.883" fpl-pos="7867;-5159" fpl-id="262" fpl-rt="8" />
+<sta name="Vilar Formoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="8:251.894" fpl-pos="8032;-5176" fpl-id="263" fpl-rt="8" />
+<sta name="Porto-São Bento" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="264" fpl-rt="9" km="9:2.618" fpl-pos="2696;-6794" />
+<sta name="Contumil" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="265" fpl-rt="10,12" km="10:2.243;12:2.243" fpl-pos="2800;-6864" />
+<sta name="Rio Tinto" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:4.749" fpl-pos="2853;-6912" fpl-id="266" fpl-rt="10" />
+<sta name="Águas Santas" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:6.418" fpl-pos="2854;-6960" fpl-id="267" fpl-rt="10" />
+<sta name="Palmilheira" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:6.620" fpl-pos="2858;-6983" fpl-id="268" fpl-rt="10" />
+<sta name="Ermesinde" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:8.430;14:8.430" fpl-pos="2862;-7008" fpl-id="269" fpl-rt="10,14" />
+<sta name="Travagem" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:9.710" fpl-pos="2869;-7045" fpl-id="270" fpl-rt="10" />
+<sta name="Leandro" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:11.480" fpl-pos="2856;-7088" fpl-id="271" fpl-rt="10" />
+<sta name="São Frutuoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:13.116" fpl-pos="2850;-7133" fpl-id="272" fpl-rt="10" />
+<sta name="São Romão" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:15.425" fpl-pos="2863;-7191" fpl-id="273" fpl-rt="10" />
+<sta name="Portela" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:18.391" fpl-pos="2873;-7264" fpl-id="274" fpl-rt="10" />
+<sta name="Senhora das Dores" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:20.799" fpl-pos="2870;-7332" fpl-id="275" fpl-rt="10" />
+<sta name="Trofa" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:22.445" fpl-pos="2880;-7366" fpl-id="276" fpl-rt="10" />
+<sta name="Lousado" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:26.832;13:25.520" fpl-pos="2945;-7411" fpl-id="277" fpl-rt="10,13" />
+<sta name="Esmeriz" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:28.708" fpl-pos="2944;-7477" fpl-id="278" fpl-rt="10" />
+<sta name="Barrimau" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:30.149" fpl-pos="2945;-7527" fpl-id="279" fpl-rt="10" />
+<sta name="Famalicão" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:32.149" fpl-pos="2936;-7573" fpl-id="280" fpl-rt="10" />
+<sta name="Mouquim" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:34.920" fpl-pos="2958;-7644" fpl-id="281" fpl-rt="10" />
+<sta name="Louro" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:36.751" fpl-pos="2923;-7684" fpl-id="282" fpl-rt="10" />
+<sta name="Nine" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:39.003;11:39.003" fpl-pos="2891;-7721" fpl-id="283" fpl-rt="10,11" />
+<sta name="Carreira" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:43.078" fpl-pos="2832;-7818" fpl-id="284" fpl-rt="10" />
+<sta name="Midões" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:46.046" fpl-pos="2778;-7882" fpl-id="285" fpl-rt="10" />
+<sta name="Barcelos" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:50.2289" fpl-pos="2696;-7969" fpl-id="286" fpl-rt="10" />
+<sta name="Silva" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:54.007" fpl-pos="2652;-8032" fpl-id="287" fpl-rt="10" />
+<sta name="Carapeços" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:57.175" fpl-pos="2626;-8115" fpl-id="288" fpl-rt="10" />
+<sta name="Tamel" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:59.980" fpl-pos="2620;-8184" fpl-id="289" fpl-rt="10" />
+<sta name="Durrães" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:64.974" fpl-pos="2523;-8275" fpl-id="290" fpl-rt="10" />
+<sta name="Barroselas" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:68.137" fpl-pos="2421;-8296" fpl-id="291" fpl-rt="10" />
+<sta name="Senhora das Neves" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:69.807" fpl-pos="2361;-8297" fpl-id="292" fpl-rt="10" />
+<sta name="Alvarães" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:71.139" fpl-pos="2304;-8303" fpl-id="293" fpl-rt="10" />
+<sta name="Darque" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:76.777" fpl-pos="2126;-8410" fpl-id="294" fpl-rt="10" />
+<sta name="Areia-Darque" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:78.300" fpl-pos="2088;-8426" fpl-id="295" fpl-rt="10" />
+<sta name="Viana do Castelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:81.653" fpl-pos="2030;-8443" fpl-id="296" fpl-rt="10" />
+<sta name="Povoença" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:83.5" fpl-pos="1982;-8463" fpl-id="297" fpl-rt="10" />
+<sta name="Areosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:85.649" fpl-pos="1958;-8520" fpl-id="298" fpl-rt="10" />
+<sta name="Troviscoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:87.2" fpl-pos="1943;-8561" fpl-id="299" fpl-rt="10" />
+<sta name="Carreço" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:89.049" fpl-pos="1934;-8609" fpl-id="300" fpl-rt="10" />
+<sta name="Afife" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:91.847" fpl-pos="1939;-8684" fpl-id="301" fpl-rt="10" />
+<sta name="Gelfa" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:94.314" fpl-pos="1930;-8748" fpl-id="302" fpl-rt="10" />
+<sta name="Âncora-Praia" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:96.456" fpl-pos="1937;-8797" fpl-id="303" fpl-rt="10" />
+<sta name="Âncora" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:97.241" fpl-pos="1934;-8846" fpl-id="304" fpl-rt="10" />
+<sta name="Moledo do Minho" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:100.809" fpl-pos="1931;-8901" fpl-id="305" fpl-rt="10" />
+<sta name="Senhora da Agonia" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:103.788" fpl-pos="1993;-8966" fpl-id="306" fpl-rt="10" />
+<sta name="Caminha" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:104.676" fpl-pos="2022;-8980" fpl-id="307" fpl-rt="10" />
+<sta name="Coura" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:106" fpl-pos="2057;-9003" fpl-id="308" fpl-rt="10" />
+<sta name="Seixas" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:107.760" fpl-pos="2066;-9047" fpl-id="309" fpl-rt="10" />
+<sta name="S. Sebastião" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:108" fpl-pos="2096;-9062" fpl-id="310" fpl-rt="10" />
+<sta name="Lanhelas" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:109.647" fpl-pos="2124;-9070" fpl-id="311" fpl-rt="10" />
+<sta name="Esqueiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:110.494" fpl-pos="2145;-9085" fpl-id="312" fpl-rt="10" />
+<sta name="Gondarém" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:113.358" fpl-pos="2235;-9117" fpl-id="313" fpl-rt="10" />
+<sta name="Santa Marinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:114.371" fpl-pos="2262;-9135" fpl-id="314" fpl-rt="10" />
+<sta name="Vila Nova de Cerveira" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:115.582" fpl-pos="2279;-9166" fpl-id="315" fpl-rt="10" />
+<sta name="Breira" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:117.504" fpl-pos="2338;-9220" fpl-id="316" fpl-rt="10" />
+<sta name="Carvalha" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:122.118" fpl-pos="2416;-9297" fpl-id="317" fpl-rt="10" />
+<sta name="São Pedro da Torre" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:125.505" fpl-pos="2525;-9338" fpl-id="318" fpl-rt="10" />
+<sta name="Segadães" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:128.5" fpl-pos="2565;-9400" fpl-id="319" fpl-rt="10" />
+<sta name="Valença" fpl-cd="" fpl-tp="" fpl-rq="0" km="10:129.769" fpl-pos="2606;-9431" fpl-id="320" fpl-rt="10" />
+<sta name="Couto de Cambeses" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="321" fpl-rt="11" km="11:42.276" fpl-pos="2938;-7803" />
+<sta name="Arentim" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:44.381" fpl-pos="2997;-7827" fpl-id="322" fpl-rt="11" />
+<sta name="Ruilhe" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:45.685" fpl-pos="3035;-7850" fpl-id="323" fpl-rt="11" />
+<sta name="Tadim" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:47.344" fpl-pos="3075;-7885" fpl-id="324" fpl-rt="11" />
+<sta name="Aveleda" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:49.118" fpl-pos="3119;-7918" fpl-id="325" fpl-rt="11" />
+<sta name="Mazagão" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:50.308" fpl-pos="3149;-7938" fpl-id="326" fpl-rt="11" />
+<sta name="Ferreiros" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:51.794" fpl-pos="3199;-7950" fpl-id="327" fpl-rt="11" />
+<sta name="Braga" fpl-cd="" fpl-tp="" fpl-rq="0" km="11:53.893" fpl-pos="3220;-8000" fpl-id="328" fpl-rt="11" />
+<sta name="Vila Cova" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="329" fpl-rt="12" km="12:3.7" fpl-pos="2810;-6894" />
+<sta name="Triana" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:4" fpl-pos="2805;-6924" fpl-id="330" fpl-rt="12" />
+<sta name="São Gemil" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:6.326" fpl-pos="2787;-6949" fpl-id="331" fpl-rt="12" />
+<sta name="Pedrouços da Maia" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:7.5" fpl-pos="2749;-6932" fpl-id="332" fpl-rt="12" />
+<sta name="Hospital de São João" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:8" fpl-pos="2720;-6928" fpl-id="333" fpl-rt="12" />
+<sta name="São Mamede de Infesta" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:10.034" fpl-pos="2691;-6937" fpl-id="334" fpl-rt="12" />
+<sta name="Arroteia" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:11.6" fpl-pos="2632;-6948" fpl-id="335" fpl-rt="12" />
+<sta name="Leça do Balio" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:13.053" fpl-pos="2642;-6988" fpl-id="336" fpl-rt="12" />
+<sta name="Custió-Araújo" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:14.320" fpl-pos="2618;-7009" fpl-id="337" fpl-rt="12" />
+<sta name="Gondivinho" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:15.553" fpl-pos="2580;-6993" fpl-id="338" fpl-rt="12" />
+<sta name="Guifões" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:16.650" fpl-pos="2548;-7002" fpl-id="339" fpl-rt="12" />
+<sta name="Ponte do Carro" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:17.435" fpl-pos="2523;-7002" fpl-id="340" fpl-rt="12" />
+<sta name="Leixões" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:20.984" fpl-pos="2469;-6927" fpl-id="341" fpl-rt="12" />
+<sta name="Matosinhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="12:21.150" fpl-pos="2458;-6898" fpl-id="342" fpl-rt="12" />
+<sta name="Santo Tirso" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="343" fpl-rt="13" km="13:30.400" fpl-pos="3104;-7411" />
+<sta name="Caniços" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:34.904" fpl-pos="3211;-7449" fpl-id="344" fpl-rt="13" />
+<sta name="Vila das Aves" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:37.954" fpl-pos="3306;-7430" fpl-id="345" fpl-rt="13" />
+<sta name="Giesteira" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:39.612" fpl-pos="3357;-7451" fpl-id="346" fpl-rt="13" />
+<sta name="Lordelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:42.298" fpl-pos="3433;-7454" fpl-id="348" fpl-rt="13" />
+<sta name="Cuca" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:44.682" fpl-pos="3498;-7487" fpl-id="353" fpl-rt="13" />
+<sta name="Pereirinhas" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:46.173" fpl-pos="3552;-7490" fpl-id="354" fpl-rt="13" />
+<sta name="Vizela" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:47.728" fpl-pos="3587;-7495" fpl-id="355" fpl-rt="13" />
+<sta name="Nespereira" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:50.482" fpl-pos="3565;-7567" fpl-id="356" fpl-rt="13" />
+<sta name="Covas" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:53.249" fpl-pos="3595;-7606" fpl-id="357" fpl-rt="13" />
+<sta name="Guimarães" fpl-cd="" fpl-tp="" fpl-rq="0" km="13:55.693" fpl-pos="3639;-7663" fpl-id="358" fpl-rt="13" />
+<sta name="Cabêda" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="359" fpl-rt="14" km="14:10.406" fpl-pos="2917;-7019" />
+<sta name="Suzão" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:14.300" fpl-pos="3017;-6949" fpl-id="360" fpl-rt="14" />
+<sta name="Valongo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:15.965" fpl-pos="3069;-6909" fpl-id="361" fpl-rt="14" />
+<sta name="São Martinho do Campo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:18.622" fpl-pos="3121;-6866" fpl-id="362" fpl-rt="14" />
+<sta name="Terronhas" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:21.815" fpl-pos="3210;-6849" fpl-id="363" fpl-rt="14" />
+<sta name="Trancoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:23.387" fpl-pos="3267;-6841" fpl-id="364" fpl-rt="14" />
+<sta name="Recarei-Sobreira" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:25.332" fpl-pos="3327;-6819" fpl-id="365" fpl-rt="14" />
+<sta name="Parada" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:28.170" fpl-pos="3380;-6833" fpl-id="366" fpl-rt="14" />
+<sta name="Cête" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:30.169" fpl-pos="3459;-6872" fpl-id="367" fpl-rt="14" />
+<sta name="Irivo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:31.760" fpl-pos="3498;-6901" fpl-id="368" fpl-rt="14" />
+<sta name="Oleiros" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:33.154" fpl-pos="3511;-6936" fpl-id="369" fpl-rt="14" />
+<sta name="Paredes" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:34.940" fpl-pos="3553;-6971" fpl-id="370" fpl-rt="14" />
+<sta name="Santiago" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:37.4" fpl-pos="3580;-6987" fpl-id="371" fpl-rt="14" />
+<sta name="Penafiel" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:37.990" fpl-pos="3639;-7010" fpl-id="372" fpl-rt="14" />
+<sta name="Bustelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:40.785" fpl-pos="3701;-7063" fpl-id="373" fpl-rt="14" />
+<sta name="Meinedo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:43.057" fpl-pos="3751;-7104" fpl-id="374" fpl-rt="14" />
+<sta name="Caíde" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:46.075" fpl-pos="3841;-7117" fpl-id="375" fpl-rt="14" />
+<sta name="Oliveira" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:48.815" fpl-pos="3927;-7129" fpl-id="376" fpl-rt="14" />
+<sta name="Vila Meã" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:50.815" fpl-pos="3969;-7096" fpl-id="377" fpl-rt="14" />
+<sta name="Recesinhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:52.817" fpl-pos="4012;-7047" fpl-id="378" fpl-rt="14" />
+<sta name="Livração" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:55.323;18:0" fpl-pos="4052;-7000" fpl-id="379" fpl-rt="14,18" />
+<sta name="Marco de Canaveses" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:59.954" fpl-pos="4115;-6899" fpl-id="380" fpl-rt="14" />
+<sta name="Juncal" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:64.910" fpl-pos="4205;-6764" fpl-id="381" fpl-rt="14" />
+<sta name="Pala" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:69.851" fpl-pos="4315;-6641" fpl-id="382" fpl-rt="14" />
+<sta name="Mosteirô" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:72.362" fpl-pos="4357;-6631" fpl-id="383" fpl-rt="14" />
+<sta name="Portuzelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:75.318" fpl-pos="4410;-6647" fpl-id="384" fpl-rt="14" />
+<sta name="Aregos" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:78.374" fpl-pos="4502;-6677" fpl-id="385" fpl-rt="14" />
+<sta name="Mirão" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:81.658" fpl-pos="4606;-6710" fpl-id="386" fpl-rt="14" />
+<sta name="Ermida" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:84.090" fpl-pos="4671;-6730" fpl-id="387" fpl-rt="14" />
+<sta name="Porto Rei" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:87.669" fpl-pos="4792;-6723" fpl-id="388" fpl-rt="14" />
+<sta name="Barqueiros" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:91.412" fpl-pos="4862;-6779" fpl-id="389" fpl-rt="14" />
+<sta name="Rede" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:94.614" fpl-pos="4924;-6840" fpl-id="390" fpl-rt="14" />
+<sta name="Caldas de Moledo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:98.034" fpl-pos="5045;-6816" fpl-id="391" fpl-rt="14" />
+<sta name="Godim" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:101.815" fpl-pos="5127;-6856" fpl-id="392" fpl-rt="14" />
+<sta name="Régua" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:103.297" fpl-pos="5173;-6833" fpl-id="393" fpl-rt="14" />
+<sta name="Bagaúste" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:107.769" fpl-pos="5323;-6799" fpl-id="394" fpl-rt="14" />
+<sta name="Covelinhas" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:112.237" fpl-pos="5460;-6815" fpl-id="395" fpl-rt="14" />
+<sta name="Gouvinhas" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:116.411" fpl-pos="5593;-6840" fpl-id="396" fpl-rt="14" />
+<sta name="Ferrão" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:119.219" fpl-pos="5689;-6843" fpl-id="397" fpl-rt="14" />
+<sta name="Chanceleiros" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:123.369" fpl-pos="5820;-6862" fpl-id="398" fpl-rt="14" />
+<sta name="Pinhão" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:126.830" fpl-pos="5887;-6929" fpl-id="399" fpl-rt="14" />
+<sta name="Cotas" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:132.321" fpl-pos="6032;-6961" fpl-id="400" fpl-rt="14" />
+<sta name="Castedo" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:135.186" fpl-pos="6131;-6969" fpl-id="401" fpl-rt="14" />
+<sta name="São Mamede do Tua" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:138.428" fpl-pos="6211;-6995" fpl-id="402" fpl-rt="14" />
+<sta name="Tua" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:139.727" fpl-pos="6264;-6980" fpl-id="403" fpl-rt="14" />
+<sta name="Alegria" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:145.136" fpl-pos="6392;-6881" fpl-id="404" fpl-rt="14" />
+<sta name="Ferradosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:150.612" fpl-pos="6502;-6805" fpl-id="405" fpl-rt="14" />
+<sta name="Vargelas" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:153.133" fpl-pos="6576;-6787" fpl-id="406" fpl-rt="14" />
+<sta name="Vesúvio" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:158.400" fpl-pos="6738;-6781" fpl-id="407" fpl-rt="14" />
+<sta name="Freixo do Numão-Mós do Douro" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:162.982" fpl-pos="6925;-6771" fpl-id="408" fpl-rt="14" />
+<sta name="Pocinho" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:171.522" fpl-pos="7155;-6749" fpl-id="409" fpl-rt="14" />
+<sta name="Côa" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:180.6" fpl-pos="7208;-6609" fpl-id="410" fpl-rt="14" />
+<sta name="Castelo Melhor" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:187.3" fpl-pos="7373;-6499" fpl-id="411" fpl-rt="14" />
+<sta name="Almendra" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:191.8" fpl-pos="7515;-6463" fpl-id="412" fpl-rt="14" />
+<sta name="Barca d'Alva" fpl-cd="" fpl-tp="" fpl-rq="0" km="14:199.5" fpl-pos="7713;-6439" fpl-id="413" fpl-rt="14" />
+<sta name="Espinho-Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="414" fpl-rt="15" km="15:0.694" fpl-pos="2601;-6369" />
+<sta name="Silvalde-Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:2.560" fpl-pos="2633;-6324" fpl-id="415" fpl-rt="15" />
+<sta name="Monte de Paramos" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:3.402" fpl-pos="2648;-6304" fpl-id="416" fpl-rt="15" />
+<sta name="Lapa" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:5.463" fpl-pos="2691;-6302" fpl-id="417" fpl-rt="15" />
+<sta name="Sampaio-Oleiros" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:6.553" fpl-pos="2744;-6310" fpl-id="418" fpl-rt="15" />
+<sta name="Paços de Brandão" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:9.042" fpl-pos="2772;-6274" fpl-id="419" fpl-rt="15" />
+<sta name="Rio Meão" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:11.004" fpl-pos="2811;-6240" fpl-id="420" fpl-rt="15" />
+<sta name="São João de Ver" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:14.094" fpl-pos="2871;-6224" fpl-id="421" fpl-rt="15" />
+<sta name="Cavaco" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:16.712" fpl-pos="2912;-6176" fpl-id="422" fpl-rt="15" />
+<sta name="Sanfins" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:18.830" fpl-pos="2931;-6138" fpl-id="423" fpl-rt="15" />
+<sta name="Vila da Feira" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:19.502" fpl-pos="2918;-6130" fpl-id="424" fpl-rt="15" />
+<sta name="Escapães" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:21.496" fpl-pos="2974;-6116" fpl-id="425" fpl-rt="15" />
+<sta name="Arrifana" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:23.507" fpl-pos="3021;-6085" fpl-id="426" fpl-rt="15" />
+<sta name="São João da Madeira" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:24.867" fpl-pos="3038;-6053" fpl-id="427" fpl-rt="15" />
+<sta name="Faria" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:27.347" fpl-pos="3036;-6008" fpl-id="428" fpl-rt="15" />
+<sta name="Couto de Cucujães" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:28.590" fpl-pos="3042;-5962" fpl-id="429" fpl-rt="15" />
+<sta name="Santiago da Riba" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:30.750" fpl-pos="3074;-5923" fpl-id="430" fpl-rt="15" />
+<sta name="Oliveira de Azeméis" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:32.747" fpl-pos="3079;-5878" fpl-id="431" fpl-rt="15" />
+<sta name="Ul" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:35.2" fpl-pos="3080;-5833" fpl-id="432" fpl-rt="15" />
+<sta name="Travanca-Macinhata" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:38.156" fpl-pos="3080;-5802" fpl-id="433" fpl-rt="15" />
+<sta name="Figueiredo" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:41.363" fpl-pos="3068;-5748" fpl-id="434" fpl-rt="15" />
+<sta name="Pinheiro da Bemposta" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:43.638" fpl-pos="3064;-5708" fpl-id="435" fpl-rt="15" />
+<sta name="Branca" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:45.949" fpl-pos="3072;-5648" fpl-id="436" fpl-rt="15" />
+<sta name="Albergaria-a-Nova" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:48.466" fpl-pos="3088;-5590" fpl-id="437" fpl-rt="15" />
+<sta name="Urgeiras" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:53.200" fpl-pos="3117;-5503" fpl-id="438" fpl-rt="15" />
+<sta name="Albergaria-a-Velha" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:54.949" fpl-pos="3170;-5451" fpl-id="439" fpl-rt="15" />
+<sta name="Sernada do Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:61.650;16:0" fpl-pos="3178;-5377" fpl-id="440" fpl-rt="15,16" />
+<sta name="Virtudes" fpl-cd="" fpl-tp="" fpl-rq="0" km="0:50.420" fpl-pos="2033;-609" fpl-id="441" fpl-rt="0" />
+<sta name="Chelas" fpl-cd="" fpl-tp="" fpl-rq="0" km="1:8.98;27:2.855" fpl-pos="1167;421" fpl-id="442" fpl-rt="1,27" />
+<sta name="Macinhata do Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="443" fpl-rt="16" km="16:2.7" fpl-pos="3174;-5305" />
+<sta name="Carvalhal da Portela" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="444" fpl-rt="16" km="16:4.7" fpl-pos="3165;-5264" />
+<sta name="Valongo-Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="445" fpl-rt="16" km="16:6.4" fpl-pos="3174;-5230" />
+<sta name="Aguieira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="446" fpl-rt="16" km="16:8.9" fpl-pos="3164;-5197" />
+<sta name="Mourisca do Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="447" fpl-rt="16" km="16:10.1" fpl-pos="3144;-5173" />
+<sta name="Águeda" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="448" fpl-rt="16" km="16:14.4" fpl-pos="3174;-5068" />
+<sta name="Oronhe" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="449" fpl-rt="16" km="16:17.1" fpl-pos="3094;-5074" />
+<sta name="Casal de Álvaro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="450" fpl-rt="16" km="16:18.3" fpl-pos="3060;-5096" />
+<sta name="Cabanões" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="451" fpl-rt="16" km="16:19.7" fpl-pos="3030;-5119" />
+<sta name="Travassô" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="452" fpl-rt="16" km="16:21.3" fpl-pos="2981;-5140" />
+<sta name="Tapa-Requeixo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="453" fpl-rt="16" km="16:22.5" fpl-pos="2957;-5161" />
+<sta name="Eirol" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="454" fpl-rt="16" km="16:23.7" fpl-pos="2929;-5186" />
+<sta name="São João de Loure" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="455" fpl-rt="16" km="16:25.8" fpl-pos="2880;-5224" />
+<sta name="Eixo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="456" fpl-rt="16" km="16:27.8" fpl-pos="2819;-5251" />
+<sta name="Azurva" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="457" fpl-rt="16" km="16:30" fpl-pos="2748;-5277" />
+<sta name="Esgueira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="458" fpl-rt="16" km="16:32.5" fpl-pos="2670;-5282" />
+<sta name="Carvoeiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:63.700" fpl-pos="3242;-5395" fpl-id="459" fpl-rt="15" />
+<sta name="Carvalhada" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:64.800" fpl-pos="3312;-5407" fpl-id="460" fpl-rt="15" />
+<sta name="Foz do Rio Mau" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:66.286" fpl-pos="3383;-5431" fpl-id="461" fpl-rt="15" />
+<sta name="Poço de Santiago" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:69.986" fpl-pos="3456;-5452" fpl-id="462" fpl-rt="15" />
+<sta name="Paradela-Sever" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:71.936" fpl-pos="3509;-5477" fpl-id="463" fpl-rt="15" />
+<sta name="Cedrim" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:75.733" fpl-pos="3551;-5509" fpl-id="464" fpl-rt="15" />
+<sta name="Senhora da Lourosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:79.119" fpl-pos="3588;-5531" fpl-id="465" fpl-rt="15" />
+<sta name="Ribeiradio" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:80.498" fpl-pos="3625;-5554" fpl-id="466" fpl-rt="15" />
+<sta name="Arcozelo das Maias" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:83.861" fpl-pos="3683;-5570" fpl-id="467" fpl-rt="15" />
+<sta name="Quintela" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:85.569" fpl-pos="3748;-5565" fpl-id="468" fpl-rt="15" />
+<sta name="Santa Cruz" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:88.722" fpl-pos="3819;-5553" fpl-id="469" fpl-rt="15" />
+<sta name="Nespereira do Vouga" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:91.270" fpl-pos="3889;-5548" fpl-id="470" fpl-rt="15" />
+<sta name="Pinheiro de Lafões" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:93.540" fpl-pos="3954;-5534" fpl-id="471" fpl-rt="15" />
+<sta name="Oliveira de Frades" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:97.719" fpl-pos="4013;-5530" fpl-id="472" fpl-rt="15" />
+<sta name="São Vicente de Lafões" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:99.945" fpl-pos="4086;-5527" fpl-id="473" fpl-rt="15" />
+<sta name="Fojo" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:102.243" fpl-pos="4153;-5526" fpl-id="474" fpl-rt="15" />
+<sta name="Vouzela" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:106.200" fpl-pos="4197;-5527" fpl-id="475" fpl-rt="15" />
+<sta name="Termas de São Pedro de Sul" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:110.005" fpl-pos="4232;-5537" fpl-id="476" fpl-rt="15" />
+<sta name="Drizes" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:112.6" fpl-pos="4265;-5549" fpl-id="477" fpl-rt="15" />
+<sta name="São Pedro do Sul" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:113.464" fpl-pos="4302;-5560" fpl-id="478" fpl-rt="15" />
+<sta name="Fataunços" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:116" fpl-pos="4332;-5568" fpl-id="479" fpl-rt="15" />
+<sta name="Real das Donas" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:120.847" fpl-pos="4384;-5563" fpl-id="480" fpl-rt="15" />
+<sta name="Moçâmedes" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:123.559" fpl-pos="4438;-5548" fpl-id="481" fpl-rt="15" />
+<sta name="São Miguel do Mato" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:125.775" fpl-pos="4474;-5537" fpl-id="482" fpl-rt="15" />
+<sta name="Bodiosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:129.294" fpl-pos="4535;-5509" fpl-id="483" fpl-rt="15" />
+<sta name="Travanca-Bodiosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:131.981" fpl-pos="4606;-5489" fpl-id="484" fpl-rt="15" />
+<sta name="Mozelos" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:134.181" fpl-pos="4688;-5459" fpl-id="485" fpl-rt="15" />
+<sta name="Campo" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:135.461" fpl-pos="4717;-5430" fpl-id="486" fpl-rt="15" />
+<sta name="Abraveses" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:138.487" fpl-pos="4740;-5400" fpl-id="487" fpl-rt="15" />
+<sta name="Viseu" fpl-cd="" fpl-tp="" fpl-rq="0" km="15:140.586;17:49.214" fpl-pos="4776;-5352" fpl-id="488" fpl-rt="15,17" />
+<sta name="Treixedo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="489" fpl-rt="17" km="17:5.933" fpl-pos="4284;-4630" />
+<sta name="Nagosela" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:8.955" fpl-pos="4349;-4685" fpl-id="490" fpl-rt="17" />
+<sta name="Tonda" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:14.370" fpl-pos="4357;-4809" fpl-id="491" fpl-rt="17" />
+<sta name="Porto da Lage" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:16.478" fpl-pos="4335;-4868" fpl-id="492" fpl-rt="17" />
+<sta name="Tondela" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:20.383" fpl-pos="4321;-4934" fpl-id="493" fpl-rt="17" />
+<sta name="Naia" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:22.521" fpl-pos="4369;-4981" fpl-id="494" fpl-rt="17" />
+<sta name="Casal do Rei" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:24.952" fpl-pos="4403;-5015" fpl-id="495" fpl-rt="17" />
+<sta name="Sabugosa" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:26.592" fpl-pos="4452;-5056" fpl-id="496" fpl-rt="17" />
+<sta name="Parada de Gonta" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:29.730" fpl-pos="4473;-5095" fpl-id="497" fpl-rt="17" />
+<sta name="Farminhão" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:32.378" fpl-pos="4489;-5134" fpl-id="498" fpl-rt="17" />
+<sta name="Várzea" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:35.031" fpl-pos="4496;-5186" fpl-id="499" fpl-rt="17" />
+<sta name="Torredeita" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:36.461" fpl-pos="4495;-5234" fpl-id="500" fpl-rt="17" />
+<sta name="Mosteirinho" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:38.234" fpl-pos="4530;-5305" fpl-id="501" fpl-rt="17" />
+<sta name="Figueiró" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:40.941" fpl-pos="4590;-5335" fpl-id="502" fpl-rt="17" />
+<sta name="Travassós de Orgens" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:42.864" fpl-pos="4646;-5335" fpl-id="503" fpl-rt="17" />
+<sta name="Tondelinha" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:45.987" fpl-pos="4695;-5309" fpl-id="504" fpl-rt="17" />
+<sta name="Vildemoinhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="17:47.787" fpl-pos="4750;-5333" fpl-id="505" fpl-rt="17" />
+<sta name="Santo Isidro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="506" fpl-rt="18" km="18:2.267" fpl-pos="4098;-6982" />
+<sta name="Valbom" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:4.742" fpl-pos="4122;-7003" fpl-id="507" fpl-rt="18" />
+<sta name="Vila Caiz" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:6.157" fpl-pos="4145;-7029" fpl-id="508" fpl-rt="18" />
+<sta name="Passinhos" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:6.870" fpl-pos="4176;-7063" fpl-id="509" fpl-rt="18" />
+<sta name="Freguim-A" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:9.364" fpl-pos="4205;-7097" fpl-id="510" fpl-rt="18" />
+<sta name="Freguim " fpl-cd="" fpl-tp="" fpl-rq="0" km="18:10.330" fpl-pos="4240;-7135" fpl-id="511" fpl-rt="18" />
+<sta name="Amarante" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:12.770" fpl-pos="4274;-7177" fpl-id="512" fpl-rt="18" />
+<sta name="Gatão" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:17.538" fpl-pos="4315;-7224" fpl-id="513" fpl-rt="18" />
+<sta name="Chapa" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:21.196" fpl-pos="4356;-7267" fpl-id="514" fpl-rt="18" />
+<sta name="Codeçoso" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:25.833" fpl-pos="4404;-7320" fpl-id="515" fpl-rt="18" />
+<sta name="Lourido" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:29.256" fpl-pos="4480;-7389" fpl-id="516" fpl-rt="18" />
+<sta name="Celorico de Bastos" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:34.571" fpl-pos="4524;-7512" fpl-id="517" fpl-rt="18" />
+<sta name="Britelo" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:36.193" fpl-pos="4564;-7539" fpl-id="519" fpl-rt="18" />
+<sta name="Mondim de Basto" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:40.158" fpl-pos="4584;-7581" fpl-id="520" fpl-rt="18" />
+<sta name="Padredo" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:43.380" fpl-pos="4607;-7628" fpl-id="521" fpl-rt="18" />
+<sta name="Canedo" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:45.346" fpl-pos="4619;-7687" fpl-id="522" fpl-rt="18" />
+<sta name="Vila Nune" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:47.873" fpl-pos="4635;-7734" fpl-id="523" fpl-rt="18" />
+<sta name="Arco do Baúlhe" fpl-cd="" fpl-tp="" fpl-rq="0" km="18:51.464" fpl-pos="4660;-7804" fpl-id="524" fpl-rt="18" />
+<sta name="Alvito-A" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="525" fpl-rt="19" km="19:2.200" fpl-pos="994;510" />
+<sta name="Pragal" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:7.300" fpl-pos="984;644" fpl-id="526" fpl-rt="19" />
+<sta name="Corroios" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:12.380" fpl-pos="1071;731" fpl-id="527" fpl-rt="19" />
+<sta name="Foros de Amora" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:14.960" fpl-pos="1138;781" fpl-id="528" fpl-rt="19" />
+<sta name="Fogueteiro" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:17.730" fpl-pos="1219;813" fpl-id="529" fpl-rt="19" />
+<sta name="Coina" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:22.935" fpl-pos="1369;889" fpl-id="530" fpl-rt="19" />
+<sta name="Penalva" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:28.150" fpl-pos="1538;872" fpl-id="531" fpl-rt="19" />
+<sta name="Pinhal Novo" fpl-cd="" fpl-tp="" fpl-rq="0" km="19:36.806;20:15.439;24:15.439" fpl-pos="1785;752" fpl-id="532" fpl-rt="19,20,24" />
+<sta name="Barreiro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="533" fpl-rt="20" km="20:0" fpl-pos="1286;684" />
+<sta name="Barreiro-A" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="534" fpl-rt="20" km="20:1.114" fpl-pos="1309;663" />
+<sta name="Lavradio" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="535" fpl-rt="20" km="20:2.388" fpl-pos="1349;657" />
+<sta name="Baixa da Banheira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="536" fpl-rt="20" km="20:3.622" fpl-pos="1391;664" />
+<sta name="Alhos Vedros" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="537" fpl-rt="20" km="20:5.352" fpl-pos="1444;687" />
+<sta name="Moita" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="538" fpl-rt="20" km="20:8.137" fpl-pos="1536;708" />
+<sta name="Penteado" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="539" fpl-rt="20" km="20:11.752" fpl-pos="1655;728" />
+<sta name="Poceirão" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="540" fpl-rt="20,25" km="20:30.407;25:0" fpl-pos="2294;739" />
+<sta name="Fernando Pó" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="541" fpl-rt="20" km="20:34.900" fpl-pos="2449;733" />
+<sta name="Pegões" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="542" fpl-rt="20" km="20:41.894" fpl-pos="2666;656" />
+<sta name="São João das Craveiras" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="543" fpl-rt="20" km="20:44.900" fpl-pos="2767;638" />
+<sta name="Bombel" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="544" fpl-rt="20" km="20:51.625" fpl-pos="2980;583" />
+<sta name="Vendas Novas" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="545" fpl-rt="20" km="20:56.838" fpl-pos="3160;604" />
+<sta name="Cabrela" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="546" fpl-rt="20" km="20:64.290" fpl-pos="3370;718" />
+<sta name="Torre da Gadanha" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="547" fpl-rt="20" km="20:75.222" fpl-pos="3656;892" />
+<sta name="Escoural" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="548" fpl-rt="20" km="20:83.725" fpl-pos="3911;1008" />
+<sta name="Casa Branca" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="549" fpl-rt="20" km="20:90.406" fpl-pos="4048;1148" />
+<sta name="Alcáçovas" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="550" fpl-rt="20" km="20:102.253" fpl-pos="4238;1422" />
+<sta name="Viana" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="551" fpl-rt="20" km="20:110.015" fpl-pos="4300;1500" />
+<sta name="Vila Nova da Baronia" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="552" fpl-rt="20" km="20:116.728" fpl-pos="4419;1761" />
+<sta name="Alvito" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="553" fpl-rt="20" km="20:124.958" fpl-pos="4524;1944" />
+<sta name="Cuba" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="554" fpl-rt="20" km="20:137.183" fpl-pos="4796;2132" />
+<sta name="São Matias" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="555" fpl-rt="20" km="20:146.568" fpl-pos="4861;2394" />
+<sta name="Beja" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="556" fpl-rt="20" km="20:153.937" fpl-pos="4949;2587" />
+<sta name="Bemposta-São Facundo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="557" fpl-rt="6" km="6:146.328" fpl-pos="4117;-1415" />
+<sta name="Ponte de Sor" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="558" fpl-rt="6" km="6:163.242" fpl-pos="4485;-1154" />
+<sta name="Fazenda" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="559" fpl-rt="6" km="6:166.846" fpl-pos="4568;-1227" />
+<sta name="Torre das Vargens" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="560" fpl-rt="6" km="6:174.211" fpl-pos="4799;-1286" />
+<sta name="Chança" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="561" fpl-rt="6" km="6:183.800" fpl-pos="5100;-1185" />
+<sta name="Mata" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="562" fpl-rt="6" km="6:190.281" fpl-pos="5324;-1199" />
+<sta name="Crato" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="563" fpl-rt="6" km="6:199.323" fpl-pos="5618;-1166" />
+<sta name="Portalegre" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="564" fpl-rt="6" km="6:216.559" fpl-pos="6141;-954" />
+<sta name="Assumar" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="565" fpl-rt="6" km="6:226.773" fpl-pos="6377;-774" />
+<sta name="Arronches" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="566" fpl-rt="6" km="6:233.212" fpl-pos="6524;-648" />
+<sta name="Santa Eulália-A" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="567" fpl-rt="6" km="6:246.698" fpl-pos="6764;-376" />
+<sta name="Elvas" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="568" fpl-rt="6" km="6:264.896" fpl-pos="7097;-44" />
+<sta name="Badajoz" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="569" fpl-rt="6" km="6:300" fpl-pos="7579;-30" />
+<sta name="Alcântara-Mar" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="573" fpl-rt="22,23" km="22:0.914;23:2.668" fpl-pos="1002;535" />
+<sta name="Santos" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="574" fpl-rt="23" km="23:0.947" fpl-pos="1058;524" />
+<sta name="Cais do Sodré" fpl-cd="" fpl-tp="" fpl-rq="0" km="23:0" fpl-pos="1086;525" fpl-id="575" fpl-rt="23" />
+<sta name="Belém" fpl-cd="" fpl-tp="" fpl-rq="0" km="23:4.861" fpl-pos="930;554" fpl-id="576" fpl-rt="23" />
+<sta name="Pedrouços" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="577" fpl-rt="23" km="23:6.800" fpl-pos="866;555" />
+<sta name="Algés" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="578" fpl-rt="23" km="23:7.805" fpl-pos="836;547" />
+<sta name="Cruz Quebrada" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="579" fpl-rt="23" km="23:9.793" fpl-pos="767;543" />
+<sta name="Caxias" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="580" fpl-rt="23" km="23:11.763" fpl-pos="701;546" />
+<sta name="Paço de Arcos" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="581" fpl-rt="23" km="23:13.206" fpl-pos="652;551" />
+<sta name="Santo Amaro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="582" fpl-rt="23" km="23:15.571" fpl-pos="600;560" />
+<sta name="Oeiras" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="583" fpl-rt="23" km="23:16.200" fpl-pos="567;577" />
+<sta name="Carcavelos" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="584" fpl-rt="23" km="23:17.805" fpl-pos="512;579" />
+<sta name="Parede" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="585" fpl-rt="23" km="23:19.513" fpl-pos="455;573" />
+<sta name="São Pedro do Estoril" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="586" fpl-rt="23" km="23:21.062" fpl-pos="409;556" />
+<sta name="São João do Estoril" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="587" fpl-rt="23" km="23:22.517" fpl-pos="368;539" />
+<sta name="Estoril" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="588" fpl-rt="23" km="23:23.668" fpl-pos="338;530" />
+<sta name="Monte Estoril" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="589" fpl-rt="23" km="23:24.356" fpl-pos="305;532" />
+<sta name="Cascais" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="590" fpl-rt="23" km="23:25.450" fpl-pos="270;540" />
+<sta name="Venda do Alcaíde" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="591" fpl-rt="24" km="24:19.255" fpl-pos="1858;824" />
+<sta name="Palmela" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="592" fpl-rt="24" km="24:22.732" fpl-pos="1906;928" />
+<sta name="Palmela-A" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="593" fpl-rt="24" km="24:23.300" fpl-pos="1897;968" />
+<sta name="Setúbal" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="594" fpl-rt="24" km="24:28.222" fpl-pos="1870;1049" />
+<sta name="Praça do Quebedo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="595" fpl-rt="24" km="24:28.868" fpl-pos="1865;1068" />
+<sta name="Setúbal-Mar" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="596" fpl-rt="24" km="24:29.760" fpl-pos="1886;1082" />
+<sta name="Cachofarra" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="597" fpl-rt="24" km="24:31.648" fpl-pos="1948;1104" />
+<sta name="Praias-Sade" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="598" fpl-rt="24" km="24:33.224" fpl-pos="2010;1089" />
+<sta name="Praias do Sado-A" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="599" fpl-rt="24" km="24:33.799" fpl-pos="2026;1083" />
+<sta name="Vale da Rosa" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="600" fpl-rt="24" km="24:35.556" fpl-pos="2061;1069" />
+<sta name="Mourisca-Sado" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="601" fpl-rt="24" km="24:36.764" fpl-pos="2081;1038" />
+<sta name="Pontes" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="602" fpl-rt="24" km="24:38.501" fpl-pos="2115;985" />
+<sta name="Algeruz" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="603" fpl-rt="24" km="24:40.5" fpl-pos="2162;961" />
+<sta name="Águas de Moura" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="604" fpl-rt="24" km="24:44.490" fpl-pos="2282;922" />
+<sta name="Pinheiro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="605" fpl-rt="24,25" km="24:57.777;25:20.600" fpl-pos="2420;1150" />
+<sta name="Monte Novo-Palma" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="606" fpl-rt="24" km="24:64.551" fpl-pos="2619;1352" />
+<sta name="Alcácer do Sal" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="607" fpl-rt="24" km="24:78.247" fpl-pos="2949;1524" />
+<sta name="Vale do Guizo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="608" fpl-rt="24" km="24:87.785" fpl-pos="2954;1732" />
+<sta name="Somincor" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="609" fpl-rt="24" km="24:92.3" fpl-pos="2943;1853" />
+<sta name="Grândola" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="610" fpl-rt="24" km="24:101.984" fpl-pos="2860;2097" />
+<sta name="Canal Caveira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="611" fpl-rt="24" km="24:109.908" fpl-pos="3055;2233" />
+<sta name="Azinheira dos Barros" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="612" fpl-rt="24" km="24:121.535" fpl-pos="3260;2364" />
+<sta name="Lousal" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="613" fpl-rt="24" km="24:125.02" fpl-pos="3256;2522" />
+<sta name="Ermidas-Sado" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="614" fpl-rt="24" km="24:129.631" fpl-pos="3282;2634" />
+<sta name="Alvalade" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="615" fpl-rt="24" km="24:138.443" fpl-pos="3320;2850" />
+<sta name="Torre Vã" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="616" fpl-rt="24" km="24:149.764" fpl-pos="3413;3127" />
+<sta name="Montenegro" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="617" fpl-rt="24" km="24:157.461" fpl-pos="3460;3285" />
+<sta name="Funcheira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="618" fpl-rt="24,20" km="24:164.681;20:217.600" fpl-pos="3510;3461" />
+<sta name="Penedo Gordo" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="620" fpl-rt="20" km="20:161.617" fpl-pos="4772;2672" />
+<sta name="Santa Vitória-Ervidel" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="621" fpl-rt="20" km="20:168.868" fpl-pos="4557;2765" />
+<sta name="Figueirinha" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="622" fpl-rt="20" km="20:178.941" fpl-pos="4470;2976" />
+<sta name="Castro Verde-Almodôvar" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="623" fpl-rt="20" km="20:191.535" fpl-pos="4208;3171" />
+<sta name="Casével" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="624" fpl-rt="20" km="20:200.483" fpl-pos="3982;3306" />
+<sta name="Ourique" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="625" fpl-rt="20" km="20:206.270" fpl-pos="3750;3350" />
+<sta name="Panóias" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="626" fpl-rt="20" km="20:212.242" fpl-pos="3646;3403" />
+<sta name="Garvão" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="627" fpl-rt="20" km="20:219.835" fpl-pos="3479;3511" />
+<sta name="Amoreiras-Odemira" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="628" fpl-rt="20" km="20:226.461" fpl-pos="3279;3572" />
+<sta name="Vale da Isca" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="629" fpl-rt="20" km="20:230.5" fpl-pos="3161;3611" />
+<sta name="Luzianes" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="630" fpl-rt="20" km="20:242.646" fpl-pos="3058;3869" />
+<sta name="Santa Clara-Sabóia" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="631" fpl-rt="20" km="20:257.765" fpl-pos="3080;4155" />
+<sta name="Pereiras" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="632" fpl-rt="20" km="20:263.264" fpl-pos="3185;4333" />
+<sta name="São Marcos" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="633" fpl-rt="20" km="20:275.854" fpl-pos="3408;4582" />
+<sta name="Messines-Alte" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="634" fpl-rt="20" km="20:289.770" fpl-pos="3652;4876" />
+<sta name="Tunes" fpl-cd="" fpl-tp="" fpl-rq="0" fpl-id="635" fpl-rt="20" km="20:301.889" fpl-pos="3755;5148" />
+</stations>
+<trains>
+<tr name="ALT-CAR 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="11">
+<t fpl-id="90" d="00:00:30" />
+<t fpl-id="91" a="00:02:48" d="00:03:18" />
+<t fpl-id="89" a="00:04:39" d="00:05:09" />
+<t fpl-id="88" a="00:06:36" d="00:07:09" />
+<t fpl-id="87" a="00:08:41" d="00:09:11" />
+<t fpl-id="442" />
+<t fpl-id="86" a="00:11:30" d="00:12" />
+<t fpl-id="2" a="00:13:15" d="00:13:45" />
+<t fpl-id="3" a="00:15:52" d="00:16:22" />
+<t fpl-id="4" a="00:17:37" d="00:18:07" />
+<t fpl-id="5" a="00:19:58" d="00:20:28" />
+<t fpl-id="6" a="00:21:58" d="00:22:28" />
+<t fpl-id="7" a="00:25:21" d="00:25:51" />
+<t fpl-id="8" a="00:28" d="00:28:30" />
+<t fpl-id="9" a="00:31:33" d="00:32:03" />
+<t fpl-id="10" a="00:35:01" d="00:35:31" />
+<t fpl-id="11" a="00:38:33" d="00:39:03" />
+<t fpl-id="12" a="00:41:57" />
+</tr>
+<tr name="AZB-LSA 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="13">
+<t fpl-id="16" d="00:00:30" />
+<t fpl-id="15" a="00:03:13" d="00:03:43" />
+<t fpl-id="14" a="00:05:58" d="00:06:28" />
+<t fpl-id="13" a="00:09:25" d="00:09:55" />
+<t fpl-id="12" a="00:11:51" d="00:12:21" />
+<t fpl-id="11" a="00:15:16" d="00:15:46" />
+<t fpl-id="10" a="00:18:48" d="00:19:18" />
+<t fpl-id="9" a="00:22:16" d="00:22:46" />
+<t fpl-id="8" a="00:25:49" d="00:26:19" />
+<t fpl-id="7" a="00:28:28" d="00:28:58" />
+<t fpl-id="6" a="00:31:50" d="00:32:20" />
+<t fpl-id="5" a="00:33:48" d="00:34:18" />
+<t fpl-id="4" a="00:36:11" d="00:36:41" />
+<t fpl-id="3" a="00:38:02" d="00:38:32" />
+<t fpl-id="2" a="00:40:34" d="00:41:04" />
+<t fpl-id="1" a="00:44:03" />
+</tr>
+<tr name="BAR-SDO 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="41">
+<t fpl-id="533" d="00:00:30" />
+<t fpl-id="534" a="00:01" d="00:02" />
+<t fpl-id="535" a="00:03" d="00:03" />
+<t fpl-id="536" a="00:05" d="00:05" />
+<t fpl-id="537" a="00:07" d="00:07" />
+<t fpl-id="538" a="00:09" d="00:10" />
+<t fpl-id="539" a="00:12" d="00:13" />
+<t fpl-id="532" a="00:15" d="00:18" />
+<t fpl-id="591" a="00:20" d="00:21" />
+<t fpl-id="592" a="00:24" d="00:24" />
+<t fpl-id="593" />
+<t fpl-id="594" a="00:27" d="00:33" />
+<t fpl-id="595" a="00:34" d="00:35" />
+<t fpl-id="596" a="" />
+<t fpl-id="597" />
+<t fpl-id="598" a="00:38" d="00:38" />
+<t fpl-id="599" a="00:39" />
+</tr>
+<tr name="CAR-ALT 1" cm="" d="1111111" fpl-last="" fpl-tfz="" fpl-mbr="" id="14">
+<t fpl-id="12" a="" d="00:12:21" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="11" a="00:15:16" d="00:15:46" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="10" a="00:18:48" d="00:19:18" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="9" a="00:22:16" d="00:22:46" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="8" a="00:25:49" d="00:26:19" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="7" a="00:28:28" d="00:28:58" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="6" a="00:31:50" d="00:32:20" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="5" a="00:33:48" d="00:34:18" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="4" a="00:36:11" d="00:36:41" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="3" a="00:38:02" d="00:38:32" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="2" a="00:40:34" d="00:41:04" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="86" a="00:42:19" d="00:42:49" />
+<t fpl-id="442" a="" d="" />
+<t fpl-id="87" a="00:45:09" d="00:45:39" />
+<t fpl-id="88" a="00:47:13" d="00:47:43" />
+<t fpl-id="89" a="00:49:14" d="00:49:44" />
+<t fpl-id="91" a="00:51:30" d="00:52" />
+<t fpl-id="90" d="" a="00:53:50" />
+</tr>
+<tr name="IC LSA-POR 1" fpl-tfz="LOC 4801" fpl-mbr="" fpl-last="6 Carriages" cm="" d="1111111" id="40">
+<t fpl-id="1" d="00:01" />
+<t fpl-id="2" />
+<t fpl-id="3" a="00:05" d="00:07" />
+<t fpl-id="4" />
+<t fpl-id="5" />
+<t fpl-id="6" />
+<t fpl-id="7" />
+<t fpl-id="8" />
+<t fpl-id="9" />
+<t fpl-id="10" />
+<t fpl-id="11" a="00:17" d="00:18" />
+<t fpl-id="12" />
+<t fpl-id="13" />
+<t fpl-id="14" />
+<t fpl-id="15" />
+<t fpl-id="16" />
+<t fpl-id="441" />
+<t fpl-id="17" />
+<t fpl-id="18" />
+<t fpl-id="19" />
+<t fpl-id="20" />
+<t fpl-id="21" a="00:36" d="00:38" />
+<t fpl-id="22" />
+<t fpl-id="23" />
+<t fpl-id="24" />
+<t fpl-id="25" a="00:52" d="00:53" />
+<t fpl-id="26" />
+<t fpl-id="27" />
+<t fpl-id="28" />
+<t fpl-id="29" />
+<t fpl-id="30" />
+<t fpl-id="31" a="01:09" d="01:10" />
+<t fpl-id="32" />
+<t fpl-id="33" />
+<t fpl-id="34" />
+<t fpl-id="35" a="01:23" d="01:25" />
+<t fpl-id="36" />
+<t fpl-id="37" />
+<t fpl-id="38" />
+<t fpl-id="39" />
+<t fpl-id="40" a="01:37" d="01:38" />
+<t fpl-id="41" />
+<t fpl-id="42" />
+<t fpl-id="43" />
+<t fpl-id="44" />
+<t fpl-id="45" />
+<t fpl-id="46" />
+<t fpl-id="47" />
+<t fpl-id="48" />
+<t fpl-id="49" a="01:47" d="01:49" />
+<t fpl-id="50" />
+<t fpl-id="52" />
+<t fpl-id="51" />
+<t fpl-id="53" a="01:56" d="01:58" />
+<t fpl-id="54" />
+<t fpl-id="55" />
+<t fpl-id="56" />
+<t fpl-id="57" />
+<t fpl-id="58" />
+<t fpl-id="59" />
+<t fpl-id="60" />
+<t fpl-id="61" />
+<t fpl-id="62" a="02:13" d="02:15" />
+<t fpl-id="63" />
+<t fpl-id="64" />
+<t fpl-id="65" />
+<t fpl-id="66" />
+<t fpl-id="67" />
+<t fpl-id="68" />
+<t fpl-id="69" />
+<t fpl-id="70" />
+<t fpl-id="71" />
+<t fpl-id="72" />
+<t fpl-id="73" />
+<t fpl-id="74" />
+<t fpl-id="75" a="02:32" d="02:34" />
+<t fpl-id="76" />
+<t fpl-id="77" />
+<t fpl-id="78" />
+<t fpl-id="79" />
+<t fpl-id="80" />
+<t fpl-id="81" />
+<t fpl-id="82" />
+<t fpl-id="83" a="02:42" d="02:43" />
+<t fpl-id="84" />
+<t fpl-id="85" a="02:46" />
+</tr>
+<tr name="IC POR-LSA 1" fpl-tfz="LOC 4802" fpl-mbr="" fpl-last="7 Coaches" cm="" d="1111111" id="43">
+<t fpl-id="85" d="00:01" />
+<t fpl-id="84" />
+<t fpl-id="83" a="00:04" d="00:05" />
+<t fpl-id="82" />
+<t fpl-id="81" />
+<t fpl-id="80" />
+<t fpl-id="79" />
+<t fpl-id="78" />
+<t fpl-id="77" />
+<t fpl-id="76" />
+<t fpl-id="75" a="00:13" d="00:15" />
+<t fpl-id="74" />
+<t fpl-id="73" />
+<t fpl-id="72" />
+<t fpl-id="71" />
+<t fpl-id="70" />
+<t fpl-id="69" />
+<t fpl-id="68" />
+<t fpl-id="67" />
+<t fpl-id="66" />
+<t fpl-id="65" />
+<t fpl-id="64" />
+<t fpl-id="63" />
+<t fpl-id="62" a="00:32" d="00:34" />
+<t fpl-id="61" />
+<t fpl-id="60" />
+<t fpl-id="59" />
+<t fpl-id="58" />
+<t fpl-id="57" />
+<t fpl-id="56" />
+<t fpl-id="55" />
+<t fpl-id="54" />
+<t fpl-id="53" a="00:50" d="00:51" />
+<t fpl-id="51" />
+<t fpl-id="52" />
+<t fpl-id="50" />
+<t fpl-id="49" a="00:58" d="01:00" />
+<t fpl-id="48" />
+<t fpl-id="47" />
+<t fpl-id="46" />
+<t fpl-id="45" />
+<t fpl-id="44" />
+<t fpl-id="43" />
+<t fpl-id="42" />
+<t fpl-id="41" />
+<t fpl-id="40" a="01:09" d="01:10" />
+<t fpl-id="39" />
+<t fpl-id="38" />
+<t fpl-id="37" />
+<t fpl-id="36" />
+<t fpl-id="35" a="01:22" d="01:24" />
+<t fpl-id="34" />
+<t fpl-id="33" />
+<t fpl-id="32" />
+<t fpl-id="31" a="01:37" d="01:38" />
+<t fpl-id="30" />
+<t fpl-id="29" />
+<t fpl-id="28" />
+<t fpl-id="27" />
+<t fpl-id="26" />
+<t fpl-id="25" a="01:54" d="01:55" />
+<t fpl-id="24" />
+<t fpl-id="23" />
+<t fpl-id="22" />
+<t fpl-id="21" a="02:10" d="02:11" />
+<t fpl-id="20" />
+<t fpl-id="19" />
+<t fpl-id="18" />
+<t fpl-id="17" />
+<t fpl-id="441" />
+<t fpl-id="16" />
+<t fpl-id="15" />
+<t fpl-id="14" />
+<t fpl-id="13" />
+<t fpl-id="12" />
+<t fpl-id="11" a="02:29" d="02:30" />
+<t fpl-id="10" />
+<t fpl-id="9" />
+<t fpl-id="8" />
+<t fpl-id="7" />
+<t fpl-id="6" />
+<t fpl-id="5" />
+<t fpl-id="4" />
+<t fpl-id="3" a="02:41" d="02:42" />
+<t fpl-id="2" />
+<t fpl-id="1" a="02:46" />
+</tr>
+<tr name="LSA-AZB 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="12">
+<t fpl-id="1" d="00:00:30" />
+<t fpl-id="2" a="00:03:29" d="00:03:59" />
+<t fpl-id="3" a="00:06:06" d="00:06:36" />
+<t fpl-id="4" a="00:07:51" d="00:08:21" />
+<t fpl-id="5" a="00:10:12" d="00:10:42" />
+<t fpl-id="6" a="00:12:12" d="00:12:42" />
+<t fpl-id="7" a="00:15:35" d="00:16:05" />
+<t fpl-id="8" a="00:18:14" d="00:18:44" />
+<t fpl-id="9" a="00:21:47" d="00:22:17" />
+<t fpl-id="10" a="00:25:15" d="00:25:45" />
+<t fpl-id="11" a="00:28:47" d="00:29:17" />
+<t fpl-id="12" a="00:32:13" d="00:32:43" />
+<t fpl-id="13" a="00:34:39" d="00:35:09" />
+<t fpl-id="14" d="00:38:36" a="00:38:06" />
+<t fpl-id="15" a="00:40:51" d="00:41:21" />
+<t fpl-id="16" a="00:44:04" />
+</tr>
+<tr name="LSA-ENT 1" cm="" d="1111111" fpl-last="" fpl-tfz="" fpl-mbr="" id="39">
+<t fpl-id="1" a="" d="00:00,50" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="2" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="3" a="00:05" d="00:06" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="4" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="5" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="6" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="7" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="8" a="00:12" d="00:13" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="9" a="00:16" d="00:17" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="10" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="11" a="00:23" d="00:24" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="12" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="13" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="14" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="15" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="16" a="00:34" d="00:35" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="441" a="00:38" d="00:39" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="17" a="00:41" d="00:42" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="18" a="00:44" d="00:45" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="19" a="00:47" d="00:48" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="20" a="00:52" d="00:53" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="21" a="00:59" d="01:00" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="22" a="01:05" d="01:06" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="23" a="01:12" d="01:13" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="24" a="01:19" d="01:20" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="25" a="01:23" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+</tr>
+<tr name="LSA-TMR 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="38">
+<t fpl-id="1" d="00:00:30" />
+<t fpl-id="2" a="" />
+<t fpl-id="3" a="00:05" d="00:06" />
+<t fpl-id="4" a="" />
+<t fpl-id="5" />
+<t fpl-id="6" />
+<t fpl-id="7" />
+<t fpl-id="8" a="00:12" d="00:13" />
+<t fpl-id="9" a="00:16" d="00:17" />
+<t fpl-id="10" />
+<t fpl-id="11" a="00:23" d="00:24" />
+<t fpl-id="12" />
+<t fpl-id="13" />
+<t fpl-id="14" />
+<t fpl-id="15" />
+<t fpl-id="16" a="00:34" d="00:35" />
+<t fpl-id="441" a="00:38" d="00:39" />
+<t fpl-id="17" a="00:41" d="00:42" />
+<t fpl-id="18" a="00:44" d="00:45" />
+<t fpl-id="19" a="00:47" d="00:48" />
+<t fpl-id="20" a="00:52" d="00:53" />
+<t fpl-id="21" a="00:59" d="01:00" />
+<t fpl-id="22" a="01:05" d="01:06" />
+<t fpl-id="23" a="01:12" d="01:13" />
+<t fpl-id="24" a="01:19" d="01:20" />
+<t fpl-id="25" a="01:23" d="01:24" />
+<t fpl-id="26" a="01:29" d="01:30" />
+<t fpl-id="163" a="01:31" d="01:32" />
+<t fpl-id="164" a="01:33" d="01:34" />
+<t fpl-id="165" a="01:36" d="01:37" />
+<t fpl-id="166" a="01:40" d="01:41" />
+<t fpl-id="167" a="01:43" d="01:44" />
+<t fpl-id="168" a="01:47" />
+</tr>
+<tr name="LSO-STB 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="15">
+<t fpl-id="3" d="00:00:30" />
+<t fpl-id="2" a="00:02:32" d="00:03:02" />
+<t fpl-id="86" a="00:04:16" d="00:04:46" />
+<t fpl-id="442" a="" />
+<t fpl-id="87" a="00:07:07" d="00:07:37" />
+<t fpl-id="88" a="00:08:57" d="00:09:27" />
+<t fpl-id="89" a="00:11:09" d="00:11:39" />
+<t fpl-id="91" a="00:13:01" d="00:13:31" />
+<t fpl-id="525" a="" />
+<t fpl-id="526" a="00:18:14" d="00:18:44" />
+<t fpl-id="527" a="00:22:09" d="00:22:39" />
+<t fpl-id="528" a="00:24:52" d="00:25:22" />
+<t fpl-id="529" a="00:27:37" d="00:28:07" />
+<t fpl-id="530" a="00:31:34" d="00:32:04" />
+<t fpl-id="531" a="00:35:32" d="00:36:02" />
+<t fpl-id="532" a="00:41:15" d="00:41:45" />
+<t fpl-id="591" a="00:44:23" d="00:44:53" />
+<t fpl-id="592" a="" />
+<t fpl-id="593" a="00:47:49" d="00:48:19" />
+<t fpl-id="594" a="00:51:38" />
+</tr>
+<tr name="MSM-ROS 1" cm="" d="1111111" fpl-last="" fpl-tfz="" fpl-mbr="" id="4">
+<t fpl-id="106" a="" d="00:00:30" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="100" a="00:02,71" d="00:03,21" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="99" a="00:05:11" d="00:05,51" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="98" a="00:07,28" d="00:07,78" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="97" a="00:08,81" d="00:09,31" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="96" a="00:11:12" d="00:11,53" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="95" a="00:12,91" d="00:13,41" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="94" a="00:14,46" d="00:14,96" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="93" a="00:16,18" d="00:16,68" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="91" a="00:19,23" d="00:19,73" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="92" a="00:22:13" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+</tr>
+<tr name="ORI-STR 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="7">
+<t fpl-id="3" a="" d="00:00:30" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="2" a="00:02:17" d="00:02:47" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="86" a="00:03:54" d="00:04:24" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="442" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="87" a="00:06:35" d="00:07:05" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="88" a="00:08:27" d="00:08:57" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="89" a="00:10:15" d="00:10:45" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="93" a="00:13:01" d="00:13:31" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="94" a="00:14:44" d="00:15:14" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="95" a="00:16:17" d="00:16:47" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="96" a="00:18:10" d="00:18:40" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="97" a="00:20:26" d="00:20:56" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="98" a="00:21:58" d="00:22:28" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="99" a="00:24:14" d="00:24:44" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="100" a="00:26:29" d="00:26:59" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="101" a="00:29:30" d="00:30" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="102" a="00:31:18" d="00:31:48" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="103" a="00:32:57" d="00:33:27" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="104" a="00:35:43" d="00:36:13" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="105" a="00:37:13" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+</tr>
+<tr name="ROS-MSM 1" cm="" d="1111111" fpl-last="" fpl-tfz="" fpl-mbr="" id="6">
+<t fpl-id="92" a="" d="00:00,50" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="91" a="00:02,75" d="00:03,25" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="93" a="00:05,73" d="00:06,23" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="94" a="00:07,45" d="00:07,95" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="95" a="00:09" d="00:09,50" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="96" a="00:10,88" d="00:11,38" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="97" a="00:13,15" d="00:13,65" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="98" a="00:14,68" d="00:15,18" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="99" a="00:16,95" d="00:17,45" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="100" a="00:19,20" d="00:19,70" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="106" d="" a="00:22:03" />
+</tr>
+<tr name="ROS-STR 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5">
+<t fpl-id="92" d="00:00:30" a="" />
+<t fpl-id="91" a="00:02:45" d="00:03:15" />
+<t fpl-id="93" a="00:05:44" d="00:06:14" />
+<t fpl-id="94" a="00:07:27" d="00:07:57" />
+<t fpl-id="95" a="00:09" d="00:09:30" />
+<t fpl-id="96" a="00:10:53" d="00:11:23" />
+<t fpl-id="97" a="00:13:09" d="00:13:39" />
+<t fpl-id="98" a="00:14:41" d="00:15:11" />
+<t fpl-id="99" a="00:16:57" d="00:17:27" />
+<t fpl-id="100" a="00:19:12" d="00:19:42" />
+<t fpl-id="101" a="00:22:13" d="00:22:43" />
+<t fpl-id="102" a="00:24:01" d="00:24:31" />
+<t fpl-id="103" a="00:25:40" d="00:26:10" />
+<t fpl-id="104" a="00:28:26" d="00:28:56" />
+<t fpl-id="105" a="00:29:56" fpl-tr="0" fpl-rq="1" d="" />
+</tr>
+<tr name="SDO-BAR 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="42">
+<t fpl-id="599" d="00:00:30" />
+<t fpl-id="598" a="00:01" d="00:01" />
+<t fpl-id="597" />
+<t fpl-id="596" />
+<t fpl-id="595" a="00:04" d="00:05" />
+<t fpl-id="594" a="00:06" d="00:09" />
+<t fpl-id="593" a="" />
+<t fpl-id="592" a="00:12" d="00:12" />
+<t fpl-id="591" a="00:15" d="00:16" />
+<t fpl-id="532" a="00:18" d="00:21" />
+<t fpl-id="539" a="00:24" d="00:24" />
+<t fpl-id="538" a="00:27" d="00:27" />
+<t fpl-id="537" a="00:29" d="00:30" />
+<t fpl-id="536" a="00:31" d="00:32" />
+<t fpl-id="535" a="00:33" d="00:33" />
+<t fpl-id="534" a="00:35" d="00:35" />
+<t fpl-id="533" a="00:36" d="" />
+</tr>
+<tr name="STB-LSO 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="16">
+<t fpl-id="594" d="00:00:30" />
+<t fpl-id="593" a="00:03:45" d="00:04:15" />
+<t fpl-id="592" d="" a="" />
+<t fpl-id="591" a="00:07:11" d="00:07:41" />
+<t fpl-id="532" a="00:10:24" d="00:10:54" />
+<t fpl-id="531" a="00:16:04" d="00:16:34" />
+<t fpl-id="530" a="00:20:02" d="00:20:32" />
+<t fpl-id="529" a="00:23:58" d="00:24:28" />
+<t fpl-id="528" a="00:26:43" d="00:27:13" />
+<t fpl-id="527" a="00:29:26" d="00:29:56" />
+<t fpl-id="526" a="00:33:26" d="00:33:56" />
+<t fpl-id="525" a="" d="" />
+<t fpl-id="91" d="00:39:12" a="00:38:42" />
+<t fpl-id="89" a="00:40:34" d="00:41:04" />
+<t fpl-id="88" a="00:42:46" d="00:43:16" />
+<t fpl-id="87" a="00:44:36" d="00:45:06" />
+<t fpl-id="442" a="" />
+<t fpl-id="86" a="00:47:26" d="00:47:56" />
+<t fpl-id="2" a="00:49:11" d="00:49:41" />
+<t fpl-id="3" a="00:51:44" d="" />
+</tr>
+<tr name="STR-ORI 1" cm="" d="1111111" fpl-last="" fpl-tfz="" fpl-mbr="" id="3">
+<t fpl-id="105" a="" d="00:00,50" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="104" a="00:01:30" d="00:02" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="103" a="00:04,16" d="00:04,46" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="102" a="00:05:55" d="00:06:25" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="101" a="00:07,70" d="00:08,20" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="100" a="00:10,71" d="00:11,21" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="99" a="00:13:01" d="00:13,51" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="98" a="00:15,28" d="00:15,78" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="97" a="00:16,81" d="00:17,31" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="96" a="00:19:02" d="00:19,53" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="95" a="00:20,91" d="00:21,41" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="94" a="00:22,46" d="00:22,96" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="93" a="00:24,18" d="00:24,68" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="89" a="00:27:01" d="00:27:31" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="88" a="00:28:51" d="00:29:21" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="87" a="00:30:43" d="00:31:13" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="442" a="" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="86" a="00:33:23" d="00:33:53" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="2" a="00:34:59" d="00:35:29" at="" dt="" fpl-tr="0" fpl-zlm="" />
+<t fpl-id="3" a="00:37:16" d="" at="" dt="" fpl-tr="0" fpl-zlm="" />
+</tr>
+<tr name="STR-ROS 1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2">
+<t fpl-id="105" a="" d="00:00:30" />
+<t fpl-id="104" a="00:01:30" d="00:02" />
+<t fpl-id="103" d="00:04:46" a="00:04:16" />
+<t fpl-id="102" d="00:06:25" a="00:05:55" />
+<t fpl-id="101" d="00:08:12" a="00:07:42" />
+<t fpl-id="100" d="00:11:13" a="00:10:43" />
+<t fpl-id="99" d="00:13:31" a="00:13:01" />
+<t fpl-id="98" d="00:15:47" a="00:15:17" />
+<t fpl-id="97" d="00:17:19" a="00:16:49" />
+<t fpl-id="96" d="00:19:32" a="00:19:02" />
+<t fpl-id="95" d="00:21:25" a="00:20:55" />
+<t fpl-id="94" d="00:22:58" a="00:22:28" />
+<t fpl-id="93" d="00:24:41" a="00:24:11" />
+<t fpl-id="91" d="00:27:44" a="00:27:14" />
+<t fpl-id="92" a="00:30:03" d="" />
+</tr>
+<tr name="STR-ROS 2" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="17">
+<t fpl-id="105" a="" d="04:01:00" />
+<t fpl-id="104" a="04:02:00" d="04:02:30" />
+<t fpl-id="103" d="04:05:16" a="04:04:46" />
+<t fpl-id="102" d="04:06:55" a="04:06:25" />
+<t fpl-id="101" d="04:08:42" a="04:08:12" />
+<t fpl-id="100" d="04:11:43" a="04:11:13" />
+<t fpl-id="99" d="04:14:01" a="04:13:31" />
+<t fpl-id="98" d="04:16:17" a="04:15:47" />
+<t fpl-id="97" d="04:17:49" a="04:17:19" />
+<t fpl-id="96" d="04:20:02" a="04:19:32" />
+<t fpl-id="95" d="04:21:55" a="04:21:25" />
+<t fpl-id="94" d="04:23:28" a="04:22:58" />
+<t fpl-id="93" d="04:25:11" a="04:24:41" />
+<t fpl-id="91" d="04:28:14" a="04:27:44" />
+<t fpl-id="92" a="04:30:33" d="" />
+</tr>
+<tr name="STR-ROS 3" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="18">
+<t fpl-id="105" a="" d="04:21:00" />
+<t fpl-id="104" a="04:22:00" d="04:22:30" />
+<t fpl-id="103" d="04:25:16" a="04:24:46" />
+<t fpl-id="102" d="04:26:55" a="04:26:25" />
+<t fpl-id="101" d="04:28:42" a="04:28:12" />
+<t fpl-id="100" d="04:31:43" a="04:31:13" />
+<t fpl-id="99" d="04:34:01" a="04:33:31" />
+<t fpl-id="98" d="04:36:17" a="04:35:47" />
+<t fpl-id="97" d="04:37:49" a="04:37:19" />
+<t fpl-id="96" d="04:40:02" a="04:39:32" />
+<t fpl-id="95" d="04:41:55" a="04:41:25" />
+<t fpl-id="94" d="04:43:28" a="04:42:58" />
+<t fpl-id="93" d="04:45:11" a="04:44:41" />
+<t fpl-id="91" d="04:48:14" a="04:47:44" />
+<t fpl-id="92" a="04:50:33" d="" />
+</tr>
+<tr name="STR-ROS 4" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="19">
+<t fpl-id="105" a="" d="06:01:00" />
+<t fpl-id="104" a="06:02:00" d="06:02:30" />
+<t fpl-id="103" d="06:05:16" a="06:04:46" />
+<t fpl-id="102" d="06:06:55" a="06:06:25" />
+<t fpl-id="101" d="06:08:42" a="06:08:12" />
+<t fpl-id="100" d="06:11:43" a="06:11:13" />
+<t fpl-id="99" d="06:14:01" a="06:13:31" />
+<t fpl-id="98" d="06:16:17" a="06:15:47" />
+<t fpl-id="97" d="06:17:49" a="06:17:19" />
+<t fpl-id="96" d="06:20:02" a="06:19:32" />
+<t fpl-id="95" d="06:21:55" a="06:21:25" />
+<t fpl-id="94" d="06:23:28" a="06:22:58" />
+<t fpl-id="93" d="06:25:11" a="06:24:41" />
+<t fpl-id="91" d="06:28:14" a="06:27:44" />
+<t fpl-id="92" a="06:30:33" d="" />
+</tr>
+<tr name="STR-ROS 5" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="20">
+<t fpl-id="105" a="" d="06:21:00" />
+<t fpl-id="104" a="06:22:00" d="06:22:30" />
+<t fpl-id="103" d="06:25:16" a="06:24:46" />
+<t fpl-id="102" d="06:26:55" a="06:26:25" />
+<t fpl-id="101" d="06:28:42" a="06:28:12" />
+<t fpl-id="100" d="06:31:43" a="06:31:13" />
+<t fpl-id="99" d="06:34:01" a="06:33:31" />
+<t fpl-id="98" d="06:36:17" a="06:35:47" />
+<t fpl-id="97" d="06:37:49" a="06:37:19" />
+<t fpl-id="96" d="06:40:02" a="06:39:32" />
+<t fpl-id="95" d="06:41:55" a="06:41:25" />
+<t fpl-id="94" d="06:43:28" a="06:42:58" />
+<t fpl-id="93" d="06:45:11" a="06:44:41" />
+<t fpl-id="91" d="06:48:14" a="06:47:44" />
+<t fpl-id="92" a="06:50:33" d="" />
+</tr>
+<tr name="STR-ROS 6" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="21">
+<t fpl-id="105" a="" d="08:01:00" />
+<t fpl-id="104" a="08:02:00" d="08:02:30" />
+<t fpl-id="103" d="08:05:16" a="08:04:46" />
+<t fpl-id="102" d="08:06:55" a="08:06:25" />
+<t fpl-id="101" d="08:08:42" a="08:08:12" />
+<t fpl-id="100" d="08:11:43" a="08:11:13" />
+<t fpl-id="99" d="08:14:01" a="08:13:31" />
+<t fpl-id="98" d="08:16:17" a="08:15:47" />
+<t fpl-id="97" d="08:17:49" a="08:17:19" />
+<t fpl-id="96" d="08:20:02" a="08:19:32" />
+<t fpl-id="95" d="08:21:55" a="08:21:25" />
+<t fpl-id="94" d="08:23:28" a="08:22:58" />
+<t fpl-id="93" d="08:25:11" a="08:24:41" />
+<t fpl-id="91" d="08:28:14" a="08:27:44" />
+<t fpl-id="92" a="08:30:33" d="" />
+</tr>
+<tr name="STR-ROS 7" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="22">
+<t fpl-id="105" a="" d="08:21:00" />
+<t fpl-id="104" a="08:22:00" d="08:22:30" />
+<t fpl-id="103" d="08:25:16" a="08:24:46" />
+<t fpl-id="102" d="08:26:55" a="08:26:25" />
+<t fpl-id="101" d="08:28:42" a="08:28:12" />
+<t fpl-id="100" d="08:31:43" a="08:31:13" />
+<t fpl-id="99" d="08:34:01" a="08:33:31" />
+<t fpl-id="98" d="08:36:17" a="08:35:47" />
+<t fpl-id="97" d="08:37:49" a="08:37:19" />
+<t fpl-id="96" d="08:40:02" a="08:39:32" />
+<t fpl-id="95" d="08:41:55" a="08:41:25" />
+<t fpl-id="94" d="08:43:28" a="08:42:58" />
+<t fpl-id="93" d="08:45:11" a="08:44:41" />
+<t fpl-id="91" d="08:48:14" a="08:47:44" />
+<t fpl-id="92" a="08:50:33" d="" />
+</tr>
+<tr name="STR-ROS 8" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="23">
+<t fpl-id="105" a="" d="10:01:00" />
+<t fpl-id="104" a="10:02:00" d="10:02:30" />
+<t fpl-id="103" d="10:05:16" a="10:04:46" />
+<t fpl-id="102" d="10:06:55" a="10:06:25" />
+<t fpl-id="101" d="10:08:42" a="10:08:12" />
+<t fpl-id="100" d="10:11:43" a="10:11:13" />
+<t fpl-id="99" d="10:14:01" a="10:13:31" />
+<t fpl-id="98" d="10:16:17" a="10:15:47" />
+<t fpl-id="97" d="10:17:49" a="10:17:19" />
+<t fpl-id="96" d="10:20:02" a="10:19:32" />
+<t fpl-id="95" d="10:21:55" a="10:21:25" />
+<t fpl-id="94" d="10:23:28" a="10:22:58" />
+<t fpl-id="93" d="10:25:11" a="10:24:41" />
+<t fpl-id="91" d="10:28:14" a="10:27:44" />
+<t fpl-id="92" a="10:30:33" d="" />
+</tr>
+<tr name="STR-ROS 9" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="24">
+<t fpl-id="105" a="" d="10:21:00" />
+<t fpl-id="104" a="10:22:00" d="10:22:30" />
+<t fpl-id="103" d="10:25:16" a="10:24:46" />
+<t fpl-id="102" d="10:26:55" a="10:26:25" />
+<t fpl-id="101" d="10:28:42" a="10:28:12" />
+<t fpl-id="100" d="10:31:43" a="10:31:13" />
+<t fpl-id="99" d="10:34:01" a="10:33:31" />
+<t fpl-id="98" d="10:36:17" a="10:35:47" />
+<t fpl-id="97" d="10:37:49" a="10:37:19" />
+<t fpl-id="96" d="10:40:02" a="10:39:32" />
+<t fpl-id="95" d="10:41:55" a="10:41:25" />
+<t fpl-id="94" d="10:43:28" a="10:42:58" />
+<t fpl-id="93" d="10:45:11" a="10:44:41" />
+<t fpl-id="91" d="10:48:14" a="10:47:44" />
+<t fpl-id="92" a="10:50:33" d="" />
+</tr>
+<tr name="STR-ROS 10" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="25">
+<t fpl-id="105" a="" d="12:01:00" />
+<t fpl-id="104" a="12:02:00" d="12:02:30" />
+<t fpl-id="103" d="12:05:16" a="12:04:46" />
+<t fpl-id="102" d="12:06:55" a="12:06:25" />
+<t fpl-id="101" d="12:08:42" a="12:08:12" />
+<t fpl-id="100" d="12:11:43" a="12:11:13" />
+<t fpl-id="99" d="12:14:01" a="12:13:31" />
+<t fpl-id="98" d="12:16:17" a="12:15:47" />
+<t fpl-id="97" d="12:17:49" a="12:17:19" />
+<t fpl-id="96" d="12:20:02" a="12:19:32" />
+<t fpl-id="95" d="12:21:55" a="12:21:25" />
+<t fpl-id="94" d="12:23:28" a="12:22:58" />
+<t fpl-id="93" d="12:25:11" a="12:24:41" />
+<t fpl-id="91" d="12:28:14" a="12:27:44" />
+<t fpl-id="92" a="12:30:33" d="" />
+</tr>
+<tr name="STR-ROS 11" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="26">
+<t fpl-id="105" a="" d="12:21:00" />
+<t fpl-id="104" a="12:22:00" d="12:22:30" />
+<t fpl-id="103" d="12:25:16" a="12:24:46" />
+<t fpl-id="102" d="12:26:55" a="12:26:25" />
+<t fpl-id="101" d="12:28:42" a="12:28:12" />
+<t fpl-id="100" d="12:31:43" a="12:31:13" />
+<t fpl-id="99" d="12:34:01" a="12:33:31" />
+<t fpl-id="98" d="12:36:17" a="12:35:47" />
+<t fpl-id="97" d="12:37:49" a="12:37:19" />
+<t fpl-id="96" d="12:40:02" a="12:39:32" />
+<t fpl-id="95" d="12:41:55" a="12:41:25" />
+<t fpl-id="94" d="12:43:28" a="12:42:58" />
+<t fpl-id="93" d="12:45:11" a="12:44:41" />
+<t fpl-id="91" d="12:48:14" a="12:47:44" />
+<t fpl-id="92" a="12:50:33" d="" />
+</tr>
+<tr name="STR-ROS 12" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="27">
+<t fpl-id="105" a="" d="14:01:00" />
+<t fpl-id="104" a="14:02:00" d="14:02:30" />
+<t fpl-id="103" d="14:05:16" a="14:04:46" />
+<t fpl-id="102" d="14:06:55" a="14:06:25" />
+<t fpl-id="101" d="14:08:42" a="14:08:12" />
+<t fpl-id="100" d="14:11:43" a="14:11:13" />
+<t fpl-id="99" d="14:14:01" a="14:13:31" />
+<t fpl-id="98" d="14:16:17" a="14:15:47" />
+<t fpl-id="97" d="14:17:49" a="14:17:19" />
+<t fpl-id="96" d="14:20:02" a="14:19:32" />
+<t fpl-id="95" d="14:21:55" a="14:21:25" />
+<t fpl-id="94" d="14:23:28" a="14:22:58" />
+<t fpl-id="93" d="14:25:11" a="14:24:41" />
+<t fpl-id="91" d="14:28:14" a="14:27:44" />
+<t fpl-id="92" a="14:30:33" d="" />
+</tr>
+<tr name="STR-ROS 13" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="28">
+<t fpl-id="105" a="" d="14:21:00" />
+<t fpl-id="104" a="14:22:00" d="14:22:30" />
+<t fpl-id="103" d="14:25:16" a="14:24:46" />
+<t fpl-id="102" d="14:26:55" a="14:26:25" />
+<t fpl-id="101" d="14:28:42" a="14:28:12" />
+<t fpl-id="100" d="14:31:43" a="14:31:13" />
+<t fpl-id="99" d="14:34:01" a="14:33:31" />
+<t fpl-id="98" d="14:36:17" a="14:35:47" />
+<t fpl-id="97" d="14:37:49" a="14:37:19" />
+<t fpl-id="96" d="14:40:02" a="14:39:32" />
+<t fpl-id="95" d="14:41:55" a="14:41:25" />
+<t fpl-id="94" d="14:43:28" a="14:42:58" />
+<t fpl-id="93" d="14:45:11" a="14:44:41" />
+<t fpl-id="91" d="14:48:14" a="14:47:44" />
+<t fpl-id="92" a="14:50:33" d="" />
+</tr>
+<tr name="STR-ROS 14" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="29">
+<t fpl-id="105" a="" d="16:01:00" />
+<t fpl-id="104" a="16:02:00" d="16:02:30" />
+<t fpl-id="103" d="16:05:16" a="16:04:46" />
+<t fpl-id="102" d="16:06:55" a="16:06:25" />
+<t fpl-id="101" d="16:08:42" a="16:08:12" />
+<t fpl-id="100" d="16:11:43" a="16:11:13" />
+<t fpl-id="99" d="16:14:01" a="16:13:31" />
+<t fpl-id="98" d="16:16:17" a="16:15:47" />
+<t fpl-id="97" d="16:17:49" a="16:17:19" />
+<t fpl-id="96" d="16:20:02" a="16:19:32" />
+<t fpl-id="95" d="16:21:55" a="16:21:25" />
+<t fpl-id="94" d="16:23:28" a="16:22:58" />
+<t fpl-id="93" d="16:25:11" a="16:24:41" />
+<t fpl-id="91" d="16:28:14" a="16:27:44" />
+<t fpl-id="92" a="16:30:33" d="" />
+</tr>
+<tr name="STR-ROS 15" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="30">
+<t fpl-id="105" a="" d="16:21:00" />
+<t fpl-id="104" a="16:22:00" d="16:22:30" />
+<t fpl-id="103" d="16:25:16" a="16:24:46" />
+<t fpl-id="102" d="16:26:55" a="16:26:25" />
+<t fpl-id="101" d="16:28:42" a="16:28:12" />
+<t fpl-id="100" d="16:31:43" a="16:31:13" />
+<t fpl-id="99" d="16:34:01" a="16:33:31" />
+<t fpl-id="98" d="16:36:17" a="16:35:47" />
+<t fpl-id="97" d="16:37:49" a="16:37:19" />
+<t fpl-id="96" d="16:40:02" a="16:39:32" />
+<t fpl-id="95" d="16:41:55" a="16:41:25" />
+<t fpl-id="94" d="16:43:28" a="16:42:58" />
+<t fpl-id="93" d="16:45:11" a="16:44:41" />
+<t fpl-id="91" d="16:48:14" a="16:47:44" />
+<t fpl-id="92" a="16:50:33" d="" />
+</tr>
+<tr name="STR-ROS 16" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="31">
+<t fpl-id="105" a="" d="18:01:00" />
+<t fpl-id="104" a="18:02:00" d="18:02:30" />
+<t fpl-id="103" d="18:05:16" a="18:04:46" />
+<t fpl-id="102" d="18:06:55" a="18:06:25" />
+<t fpl-id="101" d="18:08:42" a="18:08:12" />
+<t fpl-id="100" d="18:11:43" a="18:11:13" />
+<t fpl-id="99" d="18:14:01" a="18:13:31" />
+<t fpl-id="98" d="18:16:17" a="18:15:47" />
+<t fpl-id="97" d="18:17:49" a="18:17:19" />
+<t fpl-id="96" d="18:20:02" a="18:19:32" />
+<t fpl-id="95" d="18:21:55" a="18:21:25" />
+<t fpl-id="94" d="18:23:28" a="18:22:58" />
+<t fpl-id="93" d="18:25:11" a="18:24:41" />
+<t fpl-id="91" d="18:28:14" a="18:27:44" />
+<t fpl-id="92" a="18:30:33" d="" />
+</tr>
+<tr name="STR-ROS 17" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="32">
+<t fpl-id="105" a="" d="18:21:00" />
+<t fpl-id="104" a="18:22:00" d="18:22:30" />
+<t fpl-id="103" d="18:25:16" a="18:24:46" />
+<t fpl-id="102" d="18:26:55" a="18:26:25" />
+<t fpl-id="101" d="18:28:42" a="18:28:12" />
+<t fpl-id="100" d="18:31:43" a="18:31:13" />
+<t fpl-id="99" d="18:34:01" a="18:33:31" />
+<t fpl-id="98" d="18:36:17" a="18:35:47" />
+<t fpl-id="97" d="18:37:49" a="18:37:19" />
+<t fpl-id="96" d="18:40:02" a="18:39:32" />
+<t fpl-id="95" d="18:41:55" a="18:41:25" />
+<t fpl-id="94" d="18:43:28" a="18:42:58" />
+<t fpl-id="93" d="18:45:11" a="18:44:41" />
+<t fpl-id="91" d="18:48:14" a="18:47:44" />
+<t fpl-id="92" a="18:50:33" d="" />
+</tr>
+<tr name="STR-ROS 18" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="33">
+<t fpl-id="105" a="" d="20:01:00" />
+<t fpl-id="104" a="20:02:00" d="20:02:30" />
+<t fpl-id="103" d="20:05:16" a="20:04:46" />
+<t fpl-id="102" d="20:06:55" a="20:06:25" />
+<t fpl-id="101" d="20:08:42" a="20:08:12" />
+<t fpl-id="100" d="20:11:43" a="20:11:13" />
+<t fpl-id="99" d="20:14:01" a="20:13:31" />
+<t fpl-id="98" d="20:16:17" a="20:15:47" />
+<t fpl-id="97" d="20:17:49" a="20:17:19" />
+<t fpl-id="96" d="20:20:02" a="20:19:32" />
+<t fpl-id="95" d="20:21:55" a="20:21:25" />
+<t fpl-id="94" d="20:23:28" a="20:22:58" />
+<t fpl-id="93" d="20:25:11" a="20:24:41" />
+<t fpl-id="91" d="20:28:14" a="20:27:44" />
+<t fpl-id="92" a="20:30:33" d="" />
+</tr>
+<tr name="STR-ROS 19" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="34">
+<t fpl-id="105" a="" d="20:21:00" />
+<t fpl-id="104" a="20:22:00" d="20:22:30" />
+<t fpl-id="103" d="20:25:16" a="20:24:46" />
+<t fpl-id="102" d="20:26:55" a="20:26:25" />
+<t fpl-id="101" d="20:28:42" a="20:28:12" />
+<t fpl-id="100" d="20:31:43" a="20:31:13" />
+<t fpl-id="99" d="20:34:01" a="20:33:31" />
+<t fpl-id="98" d="20:36:17" a="20:35:47" />
+<t fpl-id="97" d="20:37:49" a="20:37:19" />
+<t fpl-id="96" d="20:40:02" a="20:39:32" />
+<t fpl-id="95" d="20:41:55" a="20:41:25" />
+<t fpl-id="94" d="20:43:28" a="20:42:58" />
+<t fpl-id="93" d="20:45:11" a="20:44:41" />
+<t fpl-id="91" d="20:48:14" a="20:47:44" />
+<t fpl-id="92" a="20:50:33" d="" />
+</tr>
+<tr name="STR-ROS 20" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="35">
+<t fpl-id="105" a="" d="22:01:00" />
+<t fpl-id="104" a="22:02:00" d="22:02:30" />
+<t fpl-id="103" d="22:05:16" a="22:04:46" />
+<t fpl-id="102" d="22:06:55" a="22:06:25" />
+<t fpl-id="101" d="22:08:42" a="22:08:12" />
+<t fpl-id="100" d="22:11:43" a="22:11:13" />
+<t fpl-id="99" d="22:14:01" a="22:13:31" />
+<t fpl-id="98" d="22:16:17" a="22:15:47" />
+<t fpl-id="97" d="22:17:49" a="22:17:19" />
+<t fpl-id="96" d="22:20:02" a="22:19:32" />
+<t fpl-id="95" d="22:21:55" a="22:21:25" />
+<t fpl-id="94" d="22:23:28" a="22:22:58" />
+<t fpl-id="93" d="22:25:11" a="22:24:41" />
+<t fpl-id="91" d="22:28:14" a="22:27:44" />
+<t fpl-id="92" a="22:30:33" d="" />
+</tr>
+<tr name="STR-ROS 21" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="36">
+<t fpl-id="105" a="" d="22:21:00" />
+<t fpl-id="104" a="22:22:00" d="22:22:30" />
+<t fpl-id="103" d="22:25:16" a="22:24:46" />
+<t fpl-id="102" d="22:26:55" a="22:26:25" />
+<t fpl-id="101" d="22:28:42" a="22:28:12" />
+<t fpl-id="100" d="22:31:43" a="22:31:13" />
+<t fpl-id="99" d="22:34:01" a="22:33:31" />
+<t fpl-id="98" d="22:36:17" a="22:35:47" />
+<t fpl-id="97" d="22:37:49" a="22:37:19" />
+<t fpl-id="96" d="22:40:02" a="22:39:32" />
+<t fpl-id="95" d="22:41:55" a="22:41:25" />
+<t fpl-id="94" d="22:43:28" a="22:42:58" />
+<t fpl-id="93" d="22:45:11" a="22:44:41" />
+<t fpl-id="91" d="22:48:14" a="22:47:44" />
+<t fpl-id="92" a="22:50:33" d="" />
+</tr>
+</trains>
+<transitions />
+<vehicles />
+<afpl_attrs font="" hwfont="" shT="true" omit-single-tr="true" tmpl="builtin:FPLedit.Aushangfahrplan/Templates/SvgTemplate.fpltmpl" tp="" sp="">
+<css>
+</css>
+</afpl_attrs>
+<bfpl_attrs font="" shC="false" shD="false" tmpl="builtin:FPLedit.Buchfahrplan/Templates/StdTemplate.fpltmpl" tp="" sp="">
+<css>
+</css>
+</bfpl_attrs>
+<kfpl_attrs font="" hefont="" tmpl="builtin:FPLedit.Kursbuch/Templates/KfplTemplate.fpltmpl" tp="" sp="">
+<css>
+</css>
+</kfpl_attrs>
+</jTrainGraph_timetable>

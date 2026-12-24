@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Marcha: horários de comboios, desenhados no gráfico</title>
+<meta name="description" content="Editor de redes, horários e gráficos de marchas de comboios para o browser, o computador e o Android.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="repositorio" content="">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="editor/marca.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topo carris"><div class="larg"><a class="marca" href="index.html" aria-label="Marcha, página inicial"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="var(--tinta)"/><path d="M4 7.5H24M4 20.5H24" stroke="var(--papel)" opacity=".55"/><path d="M5 20.5L9.5 7.5L14 20.5L18.5 7.5L23 20.5" fill="none" stroke="var(--papel)" stroke-width="2.3" stroke-linejoin="bevel"/></svg><span>Marcha</span></a><nav aria-label="Principal"><a href="index.html#descarregar">Descarregar</a><a href="documentacao.html">Documentação</a><a href="tutoriais.html">Tutoriais</a><a class="btn pri" href="editor/index.html"><span><span class="so-pc">Abrir o </span>editor</span></a></nav></div></header>
+<main>
+<section class="abre"><div class="larg"><h1>Horários de comboios, desenhados no gráfico</h1><p class="forte">Escreve a linha, escolhe a cadência e vê na hora onde dois comboios querem a mesma via.</p><div class="fila"><a class="btn g pri" href="#descarregar" data-ic="guarda">Descarregar</a><a class="btn g" href="editor/index.html">Usar no browser</a></div></div>
+<div id="heroi"><canvas id="tela" role="img" aria-label="Gráfico de marchas da Linha do Vouga num domingo. O 13101 e o 5116 encontram-se na via única."></canvas><div id="cartao" hidden><b></b><p></p><button class="btn pri" data-ic="certo">Aplicar</button></div></div></section>
+
+<section><div class="larg"><h2>Do nome das estações ao comboio a andar</h2><div class="tres">
+<div><h3>Escreve a linha de seguida</h3><p>Nome, quilómetros, número de vias, Enter. O nome de uma estação que já existe liga duas linhas.</p></div>
+<div><h3>Cria um serviço numa caixa</h3><p>De onde, para onde, a que horas, de quanto em quanto tempo e com regresso. As horas em cada estação saem calculadas.</p></div>
+<div><h3>Acerta no gráfico</h3><p>Arrasta um comboio inteiro, ou só a partida de uma estação. Também podes escrever as horas na tabela.</p></div></div>
+<figure style="margin-top:44px"><img src="imagens/grafico.webp" width="1600" height="1000" alt="Gráfico de marchas com o comboio 13101 escolhido e a ficha de horário ao lado" loading="lazy"></figure></div></section>
+
+<section class="quadro"><div class="larg"><h2>A rede em duas vistas</h2><p class="forte" style="margin-top:12px;color:var(--tinta)">No mapa, cada estação está no seu lugar. No esquema, a mesma rede fica como um mapa de metro, desenhada sozinha. O relógio põe os comboios a andar nas duas.</p><figure style="margin-top:32px"><img src="imagens/portugal.webp" width="1600" height="1000" alt="A rede Comboios de Portugal em esquema, com etiquetas amarelas nos comboios em circulação" loading="lazy"><figcaption>A rede «Comboios de Portugal», com 625 estações e 27 linhas.</figcaption></figure></div></section>
+
+<section><div class="larg"><h2>O mesmo projeto no computador e no telemóvel</h2><div class="lado"><div class="duas" style="grid-template-columns:1fr;margin:0;gap:26px">
+<div><h3>Exportar</h3><p>Um projeto é um ficheiro só, com a rede e todos os comboios.</p></div><div><h3>Levar</h3><p>Partilha-o por Drive, e-mail ou cabo, como qualquer ficheiro.</p></div><div><h3>Abrir</h3><p>Abre igual no site, no computador e no Android. O FPLedit também o abre, porque o formato é o .fpl.</p></div><div class="fila"><a class="btn" href="tutoriais.html#levar">Ver como se faz</a></div></div>
+<figure class=tel><img src="imagens/android-grafico.webp" width="620" height="1377" alt="A aplicação Android com o mesmo gráfico" loading="lazy"></figure></div></div></section>
+
+<section id="descarregar"><div class="larg"><h2>Descarregar</h2><p class="forte" id="versao" style="margin-top:12px">As aplicações aparecem aqui quando houver uma versão no GitHub. Até lá, o editor no browser faz o mesmo.</p>
+<ul class="baixa" id="descargas">
+<li data-so="windows"><span data-ic="computador"></span><span><b>Windows</b><small>Windows 10 ou mais recente, 64 bits.</small></span></li>
+<li data-so="linux"><span data-ic="computador"></span><span><b>Linux</b><small>AppImage: dá-lhe permissão para executar e abre.</small></span></li>
+<li data-so="android"><span data-ic="telemovel"></span><span><b>Android</b><small>Android 8 ou mais recente. Instala-se pelo ficheiro .apk.</small></span></li>
+<li><span data-ic="globo"></span><span><b>Browser</b><small>Sem instalar nada. O projeto fica guardado neste browser.</small></span><a class="btn" href="editor/index.html">Abrir o editor</a></li></ul></div></section>
+</main>
+<footer><div class="larg"><p>Marcha: redes, horários e gráficos de comboios. Lê e escreve ficheiros .fpl do FPLedit e do JTrainGraph, mas não pertence a nenhum dos dois.</p><a href="documentacao.html">Documentação</a><a href="tutoriais.html">Tutoriais</a></div></footer>
+<script src="editor/icones.js"></script>
+<script src="editor/projeto.js"></script>
+<script src="editor/rede.js"></script>
+<script src="editor/grafico.js"></script>
+<script src="site.js"></script>
+<script>
+// O gráfico da entrada é o do editor, com a linha de exemplo: dá para arrastar os comboios.
+(async () => {
+  const tela = document.getElementById('tela'), cx = document.getElementById('cartao'); let P;
+  try { const r = await fetch('exemplos/linha-do-vouga.fpl'); if (!r.ok) throw 0; P = new Projeto(await r.text(), 'Linha do Vouga'); } catch { document.getElementById('heroi').hidden = true; return; }
+  let com = null; const muda = f => { try { f(); com = P.comboios.find(c => c.nome === com?.nome) ?? null; } catch {} mostra(); };
+  const g = new VistaGrafico(tela, { escolhe: c => { com = c; mostra(); }, desloca: (c, s, k) => { com = c; muda(() => P.desloca(c, s, k, k > 0)); }, conflito() {} });
+  function mostra() { g.poe(P, P.percursos[0], com, 6); const f = P.conflitos.find(f => f.x.c.dias[6] === '1' && f.y.c.dias[6] === '1'), s = f && P.solucoes(f)[0]; cx.hidden = !f; if (!f) return; const t = textoConflito(f); cx.querySelector('b').textContent = t.titulo; cx.querySelector('p').textContent = t.texto + (s ? ` O ${s.c.nome} pode esperar ${(s.seg / 60).toLocaleString('pt-PT')} min em ${s.c.par[s.k].e.nome}.` : ' Arrasta um dos comboios.'); const b = cx.querySelector('button'); b.hidden = !s; b.onclick = () => { com = s.c; muda(() => P.resolve(s)); }; }
+  const cores = () => { const s = document.body.appendChild(document.createElement('i')), c = {}; for (const n of ['papel', 'linha', 'borda', 'tinta', 'tinta2', 'vermelho', 'l0']) { s.style.color = `var(--${n})`; c[n] = getComputedStyle(s).color; } s.remove(); g.cor = c; g.escuro = +/\d+/.exec(c.papel)[0] < 90; g.desenha(); };
+  cores(); matchMedia('(prefers-color-scheme:dark)').onchange = cores; await Promise.all([500, 600].map(p => document.fonts.load(`${p} 13px 'Barlow Semi Condensed'`)));
+  // aqui a roda do rato continua a rolar a página: o zoom é do editor
+  tela.addEventListener('wheel', e => e.stopImmediatePropagation(), { capture: true });
+  let feito = false; new ResizeObserver(() => { const r = tela.getBoundingClientRect(); g.tamanho(r.width, r.height); if (!feito) { feito = true; mostra(); const h = r.width < 700 ? 1.7 : r.width < 1100 ? 3 : 5; g.V.kx = (g.W - g.esq) / (h * 3600); g.V.t0 = (13.8 - h * .42) * 3600; g.prende(); g.desenha(); } }).observe(tela);
+})();
+</script>
+</body>
+</html>

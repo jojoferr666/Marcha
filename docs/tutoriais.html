@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Tutoriais · Marcha</title>
+<meta name="description" content="Passo a passo: a primeira linha, um conflito, levar um projeto para o telemóvel e importar do FPLedit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="repositorio" content="">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="editor/marca.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topo carris"><div class="larg"><a class="marca" href="index.html" aria-label="Marcha, página inicial"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="var(--tinta)"/><path d="M4 7.5H24M4 20.5H24" stroke="var(--papel)" opacity=".55"/><path d="M5 20.5L9.5 7.5L14 20.5L18.5 7.5L23 20.5" fill="none" stroke="var(--papel)" stroke-width="2.3" stroke-linejoin="bevel"/></svg><span>Marcha</span></a><nav aria-label="Principal"><a href="index.html#descarregar">Descarregar</a><a href="documentacao.html">Documentação</a><a href="tutoriais.html" aria-current=page>Tutoriais</a><a class="btn pri" href="editor/index.html"><span><span class="so-pc">Abrir o </span>editor</span></a></nav></div></header>
+<main>
+<div class="larg doc"><aside aria-label="Nesta página"><ol><li><a href="#primeira">A primeira linha e o primeiro comboio</a></li><li><a href="#conflito">Resolver um conflito</a></li><li><a href="#levar">Levar um projeto para o telemóvel</a></li><li><a href="#importar">Trazer uma rede do FPLedit ou do JTrainGraph</a></li></ol></aside><article><h1>Tutoriais</h1><p class="forte">Cada um faz-se em poucos minutos. Podes fazê-los no <a href="editor/index.html">editor do browser</a>, na aplicação de computador ou no Android.</p>
+<h2 id="primeira">A primeira linha e o primeiro comboio</h2>
+<ol class="passos">
+<li><h3>Cria o projeto</h3><p>Carrega em <strong>Novo</strong> e escreve um nome.</p></li>
+<li><h3>Escreve as estações</h3><p>Aveiro, 3 vias, Enter. Eixo, 7,4 km, 2 vias, Enter. Águeda, 14,5 km, 3 vias. Depois <strong>Acrescentar</strong>.</p><figure><img src="imagens/estacoes.webp" width="1600" height="1000" alt="Três estações escritas na lista, com quilómetros e vias" loading="lazy"></figure></li>
+<li><h3>Cria os comboios</h3><p>No <strong>Gráfico</strong>, carrega em <strong>Novo comboio</strong>. Número 5101, parte às 07:45, liga «Repetir ao longo do dia» a cada 60 minutos e «Com regresso».</p><svg class="des" viewBox="0 0 700 130" role="img" aria-label="Uma ida e um regresso repetidos de hora a hora" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 24L110 104" stroke="var(--l0)" stroke-width="3"/><path d="M130 104L180 24" stroke="var(--l0)" stroke-width="3"/><path d="M210 24L260 104" stroke="var(--l0)" stroke-width="3"/><path d="M280 104L330 24" stroke="var(--l0)" stroke-width="3"/><path d="M360 24L410 104" stroke="var(--l0)" stroke-width="3"/><path d="M430 104L480 24" stroke="var(--l0)" stroke-width="3"/><path d="M510 24L560 104" stroke="var(--l0)" stroke-width="3"/><path d="M580 104L630 24" stroke="var(--l0)" stroke-width="3"/><path d="M30 24H670M30 104H670" opacity=".5"/><text x="30" y="16" text-anchor="start" stroke="none" >Aveiro</text><text x="30" y="124" text-anchor="start" stroke="none" >Águeda</text></svg></li>
+<li><h3>Vê-os a andar</h3><p>Na <strong>Rede</strong>, carrega no triângulo do relógio.</p></li></ol>
+<h2 id="conflito">Resolver um conflito</h2>
+<p>Descarrega a <a href="exemplos/linha-do-vouga.fpl" download>Linha do Vouga</a> e abre-a. As estações são reais, os horários, os quilómetros e as vias são inventados para o exemplo.</p><ol class="passos">
+<li><h3>Abre os Conflitos</h3><p>O 13101 e o 5116 encontram-se entre Taipa-Requeixo e Travassô, onde só há uma via.</p><svg class="des" viewBox="0 0 700 130" role="img" aria-label="Dois comboios em sentidos contrários num troço de via única" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 65H660" stroke-width="4"/><path d="M40 65C70 65 70 35 100 35H140C170 35 170 65 200 65M500 65C530 65 530 35 560 35H600C630 35 630 65 660 65" stroke-width="4"/><rect x="250" y="50" width="76" height="30" rx="4" fill="#191C16"/><rect x="374" y="50" width="76" height="30" rx="4" fill="#191C16"/><text x="288" y="70" text-anchor="middle" stroke="none" style="fill:#F4C20D">13101</text><text x="412" y="70" text-anchor="middle" stroke="none" style="fill:#F4C20D">5116</text><path d="M332 65H342M368 65H358" stroke="var(--vermelho)" stroke-width="4"/><text x="120" y="24" text-anchor="middle" stroke="none" >Eixo</text><text x="580" y="24" text-anchor="middle" stroke="none" >Travassô</text><text x="350" y="112" text-anchor="middle" stroke="none" >só cabe um</text></svg></li>
+<li><h3>Vê as soluções</h3><p>O 5116 pode esperar 4,5 minutos em Travassô, onde há desvio. Mas isso atrasa-o, e fica outro conflito mais à frente.</p><figure><img src="imagens/conflito.webp" width="1600" height="1000" alt="As duas soluções propostas" loading="lazy"></figure></li>
+<li><h3>Ou resolve à mão</h3><p>Escolhe o 13101 no gráfico e arrasta-o para a esquerda, até partir às 13:15. Assim os dois cruzam-se em Travassô e não fica nenhum conflito.</p></li></ol>
+<h2 id="levar">Levar um projeto para o telemóvel</h2>
+<svg class="des" viewBox="0 0 700 136" role="img" aria-label="O ficheiro .fpl sai do computador, passa pelo Drive ou e-mail e abre no telemóvel" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="24" width="120" height="76" rx="6"/><path d="M60 118H100M80 100V118"/><path d="M34 84L58 40L82 84L106 40L126 78" stroke="var(--l0)" stroke-width="3"/><path d="M156 68H206M197 60L206 68L197 76"/><path d="M222 30H262L282 50V106H222ZM262 30V50H282"/><text x="252" y="86" text-anchor="middle" stroke="none" >.fpl</text><path d="M300 68H350M341 60L350 68L341 76"/><path d="M382 92A22 22 0 0 1 386 49A30 30 0 0 1 442 46A24 24 0 0 1 452 92Z"/><text x="418" y="116" text-anchor="middle" stroke="none" >Drive, e-mail, cabo</text><path d="M490 68H540M531 60L540 68L531 76"/><rect x="566" y="14" width="62" height="110" rx="10"/><path d="M576 92L588 40L600 92L612 40L618 66" stroke="var(--l0)" stroke-width="3"/></svg><ol class="passos">
+<li><h3>Exporta</h3><p>No computador ou no site, carrega em <strong>Exportar</strong>. Fica um ficheiro .fpl.</p></li>
+<li><h3>Manda-o para o telemóvel</h3><p>Põe-no no Google Drive, manda-o por e-mail ou copia-o por cabo.</p></li>
+<li><h3>Abre-o</h3><p>No telemóvel, toca no ficheiro e escolhe <strong>Marcha</strong>. Se o Marcha não aparecer, abre a aplicação e carrega na pasta, em cima à direita.</p></li>
+<li><h3>E de volta</h3><p>No telemóvel, carrega em <strong>Exportar</strong>, em cima à direita, e partilha. No computador, <strong>Abrir</strong>.</p></li></ol><p>São duas cópias. O que mudares numa não aparece na outra até voltares a exportar.</p>
+<h2 id="importar">Trazer uma rede do FPLedit ou do JTrainGraph</h2>
+<ol class="passos"><li><h3>Abre o ficheiro .fpl</h3><p>Carrega em <strong>Abrir</strong>, ou larga o ficheiro na janela. Serve o mesmo ficheiro que usas no FPLedit.</p></li><li><h3>Diz onde há via dupla</h3><p>Escolhe uma linha na lista e muda «Vias em toda a linha». Sem isto, todos os cruzamentos fora das estações contam como conflito.</p></li><li><h3>Guarda com outro nome</h3><p>Assim o ficheiro original fica como estava, até confirmares que está tudo bem.</p></li></ol>
+</article></div>
+</main>
+<footer><div class="larg"><p>Marcha: redes, horários e gráficos de comboios. Lê e escreve ficheiros .fpl do FPLedit e do JTrainGraph, mas não pertence a nenhum dos dois.</p><a href="documentacao.html">Documentação</a><a href="tutoriais.html">Tutoriais</a></div></footer>
+<script src="editor/icones.js"></script>
+</body>
+</html>

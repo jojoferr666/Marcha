@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Documentação · Marcha</title>
+<meta name="description" content="Como funciona o Marcha: rede, comboios, gráfico, conflitos, ficheiros e atalhos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="repositorio" content="">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="editor/marca.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topo carris"><div class="larg"><a class="marca" href="index.html" aria-label="Marcha, página inicial"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="var(--tinta)"/><path d="M4 7.5H24M4 20.5H24" stroke="var(--papel)" opacity=".55"/><path d="M5 20.5L9.5 7.5L14 20.5L18.5 7.5L23 20.5" fill="none" stroke="var(--papel)" stroke-width="2.3" stroke-linejoin="bevel"/></svg><span>Marcha</span></a><nav aria-label="Principal"><a href="index.html#descarregar">Descarregar</a><a href="documentacao.html" aria-current=page>Documentação</a><a href="tutoriais.html">Tutoriais</a><a class="btn pri" href="editor/index.html"><span><span class="so-pc">Abrir o </span>editor</span></a></nav></div></header>
+<main>
+<div class="larg doc"><aside aria-label="Nesta página"><ol><li><a href="#rede">Rede</a></li><li><a href="#comboios">Comboios</a></li><li><a href="#grafico">Gráfico</a></li><li><a href="#conflitos">Conflitos</a></li><li><a href="#ficheiros">Ficheiros</a></li><li><a href="#teclas">Teclas</a></li><li><a href="#falta">O que ainda não faz</a></li></ol></aside><article><h1>Documentação</h1><p class="forte">O que cada parte faz e as regras que o Marcha segue. Para aprender a fazer, começa pelos <a href="tutoriais.html">tutoriais</a>.</p>
+<h2 id="rede">Rede</h2>
+<p>Uma rede tem linhas, e cada linha tem estações por ordem de quilómetro. Uma estação pode estar em várias linhas, com um quilómetro diferente em cada uma.</p>
+<h3>Acrescentar estações</h3><ul><li>A partir do fim de uma linha, a linha continua.</li><li>A partir de outra estação, nasce uma linha nova nesse sítio.</li><li>Se a última estação da lista já existir, as duas linhas ficam ligadas.</li><li>Para pôr uma estação a meio, escolhe a linha e escreve o quilómetro. Os comboios que lá passam passam também na estação nova.</li></ul>
+<h3>Vias</h3><p>Há dois números diferentes. As vias <strong>da estação</strong> dizem quantos comboios lá cabem ao mesmo tempo. As vias <strong>entre estações</strong> dizem se dois comboios em sentidos contrários se podem cruzar no caminho. Sem indicação, a estação tem sempre lugar e o troço é de via única.</p>
+<h3>Localização e esquema</h3><p>A localização usa as posições guardadas no ficheiro, e «Mover estações» deixa arrastá-las. O esquema é calculado: estações à mesma distância, linhas só na horizontal, na vertical ou a 45 graus. O mesmo ficheiro dá o mesmo esquema em todos os aparelhos. Não dá para o ajustar à mão.</p><figure><img src="imagens/rede.webp" width="1600" height="1000" alt="A Linha do Vouga no mapa, com dois comboios em circulação" loading="lazy"></figure>
+<h2 id="comboios">Comboios</h2>
+<p>Um comboio tem número, dias, cor, nota e uma hora de chegada e de partida em cada estação do caminho.</p>
+<ul><li>O caminho é o mais curto entre a partida e o destino. Se houver mais de um, usa o campo «Por».</li><li>A velocidade é a média entre estações. As horas são arredondadas a 30 segundos.</li><li>Sem hora de chegada, o comboio passa sem parar.</li><li>«Repetir ao longo do dia» cria comboios soltos: depois podes mudar cada um sem mexer nos outros.</li><li>O número sobe de dois em dois, para a ida ficar ímpar e o regresso par.</li></ul>
+<p>Podes escrever as horas como <code>1344</code>, <code>13:44</code>, <code>13:44:30</code> ou <code>7</code>.</p><figure><img src="imagens/novo.webp" width="1600" height="1000" alt="A caixa Novo comboio, com repetição e regresso ligados" loading="lazy"></figure>
+<h2 id="grafico">Gráfico</h2>
+<p>O tempo corre para a direita e as estações estão à escala dos quilómetros. Quanto mais inclinado o traço, mais depressa vai o comboio. Um traço horizontal é uma paragem.</p>
+<p>Um percurso pode ser uma linha inteira ou um caminho por várias linhas, com «Outro percurso…».</p><div class="rola"><table><thead><tr><th>Para</th><th>No computador</th><th>No telemóvel</th></tr></thead><tbody><tr><td>Escolher um comboio</td><td>Clicar no traço</td><td>Tocar no traço</td></tr><tr><td>Mudar a hora</td><td>Arrastar o traço</td><td>Escolher e depois arrastar</td></tr><tr><td>Atrasar só a partir de uma estação</td><td>Arrastar o quadrado dessa estação</td><td>Arrastar o quadrado dessa estação</td></tr><tr><td>Aproximar no tempo</td><td>Roda do rato</td><td>Afastar dois dedos na horizontal</td></tr><tr><td>Esticar na altura</td><td><kbd>Alt</kbd> + roda, ou o botão das setas</td><td>Afastar dois dedos na vertical</td></tr><tr><td>Andar para os lados</td><td>Arrastar o fundo, ou <kbd>Shift</kbd> + roda</td><td>Arrastar o fundo</td></tr></tbody></table></div>
+<h2 id="conflitos">Conflitos</h2>
+<p>O Marcha procura três situações, só entre comboios que andam no mesmo dia:</p><ul><li><strong>Frente a frente:</strong> dois comboios em sentidos contrários no mesmo troço de via única.</li><li><strong>Um apanha o outro:</strong> dois comboios no mesmo sentido trocam de ordem entre duas estações.</li><li><strong>Falta uma via:</strong> estão mais comboios na estação do que vias.</li></ul>
+<p>Para os dois primeiros há sugestões. Uma delas faz um comboio esperar pelo outro, se possível na última estação com desvio, e diz quantos conflitos ficam no projeto inteiro. Não procura o melhor horário: escolhe entre essas duas esperas ou muda as horas à mão.</p><figure><img src="imagens/conflito.webp" width="1600" height="1000" alt="Dois comboios frente a frente em via única, com duas soluções na ficha" loading="lazy"></figure>
+<h2 id="ficheiros">Ficheiros</h2>
+<p>Um projeto é um ficheiro <code>.fpl</code>. Não há contas nem sincronização: quem leva o ficheiro de um aparelho para o outro és tu.</p><div class="rola"><table><thead><tr><th>Onde</th><th>Como fica guardado</th><th>Como sai</th></tr></thead><tbody><tr><td>Browser</td><td>Cópia automática nesse browser. Limpar os dados do site apaga-a.</td><td>Exportar descarrega o .fpl</td></tr><tr><td>Computador</td><td>No ficheiro que abriste, quando guardas. Há também uma cópia automática.</td><td>É o próprio ficheiro</td></tr><tr><td>Android</td><td>Na aplicação, a cada alteração. Desinstalar apaga os projetos.</td><td>Exportar partilha ou guarda o .fpl</td></tr></tbody></table></div>
+<h3>FPLedit e JTrainGraph</h3><ul><li>Redes do FPLedit (versões 100 e 101) abrem e guardam-se no mesmo formato. O que o Marcha não conhece fica no ficheiro como estava.</li><li>Ficheiros de uma só linha do JTrainGraph abrem e continuam a ser de uma só linha. Neles não dá para criar bifurcações.</li><li>Comboios ligados por repetição no FPLedit passam a comboios soltos na primeira alteração.</li><li>Para o FPLedit, 00:00 quer dizer «sem hora». O Marcha escreve a meia-noite como 24:00, que ele entende.</li></ul>
+<h2 id="teclas">Teclas</h2>
+<div class="rola"><table><thead><tr><th>Tecla</th><th>O que faz</th></tr></thead><tbody><tr><td><kbd>Ctrl</kbd> <kbd>S</kbd></td><td>Guardar ou exportar</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>O</kbd></td><td>Abrir</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> e <kbd>Ctrl</kbd> <kbd>Y</kbd></td><td>Anular e refazer</td></tr><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Mover o comboio escolhido um minuto, com o gráfico ativo</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Aproximar e afastar</td></tr><tr><td><kbd>Delete</kbd></td><td>Apagar o comboio escolhido</td></tr><tr><td><kbd>Esc</kbd></td><td>Fechar a ficha</td></tr></tbody></table></div>
+<h2 id="falta">O que ainda não faz</h2>
+<ul><li>Imprimir ou exportar em PDF, imagem, CSV ou GTFS.</li><li>Rotações de material e ligações entre comboios.</li><li>Escolher a via de cada comboio dentro da estação.</li><li>Ajustar o esquema à mão.</li></ul>
+</article></div>
+</main>
+<footer><div class="larg"><p>Marcha: redes, horários e gráficos de comboios. Lê e escreve ficheiros .fpl do FPLedit e do JTrainGraph, mas não pertence a nenhum dos dois.</p><a href="documentacao.html">Documentação</a><a href="tutoriais.html">Tutoriais</a></div></footer>
+<script src="editor/icones.js"></script>
+</body>
+</html>
