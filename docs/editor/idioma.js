@@ -1,0 +1,2379 @@
+// Idioma do editor. O código está escrito em português; em inglês, este ficheiro troca os textos que aparecem no ecrã.
+const IDIOMA = APP.idioma ?? (/^pt/i.test(navigator.language) ? 'pt' : 'en');
+const EN = {
+"todos os dias": "every day",
+"dias úteis": "weekdays",
+"sábados": "Saturdays",
+"fim de semana": "weekend",
+"sáb": "Sat",
+"Locomotiva": "Locomotive",
+"Automotora": "Multiple unit",
+"Carruagem ou vagão": "Coach or wagon",
+"manutenção": "maintenance",
+"marcha em vazio": "empty run",
+"O serviço precisa de um nome.": "The service needs a name.",
+"Mudar serviço": "Change service",
+"Criar serviço": "Create service",
+"Uma estação deste serviço já não existe.": "A station of this service no longer exists.",
+"Não há caminho entre essas estações.": "There is no path between those stations.",
+"A velocidade tem de ser maior do que zero.": "The speed must be greater than zero.",
+"Escolhe pelo menos um dia.": "Choose at least one day.",
+"São mais de 500 comboios. Aumenta o intervalo.": "That is more than 500 trains. Increase the interval.",
+"Apagar serviço": "Delete service",
+"Juntar ao serviço": "Add to service",
+"Num ficheiro de uma só linha o percurso é sempre o mesmo.": "In a single-line file the route is always the same.",
+"Mudar percurso": "Change route",
+"Refazer horas": "Recalculate times",
+"Repartir horas": "Spread times",
+"Duplicar comboio": "Duplicate train",
+"Elétrica": "Electric",
+"Numerar comboios": "Number trains",
+"Associar comboio": "Assign train",
+"Mudar rotação": "Change roster",
+"Tirar da rotação": "Remove from roster",
+"Rotação": "Roster",
+"Turno": "Shift",
+"Rotações automáticas": "Automatic rosters",
+"Turnos automáticos": "Automatic shifts",
+"Ano Novo": "New Year's Day",
+"Sexta-feira Santa": "Good Friday",
+"Páscoa": "Easter",
+"Dia da Liberdade": "Freedom Day",
+"Dia do Trabalhador": "Labour Day",
+"Corpo de Deus": "Corpus Christi",
+"Dia de Portugal": "Portugal Day",
+"Assunção de Nossa Senhora": "Assumption",
+"Implantação da República": "Republic Day",
+"Todos os Santos": "All Saints",
+"Restauração da Independência": "Restoration of Independence",
+"Imaculada Conceição": "Immaculate Conception",
+"Natal": "Christmas",
+"começa por": "starts with",
+"acaba em": "ends with",
+"contém": "contains",
+"é igual a": "is",
+"não contém": "does not contain",
+"Estação sem nome": "Station without a name",
+"Uma estação não tem nome.": "A station has no name.",
+"Tem horas em menos de duas estações.": "It has times at fewer than two stations.",
+"Uma estação não tem": "One station has no",
+"Só tem carruagens ou vagões.": "It only has coaches or wagons.",
+"Ao serviço": "In service",
+"mais comprida": "longest",
+"Guardar o dia com atrasos": "Save the delayed day",
+"Sem serviço": "No service",
+"O ficheiro não é um .zip válido.": "The file is not a valid .zip.",
+"Não encontrei nenhuma folha neste ficheiro de Excel.": "I found no sheet in this Excel file.",
+"Vazio": "Empty",
+"Começa do zero.": "Start from scratch.",
+"Linha com ramal": "Line with a branch",
+"Via única, um entroncamento e um serviço de hora a hora.": "Single track, a junction and an hourly service.",
+"Linha dupla suburbana": "Double-track suburban line",
+"Urbanos de 20 em 20 minutos.": "Commuter trains every 20 minutes.",
+"Duas linhas que se cruzam no centro.": "Two lines that cross in the centre.",
+"Estação": "Station",
+"Dias": "Days",
+"Diz qual é a coluna com os nomes das estações.": "Say which column has the station names.",
+"Não encontrei nenhuma coluna com horas.": "I found no column with times.",
+"Importar tabela": "Import table",
+"Nenhuma coluna tem horas em pelo menos duas estações.": "No column has times for at least two stations.",
+"Coordenadas": "Coordinates",
+"Faltam coordenadas: só as têm as estações importadas do GTFS ou do OpenStreetMap.": "Coordinates are missing: only stations imported from GTFS or OpenStreetMap have them.",
+"Posições do mapa": "Positions from the map",
+"Trazer material": "Bring rolling stock",
+"Estação nova": "New station",
+"Estação mudada": "Changed station",
+"Estação apagada": "Deleted station",
+"Comboio novo": "New train",
+"Comboio mudado": "Changed train",
+"Comboio apagado": "Deleted train",
+"Não consegui ligar ao OpenStreetMap. Confirma que tens internet.": "I could not reach OpenStreetMap. Check your internet connection.",
+"O OpenStreetMap está ocupado. Tenta daqui a um minuto.": "OpenStreetMap is busy. Try again in a minute.",
+"O OpenStreetMap recusou o pedido.": "OpenStreetMap refused the request.",
+"Esta linha não tem as estações por ordem no OpenStreetMap. Escolhe outra.": "This line does not have its stations in order in OpenStreetMap. Choose another.",
+"corrijo carateres inválidos": "I fix invalid characters",
+"Escreve a hora assim: 13:44.": "Write the time like this: 13:44.",
+"O ficheiro está estragado: não é XML válido.": "The file is damaged: it is not valid XML.",
+"Isto não é um .fpl do FPLedit nem do jTrainGraph.": "This is not an FPLedit or jTrainGraph .fpl.",
+"Há duas estações com o mesmo número interno (fpl-id).": "Two stations have the same internal number (fpl-id).",
+"Definições do projeto": "Project settings",
+"Caminhos do entroncamento": "Junction paths",
+"Escreve o nome da estação.": "Write the station name.",
+"Escolhe a estação de onde a linha continua.": "Choose the station the line continues from.",
+"Este ficheiro é de uma só linha (JTrainGraph): só dá para continuar a partir da última estação.": "This is a single-line file (JTrainGraph): you can only continue from the last station.",
+"Acrescentar estações": "Add stations",
+"Pôr estação a meio": "Insert station",
+"A estação precisa de um nome.": "The station needs a name.",
+"Mudar estação": "Change station",
+"Há duas vias com o mesmo nome.": "Two tracks have the same name.",
+"Mudar vias": "Change tracks",
+"Via habitual": "Usual track",
+"Via do comboio": "Train track",
+"Paragem": "Stop",
+"Escreve o quilómetro só com números, por exemplo 12,5.": "Write the kilometre with digits only, for example 12.5.",
+"Esta estação tem um quilómetro à esquerda e outro à direita. Muda-o no JTrainGraph.": "This station has one kilometre on the left and another on the right. Change it in JTrainGraph.",
+"Mudar quilómetro": "Change kilometre",
+"Mover estação": "Move station",
+"Mudar vias do troço": "Change section tracks",
+"Dados do troço": "Section data",
+"Nota": "Note",
+"Nome da linha": "Line name",
+"Um ficheiro de uma só linha não se pode separar.": "A single-line file cannot be split.",
+"Escolhe uma estação a meio da linha.": "Choose a station in the middle of the line.",
+"Separar linha": "Split line",
+"Mover estações": "Move stations",
+"Apagar estações": "Delete stations",
+"Apagar estação": "Delete station",
+"Apagar linha": "Delete line",
+"Um ficheiro de uma só linha tem sempre um só percurso.": "A single-line file always has just one route.",
+"Criar percurso": "Create route",
+"Apagar percurso": "Delete route",
+"Nome do percurso": "Route name",
+"O comboio precisa de um número ou nome.": "The train needs a number or a name.",
+"Criar comboios": "Create trains",
+"O intervalo tem de ser maior do que zero.": "The interval must be greater than zero.",
+"Com esse intervalo não cabe mais nenhum comboio até essa hora.": "With that interval no other train fits before that time.",
+"Repetir comboio": "Repeat train",
+"Mudar comboio": "Change train",
+"Mudar comboios": "Change trains",
+"Deslocar comboios": "Shift trains",
+"Apagar comboios": "Delete trains",
+"Apagar comboio": "Delete train",
+"Mover comboio": "Move train",
+"A primeira e a última estação precisam de hora.": "The first and last stations need a time.",
+"Mudar hora": "Change time",
+"Resolver conflito": "Solve conflict",
+"Contínuo": "Solid",
+"Pontos": "Dots",
+"Traços curtos": "Short dashes",
+"Traço e ponto": "Dash and dot",
+"Traço e dois pontos": "Dash and two dots",
+"Traços longos": "Long dashes",
+"A desenhar o esquema…": "Drawing the diagram…",
+"Segunda": "Monday",
+"Terça": "Tuesday",
+"Quarta": "Wednesday",
+"Quinta": "Thursday",
+"Sexta": "Friday",
+"Sábado": "Saturday",
+"Domingo": "Sunday",
+"Fechar": "Close",
+"Dias de circulação": "Running days",
+"sem cor própria": "no colour of its own",
+"cor do ficheiro": "colour from the file",
+"Cor": "Colour",
+"Outra cor": "Another colour",
+"Mostrar comboios de": "Show trains for",
+"Todos": "All",
+"Todos os dias": "Every day",
+"Uma data: conta com feriados e exceções": "A date: takes holidays and exceptions into account",
+"Uma data": "A date",
+"Cancelar": "Cancel",
+"Esta janela não deixa guardar ficheiros. Abre a página no claude.ai, no browser.": "This window does not allow saving files. Open the page on claude.ai, in the browser.",
+"Copia este texto": "Copy this text",
+"Fica sempre pelo menos um separador aberto.": "At least one tab always stays open.",
+"Abre primeiro outro separador, para ficar um de cada lado.": "Open another tab first, so there is one on each side.",
+"Nome do separador": "Tab name",
+"Mudar o nome": "Rename",
+"Duplicar": "Duplicate",
+"Passar para o lado esquerdo": "Move to the left side",
+"Pôr ao lado": "Put side by side",
+"Mais para a esquerda": "Further left",
+"Mais para a direita": "Further right",
+"Abrir em janela própria": "Open in its own window",
+"Ajuda sobre este separador": "Help about this tab",
+"Fechar os outros": "Close the others",
+"Procurar": "Search",
+"Procurar separador": "Search tabs",
+"Nenhum separador com esse nome.": "No tab with that name.",
+"Abrir separador": "Open tab",
+"Opções do separador": "Tab options",
+"Mais": "More",
+"Outro percurso…": "Another route…",
+"Percurso": "Route",
+"Situação normal": "Normal situation",
+"Variante": "Variant",
+"Começa pela linha": "Start with the line",
+"Escreve as estações e a distância entre elas, cola uma lista do Excel ou abre um ficheiro .fpl do FPLedit ou do JTrainGraph.": "Write the stations and the distance between them, paste a list from Excel or open an .fpl file from FPLedit or JTrainGraph.",
+"Várias estações": "Several stations",
+"Abrir ficheiro": "Open file",
+"Modelos e exemplos": "Templates and examples",
+"Ainda não há comboios": "No trains yet",
+"Diz de onde sai, para onde vai e a que horas. O Marcha calcula as horas em cada estação.": "Say where it starts, where it goes and at what time. Marcha works out the times at each station.",
+"Novo comboio": "New train",
+"Importar horário": "Import timetable",
+"Aproximar": "Zoom in",
+"Afastar": "Zoom out",
+"Esticar as distâncias": "Stretch distances",
+"Ver tudo": "See everything",
+"Rede": "Network",
+"Vistas": "Views",
+"Acertar esquema": "Adjust diagram",
+"Escolhe primeiro a estação de onde a linha continua.": "First choose the station the line continues from.",
+"Carrega em cima de uma linha.": "Click on a line.",
+"Não consegui carregar o mapa. Confirma que tens internet.": "I could not load the map. Check your internet connection.",
+"Um minuto antes": "One minute earlier",
+"Um minuto antes (Shift: dez)": "One minute earlier (Shift: ten)",
+"Um minuto depois": "One minute later",
+"Um minuto depois (Shift: dez)": "One minute later (Shift: ten)",
+"Hora do dia": "Time of day",
+"Velocidade": "Speed",
+"Velocidade do relógio": "Clock speed",
+"Dia": "Day",
+"Ir para": "Go to",
+"Parar os comboios": "Stop the trains",
+"Pôr os comboios a andar": "Run the trains",
+"Nenhum comboio": "No trains",
+"Localização": "Map",
+"Esquema": "Diagram",
+"Vista da rede": "Network view",
+"Acabar de mover": "Stop moving",
+"Acabar de continuar": "Stop extending",
+"Acabar de inserir": "Stop inserting",
+"Mais opções da rede": "More network options",
+"Continuar a linha no mapa": "Extend the line on the map",
+"Pôr estação a meio, no mapa": "Insert a station on the map",
+"Mostrar comboios": "Show trains",
+"Mapa por trás (OpenStreetMap)": "Map behind (OpenStreetMap)",
+"Imagem por trás…": "Image behind…",
+"Repor o esquema automático": "Restore the automatic diagram",
+"Repor esquema": "Restore diagram",
+"Posições pelas coordenadas": "Positions from coordinates",
+"Quadro em ecrã inteiro": "Full-screen board",
+"Guardar como imagem PNG": "Save as PNG image",
+"Guardar como desenho SVG": "Save as SVG drawing",
+"Arrasta uma estação para outro sítio. Com Shift escolhes várias e andam todas juntas.": "Drag a station somewhere else. Hold Shift to choose several and move them together.",
+"Escolhe uma estação e carrega no fundo para acrescentar a seguinte.": "Choose a station and click the background to add the next one.",
+"Carrega numa linha, no sítio da estação nova.": "Click on a line, where the new station goes.",
+"Agora": "Now",
+"Primeira partida do dia": "First departure of the day",
+"Próximo conflito": "Next conflict",
+"Uma hora…": "A time…",
+"Ir para uma hora": "Go to a time",
+"Hora": "Time",
+"Gráfico": "Graph",
+"Gráfico de marchas": "Train graph",
+"Criar": "Create",
+"Desenhar comboio": "Draw train",
+"Carrega na estação de partida, à hora certa, e depois nas seguintes. Duplo clique acaba.": "Click the departure station at the right time, then the following ones. Double-click to finish.",
+"Opções do gráfico": "Graph options",
+"Tempo na vertical": "Vertical time",
+"Estações a espaços iguais": "Evenly spaced stations",
+"Mostrar as vias das estações": "Show station tracks",
+"Unir comboios da mesma composição": "Link trains of the same trainset",
+"Dizer para onde seguem": "Say where they go next",
+"Mostrar quilómetros": "Show kilometres",
+"Linha da hora": "Time line",
+"Número do comboio": "Train number",
+"No troço mais comprido": "On the longest section",
+"No início": "At the start",
+"Nas duas pontas": "At both ends",
+"Em todos os troços": "On every section",
+"Em lado nenhum": "Nowhere",
+"Limites, título e linhas…": "Limits, title and lines…",
+"Usar estas opções em todo o projeto": "Use these options in the whole project",
+"Opções guardadas no projeto.": "Options saved in the project.",
+"Imprimir…": "Print…",
+"Um comboio precisa de pelo menos duas estações.": "A train needs at least two stations.",
+"O comboio não pode voltar para trás a meio.": "The train cannot turn back halfway.",
+"Horário": "Timetable",
+"Sentido": "Direction",
+"Opções do horário": "Timetable options",
+"Mostrar vias": "Show tracks",
+"Chegada e partida em todas as estações": "Arrival and departure at every station",
+"Mover as seguintes quando mudo uma hora": "Move the following ones when I change a time",
+"Exportar CSV": "Export CSV",
+"Exportar Excel": "Export Excel",
+"Importar horário…": "Import timetable…",
+"Imprimir tabela da linha…": "Print line timetable…",
+"Tem conflitos": "Has conflicts",
+"Paragem facultativa": "Request stop",
+"estação": "station",
+"estações": "stations",
+"Procurar estação": "Search station",
+"Linhas": "Lines",
+"Seguinte": "Next",
+"Primeira": "First",
+"Diz de que estação a linha continua.": "Say which station the line continues from.",
+"Escreve pelo menos uma estação.": "Write at least one station.",
+"estação acrescentada": "station added",
+"estações acrescentadas": "stations added",
+"Continuar a partir de": "Continue from",
+"Vias na estação": "Station tracks",
+"Entre estações": "Between stations",
+"Via única": "Single track",
+"Via dupla": "Double track",
+"3 vias": "3 tracks",
+"4 vias": "4 tracks",
+"Tipo": "Type",
+"PK da linha": "Line kilometre",
+"Distâncias": "Distances",
+"Vias": "Tracks",
+"Acrescentar": "Add",
+"Colar lista": "Paste list",
+"Estações da primeira linha": "Stations of the first line",
+"Apeadeiro": "Halt",
+"Estação técnica": "Operating point",
+"Concordância": "Connecting curve",
+"Terminal": "Terminus",
+"Oficina": "Depot",
+"Mostrar": "Show",
+"Esconder": "Hide",
+"Nenhum comboio neste percurso e nestes dias.": "No trains on this route and these days.",
+"Filtrar por número ou nota": "Filter by number or note",
+"Filtrar comboios": "Filter trains",
+"Comboios deste percurso": "Trains on this route",
+"Nenhum nestes dias.": "None on these days.",
+"comboio está": "train is",
+"comboios estão": "trains are",
+"Mudar estações": "Change stations",
+"Estações mudadas.": "Stations changed.",
+"estação escolhida": "station chosen",
+"estações escolhidas": "stations chosen",
+"Com Shift, carregar numa estação junta-a ou tira-a, e arrastar desenha um retângulo. Com «Mover estações» ligado, andam todas juntas.": "With Shift, clicking a station adds or removes it, and dragging draws a rectangle. With «Move stations» on, they all move together.",
+"Vias em todas": "Tracks in all of them",
+"Alinhar na horizontal": "Align horizontally",
+"Alinhar na vertical": "Align vertically",
+"Apagar": "Delete",
+"Os comboios que lá passam ficam sem essas paragens.": "Trains that call there lose those stops.",
+"Estações apagadas.": "Stations deleted.",
+"Nome": "Name",
+"Abreviatura": "Abbreviation",
+"Menos uma via": "One track fewer",
+"Mais uma via": "One track more",
+"Conta para os conflitos: não cabem mais comboios ao mesmo tempo.": "Counts for conflicts: no more trains fit at the same time.",
+"Sem número, assume-se que há sempre lugar.": "With no number, there is always room.",
+"Nomes, comprimentos e via habitual": "Names, lengths and usual track",
+"Via": "Track",
+"Comprimento (m)": "Length (m)",
+"Outra via": "Another track",
+"Qualquer via": "Any track",
+"A via habitual usa-se nos comboios que não têm via marcada.": "The usual track is used by trains that have no track set.",
+"Limite (km/h)": "Limit (km/h)",
+"Rampa (‰)": "Gradient (‰)",
+"Cantões": "Blocks",
+"Quantos comboios cabem seguidos entre as duas estações": "How many trains fit one behind the other between the two stations",
+"Com catenária": "Electrified",
+"Nota do troço": "Section note",
+"Caminhos possíveis": "Possible paths",
+"Desliga os que não existem: os comboios novos deixam de passar por eles sem inverter.": "Turn off the ones that do not exist: new trains stop using them without reversing.",
+"Mais dados": "More data",
+"Coordenadas (latitude, longitude)": "Coordinates (latitude, longitude)",
+"Escreve por exemplo 40.6405, -8.6538.": "Write for example 40.6405, -8.6538.",
+"Continuar daqui": "Continue from here",
+"Cartaz": "Poster",
+"Ocupação": "Occupancy",
+"Estação acrescentada.": "Station added.",
+"Quilómetro": "Kilometre",
+"Pôr na linha": "Put on the line",
+"comboio usa": "train uses",
+"comboios usam": "trains use",
+"Vias em toda a linha": "Tracks on the whole line",
+"Varia": "Varies",
+"Vias mudadas em toda a linha.": "Tracks changed on the whole line.",
+"sem limite": "no limit",
+"Pôr uma estação a meio": "Insert a station",
+"Ver gráfico": "See graph",
+"Ver estações": "See stations",
+"Apagar a linha?": "Delete the line?",
+"comboio que a usa": "train that uses it",
+"comboios que a usam": "trains that use it",
+"Linha apagada.": "Line deleted.",
+"Número": "Number",
+"Ver": "View",
+"Corrigido à mão: mudar o serviço já não mexe neste comboio.": "Corrected by hand: changing the service no longer touches this train.",
+"Muda quando o serviço mudar.": "Changes when the service changes.",
+"Editar serviço": "Edit service",
+"Soltar": "Release",
+"Mudar datas": "Change dates",
+"Datas e exceções": "Dates and exceptions",
+"Chegada": "Arrival",
+"Partida": "Departure",
+"Sem hora de chegada, o comboio passa sem parar.": "With no arrival time, the train passes without stopping.",
+"Material": "Rolling stock",
+"Nenhuma": "None",
+"Rotação nova…": "New roster…",
+"Carga (t)": "Load (t)",
+"Frenagem (%)": "Braking (%)",
+"Aparecem no fascículo-horário e no FPLedit. Se houver composição e os campos estiverem vazios, vêm dela.": "Shown in the working timetable and in FPLedit. If there is a trainset and the fields are empty, they come from it.",
+"Repetir": "Repeat",
+"Mudar o percurso…": "Change the route…",
+"Refazer as horas…": "Recalculate times…",
+"Juntar a um serviço…": "Add to a service…",
+"Simular um atraso…": "Simulate a delay…",
+"Fascículo-horário": "Working timetable",
+"Horário da composição": "Trainset timetable",
+"veículo": "vehicle",
+"veículos": "vehicles",
+"Sem veículos": "No vehicles",
+"lugar sentado": "seat",
+"lugares sentados": "seats",
+"Soluções": "Solutions",
+"Desvia o comboio por outro percurso ou suprime-o nesta variante.": "Divert the train by another route or cancel it in this variant.",
+"Muda a hora de um dos comboios ou o número de vias da estação.": "Change the time of one of the trains or the number of station tracks.",
+"Fica sem conflitos.": "No conflicts left.",
+"Aplicar": "Apply",
+"Suprimir nesta variante": "Cancel in this variant",
+"Suprimir comboio": "Cancel train",
+"Novo projeto": "New project",
+"Começar por": "Start with",
+"Projeto novo": "New project",
+"Lista de estações": "Station list",
+"A segunda coluna é o PK (quilómetro da linha), não a distância desde a anterior": "The second column is the line kilometre, not the distance since the previous one",
+"estação percebida": "station understood",
+"estações percebidas": "stations understood",
+"Uma estação por linha: nome, distância e, se quiseres, vias. Serve o que copiares do Excel, um CSV ou texto.": "One station per line: name, distance and, if you like, tracks. You can paste from Excel, a CSV or plain text.",
+"Colar uma lista de estações": "Paste a list of stations",
+"Abrir ficheiro CSV ou Excel": "Open a CSV or Excel file",
+"Usar esta lista": "Use this list",
+"Não percebi nenhuma estação.": "I did not understand any station.",
+"Primeira estação": "First station",
+"Continuar a linha": "Continue the line",
+"Esta estação é a ponta de todas as linhas que lá passam.": "This station is the end of every line that passes there.",
+"A linha acaba aqui e daí para a frente passa a ser outra. Os comboios continuam a passar nas duas.": "The line ends here and from here on it becomes another one. Trains keep running over both.",
+"Linha": "Line",
+"Separar": "Split",
+"Linha separada.": "Line split.",
+"Imagem de fundo": "Background image",
+"Imagem por trás da rede": "Image behind the network",
+"Uma planta ou uma fotografia de um mapa. Fica dentro do projeto, reduzida a 1600 pontos de largura.": "A plan or a photo of a map. It is kept inside the project, reduced to 1600 pixels wide.",
+"Trocar imagem": "Change image",
+"Escolher imagem": "Choose image",
+"Esquerda": "Left",
+"Topo": "Top",
+"Largura": "Width",
+"Opacidade": "Opacity",
+"Tirar imagem": "Remove image",
+"Não consegui ler a imagem.": "I could not read the image.",
+"Outro percurso": "Another route",
+"Para ver no mesmo gráfico comboios que passam por mais de uma linha.": "To see on the same graph trains that run over more than one line.",
+"Por (só se houver mais de um caminho)": "Via (only if there is more than one path)",
+"Nome (opcional)": "Name (optional)",
+"Escolhe as duas pontas do percurso.": "Choose both ends of the route.",
+"Percursos": "Routes",
+"Cada linha tem o seu percurso. Os outros são os que criaste para juntar várias linhas no mesmo gráfico.": "Each line has its route. The others are the ones you made to join several lines on the same graph.",
+"Abrir num gráfico novo": "Open in a new graph",
+"Percurso apagado. Os comboios ficam.": "Route deleted. The trains stay.",
+"Diz de onde sai e para onde vai.": "Say where it starts and where it goes.",
+"Escreve a velocidade em km/h.": "Write the speed in km/h.",
+"Escreve a velocidade máxima.": "Write the maximum speed.",
+"Escreve o tempo de paragem em minutos.": "Write the stop time in minutes.",
+"Escreve o intervalo em minutos.": "Write the interval in minutes.",
+"Escreve quantos minutos espera antes de voltar.": "Write how many minutes it waits before returning.",
+"Pára em todas as estações": "Stops at every station",
+"conflito novo": "new conflict",
+"conflitos novos": "new conflicts",
+"Sem conflitos novos.": "No new conflicts.",
+"corrigido à mão fica": "corrected by hand stays",
+"corrigidos à mão ficam": "corrected by hand stay",
+"Parte às": "Leaves at",
+"Por (opcional)": "Via (optional)",
+"Tempos de marcha": "Running times",
+"Velocidade média": "Average speed",
+"Calculados: automotora": "Calculated: multiple unit",
+"Calculados: comboio rebocado": "Calculated: hauled train",
+"Velocidade (km/h)": "Speed (km/h)",
+"Máxima (km/h)": "Maximum (km/h)",
+"Cada paragem (min)": "Each stop (min)",
+"Repetir ao longo do dia": "Repeat during the day",
+"A cada (min)": "Every (min)",
+"Última partida às": "Last departure at",
+"Número sobe": "Number goes up by",
+"Com regresso": "With return trip",
+"Espera antes de voltar (min)": "Wait before returning (min)",
+"Achar a melhor": "Find the best",
+"Partidas soltas": "Extra departures",
+"Outras horas de partida, separadas por vírgulas": "Other departure times, separated by commas",
+"Nome do serviço": "Service name",
+"Os comboios ficam ligados ao serviço: mudar a cadência refá-los todos.": "The trains stay linked to the service: changing the interval rebuilds them all.",
+"Refazer também os que corrigi à mão": "Also rebuild the ones I corrected by hand",
+"Guardar": "Save",
+"Dá um número ao comboio.": "Give the train a number.",
+"Serviço refeito.": "Service rebuilt.",
+"comboio criado.": "train created.",
+"comboios criados.": "trains created.",
+"Serviço apagado.": "Service deleted.",
+"Soltar comboios": "Release trains",
+"Os comboios ficaram soltos.": "The trains are now loose.",
+"Estes comboios vieram de fora e não têm uma cadência que os refaça. O grupo serve para os mostrar, esconder e pintar.": "These trains came from outside and have no interval to rebuild them. The group lets you show, hide and colour them.",
+"Mudar grupo": "Change group",
+"Juntar a um serviço": "Add to a service",
+"Serviço": "Service",
+"Nenhum": "None",
+"Grupo novo…": "New group…",
+"Juntar": "Add",
+"Até às": "Until",
+"No sentido contrário": "In the opposite direction",
+"Comboio duplicado.": "Train duplicated.",
+"Onde o caminho fica igual, as horas ficam. No resto calculam-se à velocidade média que o comboio já tinha.": "Where the path stays the same, the times stay. The rest is worked out at the average speed the train already had.",
+"Como": "How",
+"Tempos calculados (aceleração, limites e rampas)": "Calculated times (acceleration, limits and gradients)",
+"Copiar os tempos de outro comboio": "Copy the times of another train",
+"Comboio": "Train",
+"Velocidade média (km/h)": "Average speed (km/h)",
+"Aceleração (m/s²)": "Acceleration (m/s²)",
+"Folga (%)": "Allowance (%)",
+"A hora de partida e as paragens ficam.": "The departure time and the stops stay.",
+"Refazer": "Redo",
+"Escreve a velocidade.": "Write the speed.",
+"Escreve a aceleração.": "Write the acceleration.",
+"Escreve a folga.": "Write the allowance.",
+"Horas refeitas.": "Times recalculated.",
+"Sem via marcada": "No track set",
+"Da via": "From track",
+"Para a via": "To track",
+"Tirar manobra": "Remove shunting move",
+"Via de chegada": "Arrival track",
+"Via de partida": "Departure track",
+"Esta estação ainda não tem vias definidas. Dá-lhe vias na ficha da estação.": "This station has no tracks yet. Add them in the station panel.",
+"Paragem facultativa (só pára a pedido)": "Request stop (only stops on demand)",
+"Marca no fascículo (sinal, ordem ou aviso)": "Mark in the working timetable (signal, order or warning)",
+"Manobras": "Shunting",
+"Outra manobra": "Another shunting move",
+"Além dos dias da semana. Os feriados do projeto estão em Editar › Calendário.": "Besides the days of the week. The project holidays are in Edit › Calendar.",
+"Começa a circular": "Starts running",
+"Deixa de circular": "Stops running",
+"Circula também a": "Also runs on",
+"Não circula a": "Does not run on",
+"A data de fim é antes da de início.": "The end date is before the start date.",
+"Data": "Date",
+"Circula como": "Runs like",
+"Tirar": "Remove",
+"Ainda sem feriados.": "No holidays yet.",
+"Calendário do projeto": "Project calendar",
+"Horário válido de": "Timetable valid from",
+"Até": "Until",
+"Feriados e dias especiais": "Holidays and special days",
+"Nesse dia circulam os comboios do dia da semana que escolheres.": "On that day the trains of the weekday you choose will run.",
+"Outro dia": "Another day",
+"Calendário": "Calendar",
+"Ligações entre comboios": "Connections between trains",
+"Diz quem espera por quem. Aparecem no gráfico a pontos e as Verificações avisam quando a ligação se perde.": "Say who waits for whom. They appear dotted on the graph and Checks warns you when a connection is missed.",
+"sem chegadas": "no arrivals",
+"Tirar ligação": "Remove connection",
+"Nova ligação": "New connection",
+"Para": "To",
+"Tempo mínimo (min)": "Minimum time (min)",
+"Espera até (min)": "Waits up to (min)",
+"Quanto o segundo comboio espera num atraso": "How long the second train waits when there is a delay",
+"Precisas de pelo menos dois comboios.": "You need at least two trains.",
+"Criar ligação": "Create connection",
+"Diz em que estação é a ligação.": "Say which station the connection is in.",
+"Escreve o tempo mínimo.": "Write the minimum time.",
+"Escreve quanto espera.": "Write how long it waits.",
+"Variantes e obras": "Variants and works",
+"Uma variante fecha vias, baixa velocidades ou suprime comboios sem copiar o projeto. Escolhe-se no topo do gráfico e da rede.": "A variant closes tracks, lowers speeds or cancels trains without copying the project. Choose it at the top of the graph and the network.",
+"troço com menos vias": "section with fewer tracks",
+"troços com menos vias": "sections with fewer tracks",
+"comboio suprimido": "cancelled train",
+"comboios suprimidos": "cancelled trains",
+"Ver esta variante": "See this variant",
+"Editar": "Edit",
+"Apagar variante": "Delete variant",
+"Variante nova": "New variant",
+"Obras": "Works",
+"vias normais": "normal tracks",
+"1 via": "1 track",
+"2 vias": "2 tracks",
+"Vias abertas": "Open tracks",
+"Limite de velocidade": "Speed limit",
+"Troços": "Sections",
+"Juntar troços": "Add sections",
+"Comboios suprimidos (números, separados por vírgulas)": "Cancelled trains (numbers, separated by commas)",
+"Mudar variante": "Change variant",
+"Ainda não há comboios.": "There are no trains yet.",
+"A partir de": "Starting at",
+"Simular um atraso": "Simulate a delay",
+"As ordens de passagem ficam as planeadas. Vês quem mais se atrasa e nada muda no horário.": "The planned order of trains stays. You see who else is delayed and nothing changes in the timetable.",
+"Atraso (min)": "Delay (min)",
+"Recupera (%)": "Recovers (%)",
+"Quanto ganha em cada troço": "How much it makes up on each section",
+"Os comboios com ligação esperam": "Connecting trains wait",
+"Simular": "Simulate",
+"Escreve o atraso em minutos.": "Write the delay in minutes.",
+"Escreve a recuperação.": "Write the recovery.",
+"As horas atrasadas passaram a ser o horário.": "The delayed times are now the timetable.",
+"Título": "Title",
+"Começa às (vazio: sozinho)": "Starts at (empty: automatic)",
+"Acaba às": "Ends at",
+"Linhas de tempo de": "Time lines every",
+"Conforme o zoom": "Depends on zoom",
+"1 em 1 min": "1 min",
+"5 em 5 min": "5 min",
+"10 em 10 min": "10 min",
+"15 em 15 min": "15 min",
+"30 em 30 min": "30 min",
+"Hora a hora": "Hour",
+"O ficheiro não tem linhas que cheguem.": "The file does not have enough rows.",
+"Chegada/partida": "Arrival/departure",
+"Ignorar": "Ignore",
+"Os comboios entram na rede que está aberta. As estações têm de ter o mesmo nome.": "The trains go into the open network. The stations must have the same name.",
+"A primeira coluna com nomes cria a linha; as outras criam os comboios.": "The first column with names creates the line; the others create the trains.",
+"Linha com os números dos comboios": "Row with the train numbers",
+"Importar": "Import",
+"comboio importado.": "train imported.",
+"comboios importados.": "trains imported.",
+"A ler o GTFS…": "Reading the GTFS…",
+"Procurar linha": "Search line",
+"elétrico": "tram",
+"Importar GTFS": "Import GTFS",
+"Entram no projeto aberto.": "They go into the open project.",
+"Criar um projeto novo": "Create a new project",
+"Escolhe pelo menos uma linha.": "Choose at least one line.",
+"Essas linhas não têm viagens com horas.": "Those lines have no trips with times.",
+"comboio importado": "train imported",
+"comboios importados": "trains imported",
+"A procurar…": "Searching…",
+"Não encontrei nenhuma linha com esse nome.": "I found no line with that name.",
+"Linha do OpenStreetMap": "Line from OpenStreetMap",
+"Procura uma linha real pelo nome. Traz as estações e as posições; as distâncias são estimadas a partir do mapa. Precisa de internet.": "Search a real line by name. It brings the stations and their positions; distances are estimated from the map. Needs internet.",
+"Dados © contribuidores do OpenStreetMap, licença ODbL.": "Data © OpenStreetMap contributors, ODbL licence.",
+"Escolhe uma linha da lista.": "Choose a line from the list.",
+"Importar do OpenStreetMap": "Import from OpenStreetMap",
+"Exportar GTFS": "Export GTFS",
+"Para sites e aplicações de transportes. Cada estação precisa de coordenadas.": "For transport sites and apps. Every station needs coordinates.",
+"Nome do operador": "Operator name",
+"Exportar": "Export",
+"O GTFS pede um endereço que comece por https://.": "GTFS needs an address that starts with https://.",
+"Operador": "Operator",
+"GTFS exportado.": "GTFS exported.",
+"Ainda não há nenhuma linha.": "There is no line yet.",
+"Partilhar só para ver": "Share read-only",
+"Quem abrir a ligação vê a rede, o gráfico e o horário, sem poder editar. O projeto vai dentro do próprio endereço: não fica guardado em lado nenhum e não muda quando o mudares aqui.": "Whoever opens the link sees the network, the graph and the timetable, without editing. The project travels inside the address itself: it is not stored anywhere and does not change when you change it here.",
+"Ligação": "Link",
+"Copiar ligação": "Copy link",
+"Ligação copiada.": "Link copied.",
+"composição": "trainset",
+"composições": "trainsets",
+"não": "no",
+"Ainda está vazia.": "Still empty.",
+"Escolher todas": "Choose all",
+"Escolher": "Choose",
+"Abrir": "Open",
+"Mostrar mais": "Show more",
+"Nenhuma linha com esse filtro.": "No rows with that filter.",
+"Filtrar": "Filter",
+"Filtrar a lista": "Filter the list",
+"Mudar todas": "Change all",
+"Lista exportada.": "List exported.",
+"sem cor": "no colour",
+"Colar": "Paste",
+"célula colada.": "cell pasted.",
+"células coladas.": "cells pasted.",
+"Sim": "Yes",
+"Não": "No",
+"O quê": "What",
+"Fica com": "Becomes",
+"Comboios e dias": "Trains and days",
+"Listas": "Lists",
+"Parte": "Leaves",
+"Chega": "Arrives",
+"Composição": "Trainset",
+"Frenagem": "Braking",
+"Deslocar": "Shift",
+"Minutos (negativo: mais cedo)": "Minutes (negative: earlier)",
+"Escreve os minutos, por exemplo 5 ou -3.": "Write the minutes, for example 5 or -3.",
+"comboio deslocado": "train shifted",
+"comboios deslocados": "trains shifted",
+"Mais ações": "More actions",
+"Rotação nova com estes": "New roster with these",
+"Rotação criada.": "Roster created.",
+"Refazer com tempos calculados": "Recalculate with calculated times",
+"Podes anular com Ctrl+Z.": "You can undo with Ctrl+Z.",
+"Comboios apagados.": "Trains deleted.",
+"Estações": "Stations",
+"Todas as linhas": "All lines",
+"Abrev.": "Abbr.",
+"Nomes das vias": "Track names",
+"Separados por vírgulas": "Separated by commas",
+"Vias até à seguinte": "Tracks to the next one",
+"Limite km/h": "Limit km/h",
+"Rampa ‰": "Gradient ‰",
+"Catenária": "Overhead line",
+"Facultativa": "On request",
+"Ver na rede": "See on network",
+"Espessura": "Thickness",
+"Traço": "Line style",
+"Como no gráfico": "As in the graph",
+"Troço mais comprido": "Longest section",
+"Estilos das estações": "Station styles",
+"Aspeto": "Look",
+"Linha no gráfico": "Line on graph",
+"Estilo das estações": "Station style",
+"Estilos dos comboios": "Train styles",
+"Como fica": "Result",
+"Regra": "Rule",
+"Estilo dos comboios": "Train style",
+"o número": "the number",
+"o serviço": "the service",
+"os dias": "the days",
+"o destino": "the destination",
+"a composição": "the trainset",
+"a nota": "the note",
+"Horário de estação": "Station timetable",
+"Regras de apresentação": "Display rules",
+"Aspeto automático": "Automatic look",
+"Cada regra pinta os comboios que a cumprem. Se duas regras mandarem na mesma coisa, vale a que está mais acima.": "Each rule styles the trains that match it. If two rules set the same thing, the one higher up wins.",
+"Mudar regra": "Change rule",
+"Campo": "Field",
+"Condição": "Condition",
+"Valor": "Value",
+"Subir": "Move up",
+"Ordem das regras": "Order of rules",
+"Apagar regra": "Delete rule",
+"Igual": "Same",
+"Esconder no gráfico": "Hide on graph",
+"comboio cumpre": "train matches",
+"comboios cumprem": "trains match",
+"Escreve um valor para a regra valer.": "Write a value for the rule to work.",
+"Outra regra": "Another rule",
+"Nova regra": "New rule",
+"Filtragem dos documentos": "Document filters",
+"Esconde comboios ou estações em documentos escolhidos. Nada se apaga do projeto.": "Hides trains or stations in the documents you choose. Nothing is deleted from the project.",
+"Mudar filtro": "Change filter",
+"cujo nome": "whose name",
+"Apagar filtro": "Delete filter",
+"Outro filtro": "Another filter",
+"Novo filtro": "New filter",
+"Bimodo": "Dual mode",
+"Bateria": "Battery",
+"Hidrogénio": "Hydrogen",
+"Vapor": "Steam",
+"Parado": "Idle",
+"Em manutenção": "In maintenance",
+"Tração": "Traction",
+"Tensão": "Voltage",
+"Potência (kW)": "Power (kW)",
+"Esforço (kN)": "Tractive effort (kN)",
+"Carga máx. (t)": "Max. load (t)",
+"Caixas": "Cars",
+"Lugares sentados": "Seats",
+"Acopla até": "Couples up to",
+"Cadeira de rodas": "Wheelchair",
+"Classe ou carga": "Class or cargo",
+"Lugares": "Seats",
+"Cada veículo tem série, número e os dados que entram nas contas: comprimento, massa, frenagem, velocidade e lugares.": "Each vehicle has a class, a number and the data used in the sums: length, mass, braking, speed and seats.",
+"Trazer de outro projeto": "Bring from another project",
+"Série": "Class",
+"Dono": "Owner",
+"Massa (t)": "Mass (t)",
+"Massa frenada (t)": "Braked mass (t)",
+"Bitola (mm)": "Gauge (mm)",
+"Base": "Home depot",
+"Estado": "Status",
+"Notas": "Notes",
+"Mudar veículos": "Change vehicles",
+"Duplicar veículos": "Duplicate vehicles",
+"Veículos duplicados.": "Vehicles duplicated.",
+"Fazer composição": "Make trainset",
+"Nova composição": "New trainset",
+"Composição criada.": "Trainset created.",
+"Apagar veículos": "Delete vehicles",
+"Veículos apagados.": "Vehicles deleted.",
+"Locomotivas": "Locomotives",
+"Nova locomotiva": "New locomotive",
+"Automotoras": "Multiple units",
+"Nova automotora": "New multiple unit",
+"Carruagens e vagões": "Coaches and wagons",
+"Nova carruagem ou vagão": "New coach or wagon",
+"Para criar vários de uma vez, escreve um intervalo no número, por exemplo 2201 a 2212. Tudo menos o número é opcional.": "To create several at once, write a range in the number, for example 2201 a 2212. Everything but the number is optional.",
+"Acessível a cadeira de rodas": "Wheelchair accessible",
+"Criar também uma composição por veículo": "Also create a trainset for each vehicle",
+"O intervalo não está certo.": "The range is not right.",
+"Escreve a série ou o número.": "Write the class or the number.",
+"Criar veículos": "Create vehicles",
+"veículo criado.": "vehicle created.",
+"veículos criados.": "vehicles created.",
+"Composições": "Trainsets",
+"Uma composição é um conjunto de veículos que anda junto. O comprimento, a massa, os lugares e a velocidade saem dos veículos.": "A trainset is a group of vehicles that run together. Length, mass, seats and speed come from the vehicles.",
+"Veículos": "Vehicles",
+"Inversão (min)": "Turnaround (min)",
+"Tempo mínimo entre dois comboios": "Minimum time between two trains",
+"Cabina nas duas pontas": "Cab at both ends",
+"Rotações": "Rosters",
+"Mudar composições": "Change trainsets",
+"Apagar composições": "Delete trainsets",
+"Composições apagadas.": "Trainsets deleted.",
+"Mais para a frente": "Further forward",
+"Junta veículos à composição.": "Add vehicles to the trainset.",
+"Juntar veículo": "Add vehicle",
+"Escolhe…": "Choose…",
+"Cria primeiro os veículos, nos separadores Locomotivas, Automotoras ou Carruagens e vagões.": "Create the vehicles first, in the Locomotives, Multiple units or Coaches and wagons tabs.",
+"Inversão mínima (min)": "Minimum turnaround (min)",
+"Tem cabina nas duas pontas": "Has a cab at both ends",
+"Mudar composição": "Change trainset",
+"Dia da semana": "Day of the week",
+"Nova rotação": "New roster",
+"Novo turno": "New shift",
+"Semana": "Week",
+"Fazer sozinho": "Do it for me",
+"as rotações": "the rosters",
+"os turnos": "the shifts",
+"as que existem": "the existing ones",
+"os que existem": "the existing ones",
+"rotações criadas": "rosters created",
+"turnos criados": "shifts created",
+"Que composição faz cada comboio?": "Which trainset runs each train?",
+"Turnos de tripulação": "Crew shifts",
+"Uma rotação junta os comboios que a mesma composição faz ao longo do dia. Faz uma à mão ou deixa o Marcha propor todas.": "A roster joins the trains the same trainset runs during the day. Make one by hand or let Marcha propose them all.",
+"Um turno junta os comboios de um maquinista ou revisor, sem passar das horas que definires.": "A shift joins the trains of a driver or a guard, within the hours you set.",
+"Sem composição": "No trainset",
+"Composição da rotação": "Roster trainset",
+"Livre neste dia": "Free on this day",
+"Horário desta composição": "Timetable of this trainset",
+"Mudar nome e limites…": "Change name and limits…",
+"Marcha em vazio, manutenção ou reserva…": "Empty run, maintenance or standby…",
+"Copiar este dia para os outros dias": "Copy this day to the other days",
+"Esvaziar este dia": "Empty this day",
+"Esvaziar dia": "Empty day",
+"Começar com:": "Start with:",
+"Arrasta um comboio para cima, ou usa as sugestões.": "Drag a train up, or use the suggestions.",
+"Ainda sem composição": "No trainset yet",
+"Duração máxima (horas)": "Maximum length (hours)",
+"Escreve a duração máxima em horas.": "Write the maximum length in hours.",
+"Se a composição só faz parte do percurso, diz onde se junta e onde se separa.": "If the trainset only runs part of the route, say where it joins and where it leaves.",
+"Desde": "From",
+"Movimento": "Movement",
+"Das": "From",
+"Para (se mudar de estação)": "To (if it changes station)",
+"Só passam os comboios que circulam nesses dias. O que lá estava é substituído.": "Only trains that run on those days are copied. What was there is replaced.",
+"Copiar": "Copy",
+"Copiar dia": "Copy day",
+"Dia copiado.": "Day copied.",
+"Semana do material": "Rolling stock week",
+"rotação": "roster",
+"rotações": "rosters",
+"Imprimir": "Print",
+"Ainda não há rotações": "There are no rosters yet",
+"Faz uma rotação para ver aqui a semana de cada composição.": "Make a roster to see the week of each trainset here.",
+"Abrir Rotações": "Open Rosters",
+"sem composição": "no trainset",
+"Horário de composição": "Trainset timetable",
+"O horário de uma composição sai da rotação que ela faz.": "The timetable of a trainset comes from the roster it runs.",
+"Parada.": "Idle.",
+"Espera": "Wait",
+"Ocupação de vias": "Track occupancy",
+"Vias da estação": "Station tracks",
+"Cada barra é o tempo que um comboio está na via, até sair o seguinte da mesma composição. Carrega numa para mudar a via.": "Each bar is the time a train stays on the track, until the next one of the same trainset leaves. Click one to change the track.",
+"Números da oferta": "Service figures",
+"Números": "Figures",
+"Verificar": "Check",
+"velocidade comercial": "commercial speed",
+"rotações em uso": "rosters in use",
+"comboios-km na semana": "train-km in the week",
+"Por serviço": "By service",
+"Comboios": "Trains",
+"Comboios-km": "Train-km",
+"Velocidade comercial": "Commercial speed",
+"Troços mais carregados": "Busiest sections",
+"Ocupação: tempo com comboio em 20 horas de serviço, dividido pelas vias.": "Occupancy: time with a train in 20 hours of service, divided by the tracks.",
+"Troço": "Section",
+"Estações com mais paragens": "Stations with most stops",
+"Paragens": "Stops",
+"Conflitos": "Conflicts",
+"Dados": "Data",
+"Ligações": "Connections",
+"Verificações": "Checks",
+"Regras e margens": "Rules and margins",
+"Assunto": "Subject",
+"Descrição": "Description",
+"Está tudo bem": "All good",
+"Não há conflitos, dados que não batem certo nem rotações impossíveis.": "There are no conflicts, inconsistent data or impossible rosters.",
+"Registo": "Log",
+"Projeto": "Project",
+"Guardar versão": "Save version",
+"Versão": "Version",
+"Versão guardada neste aparelho.": "Version saved on this device.",
+"Comparar com um ficheiro": "Compare with a file",
+"O que fizeste": "What you did",
+"Voltar aqui": "Go back here",
+"Ainda não mudaste nada desde que abriste o projeto.": "You have not changed anything since you opened the project.",
+"Versões guardadas": "Saved versions",
+"guardada por ti": "saved by you",
+"automática": "automatic",
+"Comparar com agora": "Compare with now",
+"Recuperar": "Restore",
+"Recuperar esta versão?": "Restore this version?",
+"O projeto volta a ficar como estava. Podes anular com Ctrl+Z.": "The project goes back to how it was. You can undo with Ctrl+Z.",
+"Recuperar versão": "Restore version",
+"Versão recuperada.": "Version restored.",
+"Apagar versão": "Delete version",
+"Ainda não há nenhuma.": "There are none yet.",
+"Avisos e erros": "Notices and errors",
+"Nada a assinalar.": "Nothing to report.",
+"Comparação": "Comparison",
+"Escolher outro ficheiro": "Choose another file",
+"Comparar dois horários": "Compare two timetables",
+"Escolhe outro .fpl, ou uma versão guardada no Registo, para ver o que mudou.": "Choose another .fpl, or a version saved in the Log, to see what changed.",
+"Escolher ficheiro": "Choose file",
+"Ver versões": "See versions",
+"Diferença": "Difference",
+"Comparação exportada.": "Comparison exported.",
+"São iguais: mesmas estações, comboios, horas e dias.": "They are the same: same stations, trains, times and days.",
+"Primeira linha": "First line",
+"Três estações, cadência e regresso": "Three stations, regular interval and return",
+"Um conflito em via única": "A single-track conflict",
+"Três conflitos": "Three conflicts",
+"Um de cada tipo": "One of each kind",
+"Rede com ramal": "Network with a branch",
+"Entroncamento, via dupla e percurso entre linhas": "Junction, double track and a route across lines",
+"Expressos e urbanos": "Express and commuter trains",
+"Ultrapassagem numa estação": "Overtaking at a station",
+"Dias da semana": "Days of the week",
+"Dias úteis, sábado e domingo": "Weekdays, Saturday and Sunday",
+"Comboios da noite": "Night trains",
+"Passagem da meia-noite": "Crossing midnight",
+"Metro de treino": "Practice metro",
+"Esquema com quatro linhas": "Diagram with four lines",
+"Linha simples": "Simple line",
+"Formato do JTrainGraph": "JTrainGraph format",
+"Espaço de trabalho": "Workspace",
+"Vários percursos para abrir lado a lado": "Several routes to open side by side",
+"Cores e regras": "Colours and rules",
+"Regras de apresentação, vias com nome e estilos": "Display rules, named tracks and styles",
+"Duas automotoras": "Two multiple units",
+"Material, rotações e uma semana com manutenção": "Rolling stock, rosters and a week with maintenance",
+"Pronto a imprimir": "Ready to print",
+"Cartaz, fascículo e tabela com logótipo": "Poster, working timetable and table with a logo",
+"Feriados e obras": "Holidays and works",
+"Calendário, ligações e uma variante com via fechada": "Calendar, connections and a variant with a closed track",
+"Projetos": "Projects",
+"Novo": "New",
+"Neste aparelho": "On this device",
+"Este browser não deixa guardar projetos. Exporta o ficheiro antes de fechares.": "This browser does not allow saving projects. Export the file before closing.",
+"Guardados sozinhos enquanto trabalhas. Para passar para outro aparelho, exporta o .fpl.": "Saved on their own while you work. To move to another device, export the .fpl.",
+"Apagar deste aparelho": "Delete from this device",
+"Este projeto está aberto. Abre outro antes de o apagar.": "This project is open. Open another one before deleting it.",
+"Isto não se pode anular. Os ficheiros que exportaste ficam.": "This cannot be undone. The files you exported stay.",
+"Exemplos": "Examples",
+"Os exemplos estão no site, em Exemplos.": "The examples are on the site, under Examples.",
+"Comboios de Portugal (rede grande)": "Comboios de Portugal (large network)",
+"gráfico": "graph",
+"Imagem guardada.": "Image saved.",
+"Desenho guardado.": "Drawing saved.",
+"Por horas": "By hour",
+"Por ordem de partida": "By departure time",
+"Quadro escuro": "Dark board",
+"A cores": "In colour",
+"A preto": "In black",
+"Completo": "Full",
+"Só horas": "Times only",
+"Carga": "Load",
+"Comprimento": "Length",
+"Velocidade máxima": "Maximum speed",
+"paragem a pedido": "request stop",
+"Uma coluna por comboio": "One column per train",
+"Compacta": "Compact",
+"Documentos": "Documents",
+"Pré-visualização": "Preview",
+"Primeiro é preciso uma linha com comboios.": "First you need a line with trains.",
+"Documento": "Document",
+"Todos os comboios": "All trains",
+"Todas": "All",
+"Todos os serviços": "All services",
+"Comboios incluídos": "Trains included",
+"Modelo": "Template",
+"4 h por folha": "4 h per sheet",
+"6 h por folha": "6 h per sheet",
+"8 h por folha": "8 h per sheet",
+"12 h por folha": "12 h per sheet",
+"O dia numa folha": "The day on one sheet",
+"Horas por folha": "Hours per sheet",
+"Papel": "Paper",
+"Ao alto": "Portrait",
+"Deitado": "Landscape",
+"Orientação": "Orientation",
+"PDF guardado.": "PDF saved.",
+"Guardar como HTML": "Save as HTML",
+"HTML guardado.": "HTML saved.",
+"Guardar como SVG": "Save as SVG",
+"SVG guardado.": "SVG saved.",
+"Aspeto dos documentos…": "Look of documents…",
+"Regras de filtragem…": "Filter rules…",
+"Esta janela não deixa imprimir. Guarda como HTML e imprime a partir daí.": "This window does not allow printing. Save as HTML and print from there.",
+"Separadores que se abrem, movem, mudam de nome e ficam lado a lado": "Tabs you can open, move, rename and put side by side",
+"Locomotivas, automotoras, carruagens, composições, rotações e turnos": "Locomotives, multiple units, coaches, trainsets, rosters and shifts",
+"Horário de estação, fascículo, tabela da linha e gráfico para imprimir": "Station timetable, working timetable, line table and graph to print",
+"Serviços vivos: mudar a cadência refaz os comboios": "Live services: changing the interval rebuilds the trains",
+"Vias com nome, estilos, regras de apresentação e margens": "Named tracks, styles, display rules and margins",
+"CSV, Excel, GTFS e OpenStreetMap": "CSV, Excel, GTFS and OpenStreetMap",
+"Atraso simulado, comparação, versões, feriados e obras": "Delay simulation, comparison, versions, holidays and works",
+"Português e inglês": "Portuguese and English",
+"Definições": "Settings",
+"Grupos de definições": "Settings groups",
+"Tema": "Theme",
+"Igual ao sistema": "Same as system",
+"Claro": "Light",
+"Escuro": "Dark",
+"Tamanho da letra": "Text size",
+"Pequena": "Small",
+"Grande": "Large",
+"Muito grande": "Very large",
+"Idioma": "Language",
+"Os manuais estão só em português.": "The manuals are only in Portuguese.",
+"Dicas na primeira utilização": "Tips on first use",
+"Separadores": "Tabs",
+"Abrem num projeto novo": "Open in a new project",
+"Barra de baixo no telemóvel": "Bottom bar on the phone",
+"Cabem cinco. Tira um primeiro.": "Only five fit. Remove one first.",
+"Até cinco; os outros ficam em «Mais».": "Up to five; the others go under «More».",
+"Disposição deste projeto": "Layout of this project",
+"Repor separadores": "Reset tabs",
+"Separadores repostos.": "Tabs reset.",
+"Teclado": "Keyboard",
+"Carrega aqui e depois nas teclas. Backspace tira o atalho.": "Click here and then press the keys. Backspace removes the shortcut.",
+"Ficheiros": "Files",
+"Cópia automática a cada": "Automatic copy every",
+"5 minutos": "5 minutes",
+"10 minutos": "10 minutes",
+"20 minutos": "20 minutes",
+"1 hora": "1 hour",
+"Nunca": "Never",
+"Vê e recupera as cópias no separador Registo.": "See and restore the copies in the Log tab.",
+"Quantas cópias guardar": "How many copies to keep",
+"Pasta das cópias no computador": "Folder for the copies on the computer",
+"só dentro do Marcha": "only inside Marcha",
+"Horas": "Times",
+"Arredondar a": "Round to",
+"5 segundos": "5 seconds",
+"10 segundos": "10 seconds",
+"30 segundos": "30 seconds",
+"1 minuto": "1 minute",
+"O dia do horário começa às": "The timetable day starts at",
+"Os comboios antes desta hora contam para o fim do gráfico e do cartaz.": "Trains before this time count towards the end of the graph and the poster.",
+"Comboios novos": "New trains",
+"Tempo de paragem": "Stop time",
+"Tempo de inversão": "Turnaround time",
+"O número sobe": "The number goes up by",
+"De um comboio para o seguinte. Com 2, a ida fica com pares ou ímpares e o regresso com os outros.": "From one train to the next. With 2, outward trains get odd or even numbers and returns get the others.",
+"Circulação": "Running side",
+"Em via dupla circula-se": "On double track, trains run",
+"Pela direita": "On the right",
+"Pela esquerda": "On the left",
+"Vê-se nos comboios a andar na rede.": "You see it on the trains moving on the network.",
+"Separação mínima no mesmo sentido": "Minimum headway in the same direction",
+"Margem de cruzamento em via única": "Crossing margin on single track",
+"Tempo entre a chegada de um comboio e a partida do contrário.": "Time between one train arriving and the opposite one leaving.",
+"Via livre antes do seguinte": "Track free before the next one",
+"Quanto tempo a via da estação fica vazia entre dois comboios.": "How long the station track stays empty between two trains.",
+"Transbordo mínimo": "Minimum connection",
+"Frente a frente em via única": "Head-on on single track",
+"Um comboio apanha o outro": "One train catches up with another",
+"Faltam vias na estação": "Not enough station tracks",
+"Dois comboios na mesma via": "Two trains on the same track",
+"Dois comboios no mesmo cantão": "Two trains in the same block",
+"Separação mínima": "Minimum headway",
+"Troço fechado por uma variante": "Section closed by a variant",
+"Dados que não batem certo": "Inconsistent data",
+"Material: tração, comprimento, velocidade": "Rolling stock: traction, length, speed",
+"Rotações e turnos": "Rosters and shifts",
+"Tempo": "Time",
+"Na horizontal": "Horizontal",
+"Na vertical": "Vertical",
+"À escala dos quilómetros": "To scale",
+"A espaços iguais": "Evenly spaced",
+"Linhas de tempo": "Time lines",
+"Nome da empresa": "Company name",
+"Logótipo": "Logo",
+"Tipo de letra": "Typeface",
+"Margens": "Margins",
+"Regras que se juntam ao modelo.": "Rules added to the template.",
+"Exportar definições do aparelho": "Export device settings",
+"Definições exportadas.": "Settings exported.",
+"Importar definições": "Import settings",
+"Definições importadas.": "Settings imported.",
+"Este ficheiro não tem definições do Marcha.": "This file has no Marcha settings.",
+"Repor todas as definições do aparelho": "Reset all device settings",
+"Repor": "Reset",
+"Definições repostas.": "Settings reset.",
+"Repor as definições deste projeto": "Reset the settings of this project",
+"Repor definições": "Reset settings",
+"Definições do projeto repostas.": "Project settings reset.",
+"Apagar tudo deste aparelho": "Delete everything from this device",
+"Projetos, versões e definições. Não se pode anular.": "Projects, versions and settings. This cannot be undone.",
+"Apagar tudo": "Delete everything",
+"Apagar tudo deste aparelho?": "Delete everything from this device?",
+"Apaga todos os projetos e versões guardados aqui. Os ficheiros que exportaste ficam. Não se pode anular.": "Deletes every project and version stored here. The files you exported stay. This cannot be undone.",
+"Sobre": "About",
+"Licenças": "Licences",
+"Comunicar um erro": "Report a problem",
+"Copiar informação": "Copy information",
+"Informação copiada.": "Information copied.",
+"Procurar definição": "Search settings",
+"Guarda-se dentro do ficheiro .fpl e vai com o projeto.": "Saved inside the .fpl file, so it goes with the project.",
+"Vale só neste aparelho, para todos os projetos.": "Only on this device, for every project.",
+"Repor o valor de origem": "Reset to the original value",
+"Nenhuma definição com esse nome.": "No setting with that name.",
+"Esta ligação é só para ver.": "This link is read-only.",
+"Cópia": "Copy",
+"Não há espaço para a cópia automática. Exporta o projeto para não perderes alterações.": "There is no room for the automatic copy. Export the project so you do not lose changes.",
+"Isto é um GTFS. Usa Ficheiro › Importar › GTFS.": "This is a GTFS. Use File › Import › GTFS.",
+"Não há nenhum .fpl dentro do .zip.": "There is no .fpl inside the .zip.",
+"Para uma folha de cálculo usa Ficheiro › Importar › Horário.": "For a spreadsheet use File › Import › Timetable.",
+"O ficheiro tem problemas": "The file has problems",
+"Reparar e abrir": "Repair and open",
+"Esse projeto já não está neste aparelho.": "That project is no longer on this device.",
+"O ficheiro não está aqui.": "The file is not here.",
+"A documentação está no site, em jojoferr666.github.io/Marcha.": "The documentation is on the site, at jojoferr666.github.io/Marcha.",
+"Anular": "Undo",
+"Mais ninguém se atrasa.": "Nobody else is delayed.",
+"Passar para o horário": "Move to the timetable",
+"Acabar": "Finish",
+"Novo projeto…": "New project…",
+"Abrir…": "Open…",
+"Projetos e exemplos": "Projects and examples",
+"Exportar .fpl": "Export .fpl",
+"Guardar como…": "Save as…",
+"Horário de CSV ou Excel…": "Timetable from CSV or Excel…",
+"Lista de estações…": "Station list…",
+"Linha do OpenStreetMap…": "Line from OpenStreetMap…",
+"Material de outro projeto…": "Rolling stock from another project…",
+"Projeto novo com a rede de outro…": "New project with another one's network…",
+"Horário em CSV": "Timetable as CSV",
+"Horário em Excel": "Timetable as Excel",
+"Ligação só para ver…": "Read-only link…",
+"Partilhar ficheiro…": "Share file…",
+"Comparar com outro ficheiro…": "Compare with another file…",
+"Estações…": "Stations…",
+"Comboios…": "Trains…",
+"Horário…": "Timetable…",
+"Percursos virtuais…": "Virtual routes…",
+"Calendário e feriados…": "Calendar and holidays…",
+"Ligações entre comboios…": "Connections between trains…",
+"Variantes e obras…": "Variants and works…",
+"Novo comboio…": "New train…",
+"Primeiro é preciso uma linha com duas estações.": "First you need a line with two stations.",
+"Gráfico dinâmico": "Dynamic graph",
+"Procurar tudo…": "Search everything…",
+"Abrir separador…": "Open tab…",
+"Fechar separador": "Close tab",
+"Separador seguinte": "Next tab",
+"Separador anterior": "Previous tab",
+"Dividir em dois painéis": "Split into two panes",
+"Mostrar ou esconder a lista": "Show or hide the list",
+"Pôr os comboios a andar ou parar": "Run or stop the trains",
+"Documentação": "Documentation",
+"Tutoriais": "Tutorials",
+"Atalhos do teclado": "Keyboard shortcuts",
+"Sobre o Marcha": "About Marcha",
+"Pré-visualizar": "Preview",
+"Neste ecrã só cabe um painel.": "Only one pane fits on this screen.",
+"Abre outro separador para o pôr ao lado.": "Open another tab to put it alongside.",
+"Este browser não deixa pôr em ecrã inteiro.": "This browser does not allow full screen.",
+"Estação, comboio, composição ou comando": "Station, train, trainset or command",
+"Procurar tudo": "Search everything",
+"serviço": "service",
+"Nada com esse nome.": "Nothing with that name.",
+"O browser não deixou abrir a janela. Autoriza janelas novas para este site.": "The browser did not let the window open. Allow new windows for this site.",
+"Mudança noutra janela": "Change in another window",
+"Abre mais separadores aqui: listas de material, documentos, definições. Arrasta-os para mudar a ordem ou para os pôr lado a lado.": "Open more tabs here: rolling stock lists, documents, settings. Drag them to reorder or to put them side by side.",
+"Os menus têm tudo: importar do Excel, imprimir horários, feriados e obras.": "The menus have everything: importing from Excel, printing timetables, holidays and works.",
+"Saltar": "Skip",
+"Percebi": "Got it",
+"A janela principal já não está aberta. Fecha esta.": "The main window is no longer open. Close this one.",
+"Fazer uma cópia para editar": "Make a copy to edit",
+"A ligação está incompleta: pede outra a quem ta enviou.": "The link is incomplete: ask whoever sent it for a new one.",
+"Mostrar a lista": "Show the list",
+"Rodar 90°": "Rotate 90°",
+"Comboio por aqui": "Train through here",
+"Nome no desenho": "Name in the drawing",
+"Onde couber melhor": "Wherever it fits best",
+"À direita": "On the right",
+"À esquerda": "On the left",
+"Por cima": "Above",
+"Por baixo": "Below",
+"Inclinado": "Slanted",
+"Cantões e cruzamentos do comboio escolhido": "Block sections and meets of the chosen train",
+"Mostrar segundos": "Show seconds",
+"No horário e nos documentos. As contas usam sempre os segundos.": "In the timetable and in documents. Calculations always use the seconds.",
+"Avisar quando houver uma versão nova": "Tell me when there is a new version",
+"Pergunta ao GitHub ao abrir. Não envia nada do que fazes.": "Asks GitHub on start. Sends nothing about what you do.",
+"comboio": "train",
+"comboios": "trains",
+"conflito": "conflict",
+"conflitos": "conflicts",
+"segunda": "Monday",
+"terça": "Tuesday",
+"quarta": "Wednesday",
+"quinta": "Thursday",
+"sexta": "Friday",
+"sábado": "Saturday",
+"domingo": "Sunday",
+"seg": "Mon",
+"ter": "Tue",
+"qua": "Wed",
+"qui": "Thu",
+"sex": "Fri",
+"dom": "Sun",
+"linha": "line",
+"linhas": "rows",
+"escolhida": "chosen",
+"escolhidas": "chosen",
+"viagem": "trip",
+"viagens": "trips",
+"troço": "section",
+"abrandamento": "slowdown",
+"abrandamentos": "slowdowns",
+"aviso": "warning",
+"avisos": "warnings",
+"percurso": "route",
+"paragem": "stop",
+"vias": "tracks",
+"via": "track",
+"manobra": "shunting move",
+"manobras": "shunting moves",
+"metro": "metro",
+"autocarro": "bus",
+"barco": "ferry",
+"funicular": "funicular",
+"outro": "other",
+"comando": "command",
+"separador": "tab",
+"sim": "yes",
+"aberto": "open",
+"ou": "or",
+"e": "and",
+"reserva": "standby",
+"pausa": "break",
+"pára": "stops",
+"parada": "idle",
+"passa": "passes",
+"nenhum": "none",
+"aparelho": "device",
+"projeto": "project",
+"valor": "value",
+"fica": "becomes",
+"em": "in",
+"De": "From",
+"A": "To",
+"Por": "Via",
+"Em": "In",
+"Em pé": "Standing",
+"Às": "At",
+"Autor": "Author",
+"comboios-km": "train-km",
+"Ficheiro": "File",
+"Ajuda": "Help",
+"FICHEIRO": "FILE",
+"EDITAR": "EDIT",
+"PRÉ-VISUALIZAR": "PREVIEW",
+"VER": "VIEW",
+"AJUDA": "HELP",
+"Página inicial": "Home page",
+"Lista": "List",
+"Pormenores": "Details",
+"Largura dos painéis": "Pane width",
+"Separadores do lado direito": "Tabs on the right",
+"Separadores principais": "Main tabs",
+"Larga o ficheiro para abrir": "Drop the file to open it",
+"Nome do projeto": "Project name",
+"Exportar o projeto (Ctrl+S)": "Export the project (Ctrl+S)",
+"Refazer (Ctrl+Y)": "Redo (Ctrl+Y)",
+"Procurar tudo (Ctrl+K)": "Search everything (Ctrl+K)",
+"Alterações por exportar": "Changes not exported",
+"Destino": "Destination",
+"Enter passa à seguinte. O nome de uma estação que já existe liga as duas linhas.": "Enter goes to the next one. The name of an existing station joins the two lines.",
+"Enter passa à seguinte. Podes colar uma lista do Excel.": "Enter goes to the next one. You can paste a list from Excel.",
+"km na semana": "km in the week",
+"km desde a anterior": "km since the previous one",
+"Tabela da linha": "Line timetable",
+"Tabela": "Table",
+"Endereço do site": "Site address",
+"Dias úteis": "Weekdays",
+"quantos": "how many",
+"Observações": "Remarks",
+"Pára": "Stops",
+"Só dias úteis": "Weekdays only",
+"Só sábados": "Saturdays only",
+"Só domingos": "Sundays only",
+"Só pára a pedido: faz sinal ao maquinista": "Stops on request only: signal the driver",
+"Nenhum comboio parte daqui.": "No train leaves from here.",
+"Classe": "Class",
+"à": "on",
+"ao": "on",
+"Clique": "Click",
+"rotação criada.": "roster created.",
+"turno criado.": "shift created.",
+"rotações criadas.": "rosters created.",
+"turnos criados.": "shifts created.",
+"Rotação apagada. Os comboios ficam.": "Roster deleted. The trains stay.",
+"Turno apagado. Os comboios ficam.": "Shift deleted. The trains stay.",
+"apagar rotação": "delete roster",
+"Apagar rotação": "Delete roster",
+"Apagar turno": "Delete shift",
+"turno": "shift",
+"às": "at",
+"das": "from",
+"Fora": "Out",
+"Ir": "Go",
+"Trazer": "Bring",
+"Tudo": "All",
+"Passo": "Step",
+"Via Oficina": "Depot track",
+"Uma estação não tem hora marcada; é calculada pela distância.": "One station has no time set; it is worked out from the distance.",
+"Letras Barlow (SIL OFL 1.1). Ícones Lucide (ISC). Lê e escreve o formato .fpl do FPLedit e do JTrainGraph, sem usar o código deles.": "Barlow typeface (SIL OFL 1.1). Lucide icons (ISC). Reads and writes the .fpl format of FPLedit and JTrainGraph, without using their code."
+};
+// textos com valores no meio: {} apanha o valor, que também é traduzido
+const EN_COM = [
+[
+"A ligação tem {} mil letras. Alguns programas cortam endereços tão compridos; para um projeto destes é melhor enviar o ficheiro .fpl.",
+"The link has {} thousand characters. Some programs cut addresses this long; for a project like this it is better to send the .fpl file."
+],
+[
+"Tem de ser às {} ou antes. Para atrasar o resto da viagem, liga «Mover as seguintes».",
+"It must be at {} or earlier. To delay the rest of the trip, turn on «Move the following ones»."
+],
+[
+"Uma cópia a cada {} min de trabalho, e as que guardares à mão. Ficam neste aparelho.",
+"A copy every {} min of work, and the ones you save by hand. They stay on this device."
+],
+[
+"Faltam as coordenadas de {} estações, por exemplo {}. Escreve-as na ficha da estação.",
+"{} stations have no coordinates, for example {}. Enter them in the station panel."
+],
+[
+"A mostrar «{}». As mudanças na rede continuam a valer para a situação normal.",
+"Showing «{}». Changes to the network still apply to the normal situation."
+],
+[
+"Há uma versão nova do Marcha, a {}. Está em jojoferr666.github.io/Marcha.",
+"There is a new version of Marcha, {}. It is at jojoferr666.github.io/Marcha."
+],
+[
+"Parte {} min mais tarde, depois do {}, e o resto da viagem atrasa o mesmo.",
+"It leaves {} min later, after {}, and the rest of the trip is delayed by the same."
+],
+[
+"{} já existe: só pode ser a última da lista, para ligar as duas linhas.",
+"{} already exists: it can only be the last one in the list, to join the two lines."
+],
+[
+"{} é um entroncamento. Apaga primeiro uma das linhas que lá passam.",
+"{} is a junction. First delete one of the lines that meet there."
+],
+[
+"Entre {} e {}, por volta das {}, com menos do que a separação mínima.",
+"Between {} and {}, around {}, with less than the minimum headway."
+],
+[
+"O quilómetro tem de ficar entre {} e {}, num sítio sem estação.",
+"The kilometre must be between {} and {}, where there is no station yet."
+],
+[
+"Apaga também {}. Para os manter, usa antes «Soltar comboios».",
+"It also deletes {}. To keep them, use «Release trains» instead."
+],
+[
+"O comboio {} passa numa estação que não existe no ficheiro.",
+"Train {} calls at a station that is not in the file."
+],
+[
+"O {} chega às {} e o {} sai às {}. Quem muda espera pelo {}, às {}.",
+"{} arrives at {} and {} leaves at {}. Passengers wait for {}, at {}."
+],
+[
+"{} tem {}. Escolhe as que queres; começa por uma ou duas. {}",
+"{} has {}. Choose the ones you want; start with one or two. {}"
+],
+[
+"{} Posso repará-lo: {}. O ficheiro original não se altera.",
+"{} I can repair it: {}. The original file is not changed."
+],
+[
+"tiro {} estações sem linha, sem quilómetro ou repetidas",
+"I remove {} stations with no line, no kilometre or repeated"
+],
+[
+"Entre {} e {}, às {}. A variante em vigor fecha este troço.",
+"Between {} and {}, at {}. The current variant closes this section."
+],
+[
+"Entre {} e {} faz {} km/h de média e a composição só dá {}.",
+"Between {} and {} it averages {} km/h and the trainset only reaches {}."
+],
+[
+"Voltaste a antes de «{}». Refazer traz tudo de volta.",
+"You went back to before «{}». Redo brings everything back."
+],
+[
+"Entre {} e {} as horas não deixam tempo para a viagem.",
+"Between {} and {} the times leave no room for the trip."
+],
+[
+"«{}» não é uma data. Escreve por exemplo 24/12/2026.",
+"«{}» is not a date. Write for example 24/12/2026."
+],
+[
+"O segundo começa às {}, antes de o primeiro acabar.",
+"The second starts at {}, before the first one ends."
+],
+[
+"Só preencher as {} horas que faltam, pela distância",
+"Only fill in the {} missing times, by distance"
+],
+[
+"{} exportado. Abre-o no telemóvel ou no computador.",
+"{} exported. Open it on the phone or the computer."
+],
+[
+"{} é elétrica e o troço {} – {} não está eletrificado.",
+"{} is electric and the section {} – {} is not electrified."
+],
+[
+"Entre {} e {} faz {} km/h de média e o limite é {}.",
+"Between {} and {} it averages {} km/h and the limit is {}."
+],
+[
+"{} hora marcada; é calculada pela distância.",
+"{} time set; it is worked out from the distance."
+],
+[
+"tiro {} paragens em estações que não existem",
+"I remove {} stops at stations that do not exist"
+],
+[
+"Projeto novo com a rede de {}, sem comboios.",
+"New project with the network of {}, without trains."
+],
+[
+"Está «{}», mas a composição {} tem comboios.",
+"It is «{}», but the trainset {} has trains."
+],
+[
+"Estas estações não existem no projeto: {}{}.",
+"These stations are not in the project: {}{}."
+],
+[
+"Os dois usam a via {} de {}, por volta das {}.",
+"Both use track {} in {}, around {}."
+],
+[
+"{} estão lá ao mesmo tempo às {}, e só há {} {}.",
+"{} are there at the same time at {}, and there is only room for {} {}."
+],
+[
+"; faltam {} distâncias, que ficam com 5 km",
+"; {} distances are missing and get 5 km"
+],
+[
+"; {} ficaram de fora por não haver caminho",
+"; {} were left out because there is no path"
+],
+[
+"Está em {} e em {}, e as duas têm comboios.",
+"It is in {} and in {}, and both have trains."
+],
+[
+"A estação {} não tem linha ou quilómetro.",
+"Station {} has no line or kilometre."
+],
+[
+"Não pode chegar a {} antes de partir de {}.",
+"It cannot reach {} before leaving {}."
+],
+[
+"Acaba em {} e o dia seguinte começa em {}.",
+"It ends in {} and the next day starts in {}."
+],
+[
+"horas mudadas a partir de {}, até {}{} min",
+"times changed from {}, up to {}{} min"
+],
+[
+"Não pode partir de {} antes de chegar.",
+"It cannot leave {} before arriving."
+],
+[
+"Substitui {}. Podes anular com Ctrl+Z.",
+"It replaces {}. You can undo with Ctrl+Z."
+],
+[
+"{} noutros percursos ou noutros dias.",
+"{} on other routes or other days."
+],
+[
+"Nenhum comboio passa em {} nesse dia.",
+"No train passes {} on that day."
+],
+[
+"Há dois comboios {} nos mesmos dias.",
+"There are two trains {} on the same days."
+],
+[
+"Fica em {} às {} e o seguinte sai de {}.",
+"It ends in {} at {} and the next one leaves from {}."
+],
+[
+"O {} chega às {} e já não há {} a tempo.",
+"{} arrives at {} and there is no {} left to catch."
+],
+[
+"Exportado. O {} está dentro do .zip.",
+"Exported. {} is inside the .zip."
+],
+[
+"Falta o ficheiro {} dentro do GTFS.",
+"The file {} is missing from the GTFS."
+],
+[
+"Na via única entre {} e {}, das {} às {}.",
+"On the single track between {} and {}, from {} to {}."
+],
+[
+"Nenhum comboio para {} nestes dias.",
+"No trains to {} on these days."
+],
+[
+"1 comboio, o primeiro chega às {}. {}",
+"1 train, the first arrives at {}. {}"
+],
+[
+"Não há caminho para o comboio {}.",
+"There is no path for train {}."
+],
+[
+"Distância até à estação {}, em km",
+"Distance to station {}, in km"
+],
+[
+"{} m, {} t, {} lugares, máxima {} km/h.",
+"{} m, {} t, {} seats, maximum {} km/h."
+],
+[
+"Falta a distância até {}, em km.",
+"The distance to {} is missing, in km."
+],
+[
+"Não há nenhuma estação com «{}».",
+"There is no station with «{}»."
+],
+[
+"Não consegui abrir o exemplo. {}",
+"I could not open the example. {}"
+],
+[
+"Entre {} e {} faz {} km/h de média.",
+"Between {} and {} it averages {} km/h."
+],
+[
+"{}, {} h desde a primeira partida",
+"{}, {} h since the first departure"
+],
+[
+"{} e {} têm a mesma abreviatura.",
+"{} and {} have the same abbreviation."
+],
+[
+"{} km em {}{} min, {} km/h de média.",
+"{} km in {}{} min, {} km/h on average."
+],
+[
+"Tem {} min em {} e precisa de {}.",
+"It has {} min in {} and needs {}."
+],
+[
+"Não encontrei a estação «{}».",
+"I could not find the station «{}»."
+],
+[
+"{} está duas vezes na lista.",
+"{} is in the list twice."
+],
+[
+"Entre {} e {}, por volta das {}.",
+"Between {} and {}, around {}."
+],
+[
+"Número de vias da estação {}",
+"Number of tracks at station {}"
+],
+[
+"«{}» não são dias da semana.",
+"«{}» are not days of the week."
+],
+[
+"{}: {} parte de outra estação",
+"{}: {} leaves from another station"
+],
+[
+"Tem de ser às {} ou depois.",
+"It must be at {} or later."
+],
+[
+"Apagar «{}» deste aparelho?",
+"Delete «{}» from this device?"
+],
+[
+"{} comboios sem rotação ao {}",
+"{} trains without a roster on {}"
+],
+[
+"O {} não anda nesses dias.",
+"{} does not run on those days."
+],
+[
+"{} tem {} m e a via {} tem {} m.",
+"{} is {} m long and track {} is {} m."
+],
+[
+"Dura {} h e o máximo é {} h.",
+"It lasts {} h and the maximum is {} h."
+],
+[
+"{} comboios sem composição",
+"{} trains without a trainset"
+],
+[
+"tiro {} comboios sem horas",
+"I remove {} trains without times"
+],
+[
+"{} passa num troço fechado",
+"{} runs over a closed section"
+],
+[
+"Em {}. As horas não mudam.",
+"In {}. Times do not change."
+],
+[
+"{}, o primeiro chega às {}. {}{}",
+"{}, the first arrives at {}. {}{}"
+],
+[
+"{} comboios sem rotação à {}",
+"{} trains without a roster on {}"
+],
+[
+"{} comboio sem rotação ao {}",
+"{} train without a roster on {}"
+],
+[
+"{}: pouco tempo antes do {}",
+"{}: too little time before {}"
+],
+[
+"{} segue perto demais do {}",
+"{} follows {} too closely"
+],
+[
+"Não há nenhum comboio {}.",
+"There is no train {}."
+],
+[
+"«{}» não é uma opção de {}.",
+"«{}» is not an option of {}."
+],
+[
+"{} comboio sem rotação à {}",
+"{} train without a roster on {}"
+],
+[
+"{} comboios sem turno ao {}",
+"{} trains without a shift on {}"
+],
+[
+"{} depressa demais para {}",
+"{} is too fast for {}"
+],
+[
+"{}: dorme noutra estação",
+"{}: spends the night elsewhere"
+],
+[
+"Feriados nacionais de {}",
+"National holidays of {}"
+],
+[
+"«{}» não é um número ({}).",
+"«{}» is not a number ({})."
+],
+[
+"Não consegui guardar. {}",
+"I could not save. {}"
+],
+[
+"Positiva se sobe para {}",
+"Positive if it climbs towards {}"
+],
+[
+"{} comboios sem turno à {}",
+"{} trains without a shift on {}"
+],
+[
+"{} comboio sem turno ao {}",
+"{} train without a shift on {}"
+],
+[
+"Abreviatura {} repetida",
+"Abbreviation {} used twice"
+],
+[
+"{} e {} não são vizinhas.",
+"{} and {} are not neighbours."
+],
+[
+"{}{} min em toda a viagem",
+"{}{} min for the whole trip"
+],
+[
+"{} já está nesta linha.",
+"{} is already on this line."
+],
+[
+"Ainda há {} no projeto.",
+"{} left in the project."
+],
+[
+"O {} passa para a via {}.",
+"{} moves to track {}."
+],
+[
+"Pára em {} de {} estações",
+"Stops at {} of {} stations"
+],
+[
+"passa-lhe à frente o {}",
+"{} overtakes it"
+],
+[
+"Não consegui abrir {}. {}",
+"I could not open {}. {}"
+],
+[
+"{} comboio sem turno à {}",
+"{} train without a shift on {}"
+],
+[
+"{} com horas estimadas",
+"{} has estimated times"
+],
+[
+"{} não tem quem a puxe",
+"{} has nothing to pull it"
+],
+[
+"{} não está ao serviço",
+"{} is not in service"
+],
+[
+"{} em duas composições",
+"{} is in two trainsets"
+],
+[
+"{}: {} e {} ao mesmo tempo",
+"{}: {} and {} at the same time"
+],
+[
+"Ligação apertada em {}",
+"Tight connection in {}"
+],
+[
+"Entre {} e {}, das {} às {}.",
+"Between {} and {}, from {} to {}."
+],
+[
+"Percurso do {} mudado.",
+"Route of {} changed."
+],
+[
+"Refazer as horas do {}",
+"Recalculate the times of {}"
+],
+[
+"{} não demora a andar",
+"{} takes no time to run"
+],
+[
+"Ligação perdida em {}",
+"Missed connection in {}"
+],
+[
+"percurso: {} – {} → {} – {}",
+"route: {} – {} → {} – {}"
+],
+[
+"«{}» não é um número.",
+"«{}» is not a number."
+],
+[
+"Comprimento da via {}",
+"Length of track {}"
+],
+[
+"{}, {} km. {} esta linha.",
+"{}, {} km. {} this line."
+],
+[
+"{} minutos mais tarde",
+"{} minutes later"
+],
+[
+"{} com {} min de atraso",
+"{} running {} min late"
+],
+[
+"{} minutos mais cedo",
+"{} minutes earlier"
+],
+[
+"Via e manobras em {}",
+"Track and shunting in {}"
+],
+[
+"Apagar o serviço {}?",
+"Delete the service {}?"
+],
+[
+"Exemplo «{}» aberto.",
+"Example «{}» opened."
+],
+[
+"{} estações não têm",
+"{} stations have no"
+],
+[
+"{} é grande demais.",
+"{} is too large."
+],
+[
+"Falta uma via em {}",
+"A track is missing in {}"
+],
+[
+"Editar o serviço {}",
+"Edit service {}"
+],
+[
+"Comboio {} apagado.",
+"Train {} deleted."
+],
+[
+"{} · mínimo {} min · {}",
+"{} · minimum {} min · {}"
+],
+[
+"O {} não passa em {}.",
+"The {} does not pass {}."
+],
+[
+"«{}» não é uma cor.",
+"«{}» is not a colour."
+],
+[
+"em circulação às {}",
+"running at {}"
+],
+[
+"chega {} min tarde.",
+"arrives {} min late."
+],
+[
+"Número {} repetido",
+"Number {} used twice"
+],
+[
+"{} depressa demais",
+"{} is too fast"
+],
+[
+"{}: turno comprido",
+"{}: shift too long"
+],
+[
+"{} não tem a via {}.",
+"{} has no track {}."
+],
+[
+"{} no mesmo cantão",
+"{} in the same block"
+],
+[
+"{} frente a frente",
+"{} head-on"
+],
+[
+"Comboio {} criado.",
+"Train {} created."
+],
+[
+"Tirar {} deste dia",
+"Remove {} from this day"
+],
+[
+"{} salta estações",
+"{} skips stations"
+],
+[
+"{} sem composição",
+"{} has no trainset"
+],
+[
+"Circula de {} a {}.",
+"Runs from {} to {}."
+],
+[
+"Não circula a {}.",
+"Does not run on {}."
+],
+[
+"O {} espera {} min.",
+"{} waits {} min."
+],
+[
+"{} de {} garantidas",
+"{} of {} guaranteed"
+],
+[
+"{} e {} importados.",
+"{} and {} imported."
+],
+[
+"manobra {}via {} → {}",
+"shunting {}track {} → {}"
+],
+[
+"aberto agora · {}",
+"open now · {}"
+],
+[
+"{} sem rotação à {}",
+"{} without roster on {}"
+],
+[
+"{} sem catenária",
+"{} has no overhead line"
+],
+[
+"Tem de ficar {}{}{}.",
+"It must be {}{}{}."
+],
+[
+"PK da estação {}",
+"Kilometre point of station {}"
+],
+[
+"Apaga também {}.",
+"It also deletes {}."
+],
+[
+"A seguir, de {}:",
+"Next, from {}:"
+],
+[
+"{} nesta rotação",
+"{} in this roster"
+],
+[
+"{} km por semana",
+"{} km per week"
+],
+[
+"Atrasa mais {}: {}{}",
+"It also delays {}: {}{}"
+],
+[
+"{} km/h de média",
+"{} km/h on average"
+],
+[
+"{} sem percurso",
+"{} has no route"
+],
+[
+"{} não cabe em {}",
+"{} does not fit in {}"
+],
+[
+"depois de {} ({})",
+"after {} ({})"
+],
+[
+"{} na mesma via",
+"{} on the same track"
+],
+[
+"Apagar a via {}",
+"Delete track {}"
+],
+[
+"{}% de frenagem",
+"{}% braking"
+],
+[
+"Continuar de {}",
+"Continue from {}"
+],
+[
+"{} e {} trazidos.",
+"{} and {} brought in."
+],
+[
+"comboios sem {}",
+"trains without {}"
+],
+[
+"De «{}» para «{}»",
+"From «{}» to «{}»"
+],
+[
+"Válido de {} a {}",
+"Valid from {} to {}"
+],
+[
+"antes de {} ({})",
+"before {} ({})"
+],
+[
+"Nome da via {}",
+"Name of track {}"
+],
+[
+"Param aqui {}.",
+"{} stop here."
+],
+[
+"Percurso do {}",
+"Route of {}"
+],
+[
+"{}.{} exportado.",
+"{}.{} exported."
+],
+[
+"Ordenar por {}",
+"Sort by {}"
+],
+[
+"Mostro {} de {}.",
+"Showing {} of {}."
+],
+[
+"{} esta regra.",
+"{} this rule."
+],
+[
+"comboio sem {}",
+"train without {}"
+],
+[
+"Copiar {} para",
+"Copy {} to"
+],
+[
+"{} espera {} min",
+"{} waits {} min"
+],
+[
+"Partidas, {}. {}",
+"Departures, {}. {}"
+],
+[
+"{}, das {} às {}. {}",
+"{}, from {} to {}. {}"
+],
+[
+"Guardado em {}",
+"Saved to {}"
+],
+[
+"chamava-se {}",
+"was called {}"
+],
+[
+"{} usa a via {}",
+"{} uses track {}"
+],
+[
+"{} espera em {}",
+"{} waits in {}"
+],
+[
+"Separar em {}",
+"Split in {}"
+],
+[
+"{} como está.",
+"{} as it is."
+],
+[
+"Duplicar o {}",
+"Duplicate {}"
+],
+[
+"Paragem em {}",
+"Stop in {}"
+],
+[
+"Composição {}",
+"Trainset {}"
+],
+[
+"Mostrar os {}",
+"Show all {}"
+],
+[
+"ultrapassa {}",
+"overtakes {}"
+],
+[
+"Anular: {} ({})",
+"Undo: {} ({})"
+],
+[
+"Partidas, {}.",
+"Departures, {}."
+],
+[
+"Partida de {}",
+"Departure from {}"
+],
+[
+"{} apanha o {}",
+"{} catches up with {}"
+],
+[
+"Troço até {}",
+"Section to {}"
+],
+[
+"Também a {}.",
+"Also on {}."
+],
+[
+"Repetir o {}",
+"Repeat {}"
+],
+[
+"Versão de {}",
+"Version of {}"
+],
+[
+"Chegada a {}",
+"Arrival at {}"
+],
+[
+"vias: {} → {}",
+"tracks: {} → {}"
+],
+[
+"dias: {} → {}",
+"days: {} → {}"
+],
+[
+"{} apagada.",
+"{} deleted."
+],
+[
+"Entre {} e {}",
+"Between {} and {}"
+],
+[
+"Datas do {}",
+"Dates of {}"
+],
+[
+"Variante {}",
+"Variant {}"
+],
+[
+"Deslocar {}",
+"Shift {}"
+],
+[
+"Via para {}",
+"Track to {}"
+],
+[
+"Refazer {}?",
+"Redo {}?"
+],
+[
+"Juntar a {}",
+"Add to {}"
+],
+[
+"Veículo {}",
+"Vehicle {}"
+],
+[
+"Rotação {}",
+"Roster {}"
+],
+[
+"Estação {}",
+"Station {}"
+],
+[
+"Apagar {}?",
+"Delete {}?"
+],
+[
+"Serviço {}",
+"Service {}"
+],
+[
+"Nome de {}",
+"Name of {}"
+],
+[
+"Vias de {}",
+"Tracks of {}"
+],
+[
+"Oferta, {}",
+"Service, {}"
+],
+[
+"Nada em {}",
+"Nothing in {}"
+],
+[
+"Comboio {}",
+"Train {}"
+],
+[
+"Modelo: {}",
+"Template: {}"
+],
+[
+"{} aberto.",
+"{} opened."
+],
+[
+"{} e mais {}",
+"{} and {} more"
+],
+[
+"Fechar {}",
+"Close {}"
+],
+[
+"Coluna {}",
+"Column {}"
+],
+[
+"Apagar {}",
+"Delete {}"
+],
+[
+"Para {}, {}",
+"To {}, {}"
+],
+[
+"desce {}‰",
+"descends {}‰"
+],
+[
+"era o {}",
+"was {}"
+],
+[
+"Grupo {}",
+"Group {}"
+],
+[
+"Mudar {}",
+"Change {}"
+],
+[
+"{} {} min.",
+"{} {} min."
+],
+[
+"regra {}",
+"rule {}"
+],
+[
+"até {} h",
+"up to {} h"
+],
+[
+"{}: via {}",
+"{}: track {}"
+],
+[
+"cruza {}",
+"crosses {}"
+],
+[
+"sobe {}‰",
+"climbs {}‰"
+],
+[
+"km em {}",
+"km on {}"
+],
+[
+"Para {}",
+"To {}"
+],
+[
+"como {}",
+"like {}"
+],
+[
+"Tudo {}",
+"All {}"
+],
+[
+"{}: {} e {}",
+"{}: {} and {}"
+],
+[
+"{} dias",
+"{} days"
+],
+[
+"via {}",
+"track {}"
+],
+[
+"até {}",
+"until {}"
+],
+[
+"Via {}",
+"Track {}"
+],
+[
+"{} em {}",
+"{} in {}"
+],
+[
+"{}. Se",
+"{}. If"
+],
+[
+"{} e {}",
+"{} and {}"
+],
+[
+"Só {}",
+"Only {}"
+],
+[
+"{} · {}",
+"{} · {}"
+],
+[
+"de {}",
+"from {}"
+],
+[
+"{}, {}",
+"{}, {}"
+],
+[
+"{} t",
+"{} t"
+]
+];
+let trad = t => t;
+if (IDIOMA === 'en') {
+  const MIN = Object.fromEntries(Object.entries(EN).map(([a, b]) => [a.toLowerCase(), b[0].toLowerCase() + b.slice(1)])), regras = EN_COM.map(([a, b]) => [new RegExp('^' + a.split('{}').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$', 's'), b.split('{}')]), feito = new Map();
+  const um = (t, n) => { if (EN[t] !== undefined) return EN[t]; if (MIN[t]) return MIN[t]; if (t.endsWith('.') && um(t.slice(0, -1), 9) !== t.slice(0, -1)) return um(t.slice(0, -1), 9) + '.'; const q = /^(.+) (\d+)$/.exec(t); if (q && EN[q[1]]) return `${EN[q[1]]} ${q[2]}`; if (n > 3 || !/[A-Za-zÀ-ú]{2}/.test(t)) return t; const p = /^(\d[\d.,\u00a0]*) (.+)$/s.exec(t); if (p && EN[p[2]] !== undefined) return `${p[1]} ${EN[p[2]]}`; for (const s of [' · ', ' + ']) if (t.includes(s)) { const r = t.split(s).map(x => um(x, n + 1)).join(s); if (r !== t) return r; } for (const [r, b] of regras) { const m = r.exec(t); if (m) return b.map((x, i) => x + (i < b.length - 1 ? um(m[i + 1], n + 1) : '')).join(''); } const f = /^(.+?[.!?])\s+(.+)$/s.exec(t); if (f) { const r = um(f[1], n + 1) + ' ' + um(f[2], n + 1); if (r !== t) return r; } const w = t.split('; '); if (w.length > 1) { const r = w.map(x => um(x, n + 1)).join('; '); if (r !== t) return r; } const v = t.split(', '); if (v.length > 1) return v.map(x => um(x, n + 1)).join(', '); return t; };
+  trad = t => { if (!t || !/[A-Za-zÀ-ú]/.test(t)) return t; let r = feito.get(t); if (r === undefined) { const m = /^(\s*)(.*?)(\s*)$/s.exec(t); r = m[1] + um(m[2], 0) + m[3]; if (feito.size > 5000) feito.clear(); feito.set(t, r); } return r; };
+  const ATR = ['title', 'aria-label', 'placeholder', 'label'], fora = n => n.closest?.('[translate=no],script,style,textarea');
+  window.traduz = raiz => { if (raiz.nodeType === 3) { if (raiz.parentElement && !fora(raiz.parentElement)) { const r = trad(raiz.data); if (r !== raiz.data) raiz.data = r; } return; } if (raiz.nodeType !== 1 || fora(raiz)) return; const w = document.createTreeWalker(raiz, 5); for (let n = raiz; n; n = w.nextNode()) { if (n.nodeType === 3) { if (!n.parentElement.closest('[translate=no],script,style,textarea')) { const r = trad(n.data); if (r !== n.data) n.data = r; } } else for (const a of ATR) if (n.hasAttribute(a)) { const v = n.getAttribute(a), r = trad(v); if (r !== v) n.setAttribute(a, r); } } };
+  ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((l, i) => { DIAS[i][0] = l; }); document.documentElement.lang = 'en'; traduz(document.body); new MutationObserver(l => { for (const m of l) if (m.type === 'childList') m.addedNodes.forEach(traduz); else if (m.type === 'characterData') traduz(m.target); else if (!fora(m.target)) { const v = m.target.getAttribute(m.attributeName), r = v && trad(v); if (r !== v) m.target.setAttribute(m.attributeName, r); } }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATR });
+}

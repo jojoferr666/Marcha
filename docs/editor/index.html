@@ -3,55 +3,61 @@
 <head>
 <meta charset="utf-8">
 <title>Marcha: editor de horários de comboios</title>
-<meta name="description" content="Editor de redes, horários e gráficos de marchas de comboios. Abre e guarda ficheiros .fpl do FPLedit e do JTrainGraph.">
+<meta name="description" content="Editor de redes, horários, gráficos de marchas e material circulante. Abre e guarda ficheiros .fpl do FPLedit e do JTrainGraph.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../icone.svg">
+<link rel="manifest" href="../app.webmanifest">
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="carris">
   <a class="marca" id="marca" href="../index.html" title="Página inicial"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Marcha"><rect width="28" height="28" rx="6" fill="var(--tinta)"/><path d="M4 7.5H24M4 20.5H24" stroke="var(--papel)" opacity=".55"/><path d="M5 20.5L9.5 7.5L14 20.5L18.5 7.5L23 20.5" fill="none" stroke="var(--papel)" stroke-width="2.3" stroke-linejoin="bevel"/></svg><span>Marcha</span></a>
-  <button class="btn so" id="abreLista" aria-label="Mostrar a lista" data-ic="lista"></button>
-  <input id="nome" aria-label="Nome do projeto" autocomplete="off">
-  <nav aria-label="Vistas"><button data-aba="rede" data-ic="rede">Rede</button><button data-aba="grafico" data-ic="grafico">Gráfico</button><button data-aba="tabela" data-ic="tabela">Tabela</button><button data-aba="conflitos" data-ic="conflito"><span id="nConf">Conflitos</span></button></nav>
+  <button class="btn so" id="abreLista" aria-label="Mostrar a lista" title="Mostrar ou esconder a lista" data-ic="lista"></button>
+  <nav class="menus" id="menus" aria-label="Menus"></nav>
+  <input id="nome" aria-label="Nome do projeto" autocomplete="off" translate="no">
   <span id="estado"></span>
-  <button class="btn so" id="desfaz" aria-label="Anular" title="Anular (Ctrl+Z)" data-ic="desfaz"></button>
+  <button class="btn so" id="procurarB" aria-label="Procurar tudo" title="Procurar tudo (Ctrl+K)" data-ic="procura"></button>
+  <button class="btn so" id="desfaz" aria-label="Anular" data-ic="desfaz"></button>
   <button class="btn so" id="refaz" aria-label="Refazer" title="Refazer (Ctrl+Y)" data-ic="refaz"></button>
-  <button class="btn" id="novo" data-ic="novo" title="Novo projeto"><span class="longo">Novo</span></button>
-  <button class="btn" id="abrir" data-ic="abre" title="Abrir (Ctrl+O)"><span class="longo">Abrir</span></button>
   <button class="btn pri" id="guardar" data-ic="guarda" title="Exportar o projeto (Ctrl+S)"><span class="longo">Exportar</span></button>
-  <input type="file" id="ficheiro" hidden aria-label="Ficheiro .fpl">
+  <button class="btn so" id="menuT" aria-label="Menu" aria-haspopup="menu" data-ic="menu"></button>
 </header>
 <main>
   <aside id="lista" aria-label="Lista"></aside>
-  <section id="meio" aria-label="Projeto">
-    <div id="barra" hidden></div>
-    <div id="palco">
-      <canvas id="telaRede" tabindex="0" role="img" aria-label="Rede"></canvas>
-      <canvas id="telaGrafico" tabindex="0" role="img" aria-label="Gráfico de marchas"></canvas>
-      <div id="tabela" tabindex="-1"></div>
-      <div class="flutua" id="ctrRede">
-        <fieldset class="par" id="vistas"><legend hidden>Vista da rede</legend><label><input type="radio" name="vista" value="geo" checked>Localização</label><label><input type="radio" name="vista" value="esq">Esquema</label></fieldset>
-        <button class="btn" id="mover" aria-pressed="false" title="Arrastar estações no mapa" data-ic="mover"><span class="longo">Mover estações</span></button>
-        <button class="btn" id="quadro" aria-pressed="true" title="Mostrar os comboios a andar" data-ic="relogio"><span class="longo">Comboios</span></button>
-      </div>
-      <div class="zoom" id="zoom"><button id="mais" aria-label="Aproximar" title="Aproximar" data-ic="mais"></button><button id="menos" aria-label="Afastar" title="Afastar" data-ic="menos"></button><button id="alto" aria-label="Esticar na altura" title="Esticar na altura" data-ic="alto"></button><button id="ajusta" aria-label="Ver tudo" title="Ver tudo" data-ic="ajusta"></button></div>
-      <div id="relogio"><button id="toca" aria-label="Pôr os comboios a andar"></button><output id="horas">00:00</output><input type="range" id="minuto" min="0" max="1439" aria-label="Hora do dia"><span id="aAndar"></span></div>
-      <div id="vazio" hidden></div>
-    </div>
+  <section id="meio" aria-label="Separadores">
+    <div class="painel" id="painel0"><div class="abas" role="tablist" aria-label="Separadores"></div><div class="corpo"></div></div>
+    <div id="divisor" role="separator" aria-orientation="vertical" aria-label="Largura dos painéis" tabindex="0"></div>
+    <div class="painel" id="painel1"><div class="abas" role="tablist" aria-label="Separadores do lado direito"></div><div class="corpo"></div></div>
+    <div id="faixaSim" role="status" hidden></div>
   </section>
   <aside id="ficha" aria-label="Pormenores" hidden></aside>
 </main>
+<nav id="fundo" aria-label="Separadores principais"></nav>
 <p id="aviso" role="status"><span id="avisoTexto"></span><button id="avisoAnula" hidden>Anular</button></p>
-<div id="larga" hidden>Larga o ficheiro .fpl para abrir</div>
+<div id="larga" hidden>Larga o ficheiro para abrir</div>
 <dialog id="caixa"></dialog>
 <datalist id="nomes"></datalist>
+<input type="file" id="ficheiro" hidden aria-label="Ficheiro">
 <script src="icones.js"></script>
 <script src="projeto.js"></script>
+<script src="material.js"></script>
+<script src="regras.js"></script>
+<script src="importa.js"></script>
 <script src="esquema.js"></script>
 <script src="rede.js"></script>
 <script src="grafico.js"></script>
+<script src="base.js"></script>
+<script src="idioma.js"></script>
+<script src="separadores.js"></script>
+<script src="vistas.js"></script>
+<script src="fichas.js"></script>
+<script src="caixas.js"></script>
+<script src="listas.js"></script>
+<script src="paineis.js"></script>
+<script src="documentos.js"></script>
+<script src="definicoes.js"></script>
 <script src="app.js"></script>
+<script>arranca();</script>
 </body>
 </html>

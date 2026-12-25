@@ -13,8 +13,8 @@ function coresDasLinhas(linhas) {
 }
 
 class VistaRede {
-  constructor(tela, { escolhe, move, avisa, modoMudou }) {
-    Object.assign(this, { tela, c: tela.getContext('2d'), escolhe, move, avisa, modoMudou, rede: null, modo: 'geo', mistura: 0, est: null, lin: null, hora: null, dia: null, aMover: false, nomes: [], cor: {}, W: 0, H: 0 });
+  constructor(tela, { escolhe, move, moveEsq, clica, modoMudou, junta }) {
+    Object.assign(this, { tela, c: tela.getContext('2d'), escolhe, move, moveEsq, clica, modoMudou, junta, rede: null, modo: 'geo', mistura: 0, est: null, lin: null, hora: null, dia: null, aMover: false, muitas: new Set(), fantasma: null, mapa: false, imagem: null, atrasos: null, nomes: [], cor: {}, W: 0, H: 0 });
     this.V = { geo: { k: 1, x: 0, y: 0 }, esq: { k: 1, x: 0, y: 0 } }; // ecrã = ponto * k + (x, y), em cada vista
     this.gestos();
   }
@@ -32,8 +32,8 @@ class VistaRede {
     else if (!rede.temPosicoes && this.modo === 'geo') this.poeModo('esq', false); else this.refaz();
   }
   liga() { // traço de cada linha: g = ponto no mapa, s = ponto no esquema
-    const { rede } = this, m = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; this.sitio = new Map();
-    this.pts = new Map(rede.linhas.map(l => [l.id, this.esquema ? this.esquema.get(l.id).map(q => { const e = rede.porId.get(q.est); if (e) this.sitio.set(e.id, q.s); return { s: q.s, est: e, g: e ? e.pos : m(rede.porId.get(q.de).pos, rede.porId.get(q.ate).pos, q.f) }; }) : l.est.map(e => ({ g: e.pos, s: [0, 0], est: e }))]));
+    const { rede } = this, m = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; this.sitio = new Map(); const dv = rede.m.esq ?? {}, zero = [0, 0], soma2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    this.pts = new Map(rede.linhas.map(l => [l.id, this.esquema ? this.esquema.get(l.id).map(q => { const e = rede.porId.get(q.est), s = soma2(q.s, e ? dv[e.id] ?? zero : m(dv[q.de] ?? zero, dv[q.ate] ?? zero, q.f)); if (e) this.sitio.set(e.id, s); return { s, est: e, g: e ? e.pos : m(rede.porId.get(q.de).pos, rede.porId.get(q.ate).pos, q.f) }; }) : l.est.map(e => ({ g: e.pos, s: [0, 0], est: e }))]));
   }
   calcula() { // aos bocados, para a página continuar a responder
     const r = this.rede, { forma } = this; this.pronto = (async () => {
@@ -85,6 +85,7 @@ class VistaRede {
         : hor && (!perto || deitada.has(e.linhas[0])) ? [sobre, sob, ...cantos, cima, baixo]
         : hor ? [cima, baixo, sobre, sob, ...cantos]
         : no ? [...lados, ...cantos, sobre, sob, cima, baixo] : [dir, esq, ...cantos];
+      if (e.lado) op.unshift({ d: lados[0], e: lados[1], c: sobre, b: sob, i: cima }[e.lado]);
       let certo = null;
       for (const [ang, ox, oy, s] of op) {
         const cs = Math.cos(ang) * s, sn = Math.sin(ang) * s, cels = []; let livre = true;
@@ -100,6 +101,7 @@ class VistaRede {
   desenha() { cancelAnimationFrame(this.q); this.q = requestAnimationFrame(() => this.pinta()); }
   pinta() {
     const { c, W, H, cor, rede, lin } = this, r = devicePixelRatio || 1; c.setTransform(r, 0, 0, r, 0, 0); c.fillStyle = cor.fundo; c.fillRect(0, 0, W, H); if (!this.pronta || (this.quer === 'esq' && !this.esquema)) { if (rede?.estacoes.length) { c.font = `500 15px ${LETRA}`; c.fillStyle = cor.tinta; c.textAlign = 'center'; c.fillText('A desenhar o esquema…', W / 2, H / 2); } return; }
+    if (this.mistura < 1) { c.globalAlpha = 1 - this.mistura; this.pintaFundo(); c.globalAlpha = 1; }
     const w = this.grossura, parado = this.mistura === 0 || this.mistura === 1, raio = this.mistura * Math.min(w * 1.6, this.V.esq.k * .8); c.lineJoin = 'round'; c.lineCap = 'butt';
     for (const l of lin ? [...rede.linhas.filter(l => l !== lin), lin] : rede.linhas) {
       const pts = this.pts.get(l.id), p = pts.map(q => this.ec(q)); c.beginPath(); c.moveTo(...p[0]);
@@ -110,6 +112,8 @@ class VistaRede {
       c.globalAlpha = lin && l !== lin ? .18 : 1; c.lineWidth = w; c.strokeStyle = cor['l' + this.cores.get(l.id)]; c.stroke();
       // via dupla: um filete claro a meio do traço
       if (w >= 4 && parado) { c.beginPath(); let ha = false; for (let i = 1; i < pts.length; i++) { const a = pts.slice(0, i).findLast(q => q.est)?.est, b = pts[i].est ?? pts.slice(i).find(q => q.est)?.est; if (rede.trocos.get(`${a?.id}|${b?.id}`)?.vias > 1) { c.moveTo(...p[i - 1]); c.lineTo(...p[i]); ha = true; } } if (ha) { c.lineWidth = w * .26; c.strokeStyle = cor.fundo; c.stroke(); } }
+      // troço fechado por obras: tracejado vermelho por cima
+      if (rede.variante && parado) { c.beginPath(); let ha = false; for (let i = 1; i < l.est.length; i++) if (rede.trocos.get(`${l.est[i - 1].id}|${l.est[i].id}`)?.vias === 0) { const a = pts.findIndex(q => q.est === l.est[i - 1]), b = pts.findIndex(q => q.est === l.est[i]); for (let j = a + 1; j <= b; j++) { c.moveTo(...p[j - 1]); c.lineTo(...p[j]); } ha = true; } if (ha) { c.lineWidth = w + 2; c.strokeStyle = cor.fundo; c.stroke(); c.lineWidth = Math.max(3, w * .7); c.setLineDash([7, 6]); c.strokeStyle = cor.vermelho; c.stroke(); c.setLineDash([]); } }
     }
     const comNome = new Map(this.nomes.map(n => [n.e, n]));
     for (const e of rede.estacoes) {
@@ -122,9 +126,11 @@ class VistaRede {
           c.beginPath(); c.moveTo(x, y); c.lineTo(x - vy * s * w * 1.15, y + vx * s * w * 1.15); c.lineWidth = w * .62; c.strokeStyle = cor['l' + this.cores.get(e.linhas[0])]; c.stroke();
         } else { c.beginPath(); c.arc(x, y, w * .3, 0, 7); c.fillStyle = cor.fundo; c.fill(); }
       }
-      if (e === this.est) { c.globalAlpha = 1; c.beginPath(); c.arc(x, y, w + 7, 0, 7); c.lineWidth = 3; c.strokeStyle = cor.tinta; c.stroke(); }
+      if (e.nota && parado && w >= 3) { c.globalAlpha = 1; c.beginPath(); c.arc(x + w + 3, y - w - 3, 3.6, 0, 7); c.fillStyle = cor.vermelho; c.fill(); }
+      if (e === this.est || this.muitas.has(e.id)) { c.globalAlpha = 1; c.beginPath(); c.arc(x, y, w + 7, 0, 7); c.lineWidth = 3; c.strokeStyle = cor.tinta; c.stroke(); }
     }
-    c.globalAlpha = 1; if (!parado) return;
+    c.globalAlpha = 1; if (!parado) return; if (this.fantasma?.length && this.modo === 'geo') this.pintaFantasma(w);
+    if (this.caixote) { const [a, b, x, y] = this.caixote; c.lineWidth = 1.5; c.strokeStyle = cor.tinta; c.setLineDash([5, 4]); c.strokeRect(a, b, x - a, y - b); c.setLineDash([]); }
     c.textBaseline = 'middle'; c.strokeStyle = cor.fundo; c.lineWidth = 4;
     for (const { e, ang, ox, oy, s, lg } of this.nomes) {
       const [x, y] = this.ponto(e); if (x < -lg || y < -lg || x > W + lg || y > H + lg) continue;
@@ -132,13 +138,25 @@ class VistaRede {
     }
     if (this.hora !== null) this.pintaComboios();
   }
+  // imagem do projeto ou mapa do OpenStreetMap por trás das linhas
+  pintaFundo() {
+    const { c, W, H, rede } = this, v = this.V.geo, f = rede.m.fundo, a0 = c.globalAlpha;
+    if (this.mapa) { const g = rede.ajusteGeo(); if (g) {
+      const px = v.k / g.k, z = Math.max(0, Math.min(18, Math.round(Math.log2(px / 256)))), n = 2 ** z, L = px / n, X = x => (x - g.x) / g.k * v.k + v.x, Y = y => (y - g.y) / g.k * v.k + v.y, ix = Math.floor((-X(0)) / L), iy = Math.floor((-Y(0)) / L); c.globalAlpha = a0 * (this.escuro ? .35 : .6); this.ladrilhos ??= new Map();
+      for (let i = Math.max(0, ix); i < n && X(i / n) < W; i++) for (let j = Math.max(0, iy); j < n && Y(j / n) < H; j++) { const ch = `${z}/${i}/${j}`; let t = this.ladrilhos.get(ch); if (!t) { t = new Image(); t.crossOrigin = 'anonymous'; t.referrerPolicy = 'strict-origin-when-cross-origin'; t.onload = () => this.desenha(); t.onerror = () => { t.mal = true; if (!this.avisouMapa) { this.avisouMapa = true; this.semMapa?.(); } }; t.src = `https://tile.openstreetmap.org/${ch}.png`; this.ladrilhos.set(ch, t); if (this.ladrilhos.size > 400) this.ladrilhos.delete(this.ladrilhos.keys().next().value); } if (t.complete && !t.mal && t.naturalWidth) c.drawImage(t, X(i / n), Y(j / n), L + .5, L + .5); }
+      c.globalAlpha = a0; c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText('© contribuidores do OpenStreetMap', W - 72, H - 3); } }
+    if (f?.img) { if (this.imagem?.dataset.de !== f.img.slice(-60)) { this.imagem = new Image(); this.imagem.dataset.de = f.img.slice(-60); this.imagem.onload = () => this.desenha(); this.imagem.src = f.img; } const m = this.imagem; if (m.complete && m.naturalWidth) { c.globalAlpha = a0 * (f.op ?? .5); c.drawImage(m, f.x * v.k + v.x, f.y * v.k + v.y, f.w * v.k, f.w * m.naturalHeight / m.naturalWidth * v.k); } } c.globalAlpha = a0;
+  }
+  pintaFantasma(w) { // estações que ainda se estão a escrever
+    const { c, cor } = this, v = this.V.geo, p = this.fantasma.map(o => [o.x * v.k + v.x, o.y * v.k + v.y]); c.strokeStyle = cor.l0; c.lineWidth = Math.max(2, w * .6); c.setLineDash([6, 5]); c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.stroke(); c.setLineDash([]); c.font = `500 13px ${LETRA}`; c.textAlign = 'left'; c.textBaseline = 'middle'; this.fantasma.forEach((o, i) => { if (o.ja) return; c.beginPath(); c.arc(...p[i], 5, 0, 7); c.fillStyle = cor.fundo; c.fill(); c.lineWidth = 2; c.stroke(); c.fillStyle = cor.tinta; c.fillText(o.nome, p[i][0] + 10, p[i][1]); });
+  }
   // comboios como num quadro de comando: etiqueta preta com o número a amarelo
   pintaComboios() {
     const { c, cor, W, H, rede } = this, w = this.grossura, r = Math.max(5, w * .8), postas = []; this.andam = [];
-    const mal = new Set(rede.conflitos.filter(f => this.hora >= f.de && this.hora <= f.a).flatMap(f => [f.x.c, f.y.c]));
+    const mal = new Set(rede.conflitos.filter(f => this.hora >= f.de && this.hora <= f.a && rede.anda(f.x.c, this.dia) && rede.anda(f.y.c, this.dia)).flatMap(f => [f.x.c, f.y.c]));
     c.font = `600 13px ${LETRA}`; c.textAlign = 'left';
     for (const k of rede.comboios) {
-      if (this.dia !== null && k.dias[this.dia] !== '1') continue; const o = rede.onde(k, this.hora); if (!o) continue;
+      if (!rede.anda(k, this.dia)) continue; const o = rede.onde(k, this.hora); if (!o) continue;
       const [x, y] = this.entre(o), lg = c.measureText(k.nome).width + 14; this.andam.push({ c: k, x, y }); if (x < -lg || y < -30 || x > W + lg || y > H + 30) continue;
       const lugar = [[12, -30], [12, 10], [-12 - lg, -30], [-12 - lg, 10], [-lg / 2, -38], [-lg / 2, 18]].map(([a, b]) => [x + a, y + b, lg, 21]).find(p => !postas.some(q => p[0] < q[0] + q[2] + 3 && q[0] < p[0] + p[2] + 3 && p[1] < q[1] + q[3] + 3 && q[1] < p[1] + p[3] + 3));
       if (lugar) { postas.push(lugar); c.beginPath(); c.moveTo(x, y); c.lineTo(lugar[0] + (lugar[0] > x ? 0 : lugar[0] + lg < x ? lg : lg / 2), lugar[1] + 10.5); c.lineWidth = 1.5; c.strokeStyle = cor.tinta; c.stroke(); }
@@ -148,9 +166,10 @@ class VistaRede {
   }
   entre({ a, b, u }) { // ponto do ecrã a uma fração u do caminho entre duas estações vizinhas, seguindo as dobras do esquema
     const t = a !== b && this.rede.trocos.get(`${a.id}|${b.id}`); if (!t) return this.ponto(u < .5 ? a : b);
-    const pts = this.pts.get(t.l.id), i = pts.findIndex(p => p.est === a), j = pts.findIndex(p => p.est === b), p = pts.slice(Math.min(i, j), Math.max(i, j) + 1).map(q => this.ec(q)); if (i > j) p.reverse();
+    const pts = this.pts.get(t.l.id) ?? [], i = pts.findIndex(p => p.est === a), j = pts.findIndex(p => p.est === b); if (i < 0 || j < 0) return this.ponto(u < .5 ? a : b); const p = pts.slice(Math.min(i, j), Math.max(i, j) + 1).map(q => this.ec(q)); if (i > j) p.reverse();
     const d = p.slice(1).map((q, k) => Math.hypot(q[0] - p[k][0], q[1] - p[k][1])); let s = u * d.reduce((x, y) => x + y, 0), k = 0; while (k < d.length - 1 && s > d[k]) s -= d[k++];
-    const f = d[k] ? s / d[k] : 0; return [lerp(p[k][0], p[k + 1][0], f), lerp(p[k][1], p[k + 1][1], f)];
+    const f = d[k] ? s / d[k] : 0, q = t.vias > 1 && d[k] ? (this.rede.def.esquerda ? -1 : 1) * Math.min(this.grossura * .6, 5) / d[k] : 0; // em via dupla, cada sentido do seu lado
+    return [lerp(p[k][0], p[k + 1][0], f) - (p[k + 1][1] - p[k][1]) * q, lerp(p[k][1], p[k + 1][1], f) + (p[k + 1][0] - p[k][0]) * q];
   }
   refaz() { clearTimeout(this.t); if (this.pronta && this.W) this.colocaNomes(); this.desenha(); }
   refazJa() { clearTimeout(this.t); this.t = setTimeout(() => this.refaz(), 90); this.desenha(); } // enquanto o zoom mexe só se desenha; os nomes arrumam-se quando pára
@@ -185,25 +204,34 @@ class VistaRede {
     const p = (this.lin ? this.lin.est : this.rede.estacoes).reduce((m, e) => { const [a, b] = this.ponto(e), d = Math.hypot(a - x, b - y); return d < m.d ? { e, d } : m; }, { d: raio }); if (p.e) return p.e;
     return this.nomes.find(n => { const [px, py] = this.ponto(n.e), dx = x - px - n.ox, dy = y - py - n.oy, u = (dx * Math.cos(n.ang) + dy * Math.sin(n.ang)) * n.s, t = dy * Math.cos(n.ang) - dx * Math.sin(n.ang); return u > -4 && u < n.lg + 4 && Math.abs(t) < 10; })?.e ?? null;
   }
+  achaTroco(x, y, raio = 14) { // troço mais perto de um ponto do ecrã, e a que fração dele
+    let m = { d: raio }; for (const l of this.rede.linhas) for (let i = 1; i < l.est.length; i++) { const [x0, y0] = this.ponto(l.est[i - 1]), [x1, y1] = this.ponto(l.est[i]), dx = x1 - x0, dy = y1 - y0, u = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(x - x0 - u * dx, y - y0 - u * dy); if (d < m.d) m = { d, l, i: i - 1, u }; } return m.l ? m : null;
+  }
   gestos() {
-    const { tela } = this, dedos = new Map(); let andou = 0, leva = null;
+    const { tela } = this, dedos = new Map(); let andou = 0, leva = null, quadro = null; const pos = e => this.modo === 'geo' ? e.pos : this.sitio.get(e.id);
+    const poe2 = (e, p) => { if (this.modo === 'geo') e.pos = p; else this.sitio.set(e.id, p); for (const pts of this.pts.values()) for (const q of pts) if (q.est === e) q[this.modo === 'geo' ? 'g' : 's'] = p; }, solta = () => { for (const o of leva?.l ?? []) poe2(o.e, o.de); };
     tela.addEventListener('keydown', e => { const s = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (e.ctrlKey || e.metaKey) return; if (s) { this.v.x += s[0]; this.v.y += s[1]; this.desenha(); } else if (e.key === '+' || e.key === '=') this.amplia(1.3); else if (e.key === '-') this.amplia(1 / 1.3); else return; e.preventDefault(); });
     tela.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(this.an); this.amplia(Math.exp(-e.deltaY * (e.deltaMode ? .05 : e.ctrlKey ? .01 : .0018)), e.offsetX, e.offsetY); }, { passive: false });
     tela.addEventListener('pointerdown', e => {
-      if (!this.pronta) return; tela.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.offsetX, e.offsetY]); if (dedos.size === 1) { andou = 0; leva = this.aMover && this.modo === 'geo' ? this.achaEstacao(e.offsetX, e.offsetY, 22) : null; if (leva) leva = { e: leva, de: leva.pos }; } else if (leva) { leva.e.pos = leva.de; leva = null; }
+      if (!this.pronta) return; tela.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.offsetX, e.offsetY]); if (dedos.size === 1) { andou = 0; leva = this.aMover ? this.achaEstacao(e.offsetX, e.offsetY, 22) : null; if (leva) { const l = this.muitas.has(leva.id) ? [...this.muitas].map(i => this.rede.porId.get(i)).filter(Boolean) : [leva]; leva = { l: l.map(e => ({ e, de: [...pos(e)] })), d: [0, 0] }; } else if (e.shiftKey) quadro = [e.offsetX, e.offsetY]; } else if (leva) { solta(); leva = null; }
       if (this.mistura === 0 || this.mistura === 1) cancelAnimationFrame(this.an);
     });
     tela.addEventListener('pointermove', e => {
       const a = dedos.get(e.pointerId); if (!a || !this.pronta) return; const b = [e.offsetX, e.offsetY], outro = [...dedos].find(([id]) => id !== e.pointerId)?.[1]; andou += Math.hypot(b[0] - a[0], b[1] - a[1]); dedos.set(e.pointerId, b); const v = this.v;
-      if (leva) { const p = leva.e.pos = [leva.e.pos[0] + (b[0] - a[0]) / v.k, leva.e.pos[1] + (b[1] - a[1]) / v.k]; for (const pts of this.pts.values()) for (const q of pts) if (q.est === leva.e) q.g = p; this.desenha(); return; }
+      if (quadro) { this.caixote = [...quadro, ...b]; return this.desenha(); }
+      if (leva) { leva.d[0] += (b[0] - a[0]) / v.k; leva.d[1] += (b[1] - a[1]) / v.k; const enc = [0, 0]; if (leva.l.length === 1 && !e.altKey) for (const i of [0, 1]) { const alvo = leva.l[0].de[i] + leva.d[i], m = this.rede.estacoes.reduce((m, o) => { const d = o === leva.l[0].e ? 0 : pos(o)[i] - alvo; return o !== leva.l[0].e && Math.abs(d) < Math.abs(m) ? d : m; }, 7 / v.k); if (Math.abs(m) < 7 / v.k) enc[i] = m; } // encosta à linha das outras estações; com Alt não
+        leva.enc = enc; for (const o of leva.l) poe2(o.e, [o.de[0] + leva.d[0] + enc[0], o.de[1] + leva.d[1] + enc[1]]); this.desenha(); return; }
       const q = outro ? .5 : 1; v.x += (b[0] - a[0]) * q; v.y += (b[1] - a[1]) * q;
       if (outro) this.amplia(Math.hypot(b[0] - outro[0], b[1] - outro[1]) / (Math.hypot(a[0] - outro[0], a[1] - outro[1]) || 1), (b[0] + outro[0]) / 2, (b[1] + outro[1]) / 2); else this.desenha();
     });
-    tela.addEventListener('pointercancel', e => { dedos.delete(e.pointerId); if (leva) { leva.e.pos = leva.de; leva = null; this.liga(); this.desenha(); } });
+    tela.addEventListener('pointercancel', e => { dedos.delete(e.pointerId); quadro = this.caixote = null; if (leva) { solta(); leva = null; this.liga(); this.desenha(); } });
     tela.addEventListener('pointerup', e => {
-      if (!dedos.delete(e.pointerId)) return; const l = leva; leva = null; if (l && andou > 6) return this.move(l.e, ...l.e.pos); if (l) l.e.pos = l.de; if (andou > 6 || dedos.size || !this.pronta) return;
+      if (!dedos.delete(e.pointerId)) return; if (quadro) { const [x0, y0] = quadro, [x1, y1] = [e.offsetX, e.offsetY]; quadro = this.caixote = null; if (andou > 6) { for (const o of this.rede.estacoes) { const [x, y] = this.ponto(o); if (x > Math.min(x0, x1) && x < Math.max(x0, x1) && y > Math.min(y0, y1) && y < Math.max(y0, y1)) this.muitas.add(o.id); } this.desenha(); return this.junta?.(); } }
+      if (leva) { const l = leva; if (andou > 6) { leva = null; return this.modo === 'geo' ? this.move(l.l.map(o => [o.e.id, ...o.e.pos])) : this.moveEsq(l.l.map(o => [o.e.id, l.d[0] + (l.enc?.[0] ?? 0), l.d[1] + (l.enc?.[1] ?? 0)])); } solta(); leva = null; }
+      if (andou > 6 || dedos.size || !this.pronta) return;
       const t = this.hora !== null && this.andam?.reduce((m, o) => { const d = Math.hypot(o.x - e.offsetX, o.y - e.offsetY); return d < m.d ? { o, d } : m; }, { d: 12 }).o; if (t) return this.escolhe(null, t.c);
-      this.escolhe(this.achaEstacao(e.offsetX, e.offsetY, e.pointerType === 'touch' ? 26 : 16), null);
+      const s = this.achaEstacao(e.offsetX, e.offsetY, e.pointerType === 'touch' ? 26 : 16); if (s && e.shiftKey) { this.muitas.has(s.id) ? this.muitas.delete(s.id) : this.muitas.add(s.id); this.desenha(); return this.junta?.(); }
+      if (!s && this.modo === 'geo' && this.clica?.((e.offsetX - this.V.geo.x) / this.V.geo.k, (e.offsetY - this.V.geo.y) / this.V.geo.k, this.achaTroco(e.offsetX, e.offsetY))) return; this.escolhe(s, null);
     });
   }
 }

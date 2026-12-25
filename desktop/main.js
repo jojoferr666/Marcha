@@ -1,8 +1,9 @@
 // Marcha para computador: a página do editor numa janela própria, a abrir e guardar ficheiros .fpl do disco.
-const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, shell } = require('electron');
-const { readFile, rename, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url');
+const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell } = require('electron');
+const { readdir, readFile, rename, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url');
 
 const DOCS = path.join(__dirname, '../docs'), FILTRO = [{ name: 'Projetos de horários (.fpl)', extensions: ['fpl'] }, { name: 'Todos os ficheiros', extensions: ['*'] }];
+let menuP = null, htmlPdf = ''; // menu mandado pela página; documento a passar para PDF
 let janela = null, pronta = false, sujo = false, nome = '', podeFechar = false;
 const porAbrir = [];
 
@@ -25,23 +26,35 @@ ipcMain.handle('guarda', async (_, o) => {
   const novo = caminho + '.novo'; await writeFile(novo, o.texto, 'utf8'); await rename(novo, caminho); // se faltar a luz a meio, o ficheiro antigo fica inteiro
   return { caminho, nome: path.basename(caminho) };
 });
+ipcMain.handle('guardaOutro', async (_, o) => { const ext = path.extname(o.nome).slice(1), r = await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), path.basename(o.nome)), filters: [{ name: ext.toUpperCase(), extensions: [ext] }] }); if (r.canceled) return null; await writeFile(r.filePath, Buffer.from(o.bytes)); return r.filePath; });
+ipcMain.handle('pasta', async () => { const r = await dialog.showOpenDialog(janela, { properties: ['openDirectory', 'createDirectory'] }); return r.canceled ? null : r.filePaths[0]; });
+// cópias de segurança: um ficheiro por cópia, e apagam-se as mais antigas deste projeto
+ipcMain.handle('copia', async (_, o) => {
+  const base = String(o.nome).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').slice(0, 80) + ' - cópia ', d = new Date(), z = n => String(n).padStart(2, '0'), nome = `${base}${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}h${z(d.getMinutes())}.fpl`;
+  try { await writeFile(path.join(o.pasta, nome), o.texto, 'utf8'); const l = (await readdir(o.pasta)).filter(f => f.startsWith(base) && f.endsWith('.fpl')).sort(); for (const f of l.slice(0, Math.max(0, l.length - o.quantas))) await unlink(path.join(o.pasta, f)); return true; } catch { return false; }
+});
+ipcMain.handle('pdf', async (_, o) => {
+  const r = await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), path.basename(o.nome)), filters: [{ name: 'PDF', extensions: ['pdf'] }] }); if (r.canceled) return null;
+  htmlPdf = String(o.html); const j = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
+  try { await j.loadURL('marcha://app/_pdf.html'); await writeFile(r.filePath, await j.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true })); return r.filePath; } finally { j.destroy(); htmlPdf = ''; }
+});
+ipcMain.on('doc', (_, p) => { if (/^[a-z]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
+ipcMain.on('menu', (_, m) => { menuP = m; Menu.setApplicationMenu(menu()); });
 ipcMain.on('estado', (_, e) => { sujo = !!e.porGuardar; nome = String(e.nome); janela?.setDocumentEdited(sujo); if (podeFechar && !sujo) janela.close(); });
 ipcMain.on('pronto', () => { pronta = true; porAbrir.splice(0).forEach(abreCaminho); });
 
+// Os menus vêm da página, para serem os mesmos do site: [{ label, itens: ['-' | { titulo } | { t, k, id }] }]
 function menu() {
-  const m = (label, accelerator, acao) => ({ label, accelerator, click: () => janela?.webContents.send('menu', acao) }), mac = process.platform === 'darwin';
-  return Menu.buildFromTemplate([
-    ...(mac ? [{ role: 'appMenu' }] : []),
-    { label: 'Ficheiro', submenu: [m('Novo projeto', 'CmdOrCtrl+N', 'novo'), m('Abrir…', 'CmdOrCtrl+O', 'abrir'), { type: 'separator' }, m('Guardar', 'CmdOrCtrl+S', 'guardar'), m('Guardar como…', 'CmdOrCtrl+Shift+S', 'guardarComo'), { type: 'separator' }, { role: mac ? 'close' : 'quit', label: mac ? 'Fechar' : 'Sair' }] },
-    { label: 'Editar', submenu: [{ label: 'Anular', click: () => janela?.webContents.send('menu', 'desfaz') }, { label: 'Refazer', click: () => janela?.webContents.send('menu', 'refaz') }, { type: 'separator' }, { role: 'cut', label: 'Cortar' }, { role: 'copy', label: 'Copiar' }, { role: 'paste', label: 'Colar' }] },
-    { label: 'Ver', submenu: [{ role: 'zoomIn', label: 'Aumentar letra' }, { role: 'zoomOut', label: 'Diminuir letra' }, { role: 'resetZoom', label: 'Tamanho normal' }, { type: 'separator' }, { role: 'togglefullscreen', label: 'Ecrã inteiro' }] },
-    { label: 'Ajuda', submenu: [{ label: 'Documentação', click: () => cria('documentacao.html') }, { label: 'Tutoriais', click: () => cria('tutoriais.html') }] },
-  ]);
+  const mac = process.platform === 'darwin', tecla = k => k && k.replace('Ctrl', 'CmdOrCtrl').replace('⌘', 'CmdOrCtrl').replace('⌥', 'Alt').replace('⇧', 'Shift') || undefined, manda = id => () => (BrowserWindow.getFocusedWindow() ?? janela)?.webContents.send('menu', id);
+  // os atalhos só se mostram: quem os apanha é a página, que sabe quando se está a escrever num campo
+  const item = i => i === '-' ? { type: 'separator' } : i.titulo ? { label: i.titulo, enabled: false } : { label: String(i.t), accelerator: tecla(i.k), registerAccelerator: false, click: manda(String(i.id)) };
+  const ms = (menuP ?? []).map((m, k) => ({ label: m.label, submenu: [...m.itens.map(item), ...(k === 0 ? [{ type: 'separator' }, { role: mac ? 'close' : 'quit', label: mac ? 'Fechar' : 'Sair' }] : k === 1 && mac ? [{ type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }] : k === 3 ? [{ type: 'separator' }, { role: 'togglefullscreen', label: 'Janela em ecrã inteiro' }] : [])] }));
+  return Menu.buildFromTemplate([...(mac ? [{ role: 'appMenu' }] : []), ...(ms.length ? ms : [{ role: 'quit', label: 'Sair' }])]);
 }
 
 function cria(pagina) {
   const j = new BrowserWindow({ width: 1360, height: 860, minWidth: 480, minHeight: 420, backgroundColor: '#11171A', icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
-  j.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  j.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('marcha://app/editor/')) return { action: 'allow', overrideBrowserWindowOptions: { width: 1000, height: 700, autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } } }; if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   j.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('marcha://app/')) { e.preventDefault(); if (/^https:/.test(url)) shell.openExternal(url); } });
   j.loadURL('marcha://app/' + pagina); return j;
 }
@@ -52,7 +65,7 @@ function abreEditor() {
     const r = dialog.showMessageBoxSync(janela, { type: 'warning', message: `Guardar as alterações em «${nome}»?`, buttons: ['Guardar', 'Não guardar', 'Cancelar'], defaultId: 0, cancelId: 2 });
     if (r === 0) { podeFechar = true; janela.webContents.send('menu', 'guardar'); } else if (r === 1) { sujo = false; janela.close(); }
   });
-  janela.on('closed', () => { janela = null; pronta = false; });
+  janela.on('closed', () => { janela = null; pronta = false; for (const w of BrowserWindow.getAllWindows()) w.close(); });
 }
 
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -61,7 +74,9 @@ else {
   app.on('open-file', (e, caminho) => { e.preventDefault(); if (!janela && app.isReady()) abreEditor(); abreCaminho(caminho); });
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(() => {
-    protocol.handle('marcha', pedido => { const f = path.normalize(path.join(DOCS, decodeURIComponent(new URL(pedido.url).pathname))); return f.startsWith(DOCS + path.sep) ? net.fetch(pathToFileURL(f).href) : new Response('', { status: 404 }); });
+    protocol.handle('marcha', pedido => { if (new URL(pedido.url).pathname === '/_pdf.html') return new Response(htmlPdf, { headers: { 'content-type': 'text/html; charset=utf-8' } }); const f = path.normalize(path.join(DOCS, decodeURIComponent(new URL(pedido.url).pathname))); return f.startsWith(DOCS + path.sep) ? net.fetch(pathToFileURL(f).href) : new Response('', { status: 404 }); });
+    // o servidor de mapas do OpenStreetMap pede para se saber que programa está a usá-lo
+    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://tile.openstreetmap.org/*'] }, (d, ok) => ok({ requestHeaders: { ...d.requestHeaders, Referer: 'https://jojoferr666.github.io/Marcha/' } }));
     Menu.setApplicationMenu(menu()); const f = dosArgumentos(process.argv); if (f) porAbrir.push(path.resolve(f)); abreEditor();
   });
 }

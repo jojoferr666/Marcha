@@ -3,6 +3,12 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('marchaPC', {
   abre: () => ipcRenderer.invoke('abre'),
   guarda: o => ipcRenderer.invoke('guarda', o),
+  guardaOutro: o => ipcRenderer.invoke('guardaOutro', o),
+  pdf: o => ipcRenderer.invoke('pdf', o),
+  pasta: () => ipcRenderer.invoke('pasta'),
+  copia: o => ipcRenderer.invoke('copia', o),
+  doc: p => ipcRenderer.send('doc', p),
+  menu: m => ipcRenderer.send('menu', m),
   caminhoDe: ficheiro => webUtils.getPathForFile(ficheiro) || null,
   estado: e => ipcRenderer.send('estado', e),
   pronto: () => ipcRenderer.send('pronto'),

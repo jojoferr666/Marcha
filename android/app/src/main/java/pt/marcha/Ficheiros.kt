@@ -12,24 +12,19 @@ import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileNotFoundException
 
-/** Os projetos guardados no telemóvel: um .fpl por projeto, na pasta privada da aplicação. */
+/** Os ficheiros que entram e saem da aplicação. Os projetos em que se trabalha estão guardados pela página do editor. */
 class Ficheiros(private val c: Context) {
-    private val pasta = File(c.filesDir, "projetos").apply { mkdirs() }
-    private fun limpo(n: String) = n.replace(Regex("""[\\/:*?"<>|\u0000-\u001f]"""), "-").trim().trim('.').take(80).ifEmpty { "Projeto" }
-    fun lista(): List<String> = (pasta.listFiles { f -> f.name.endsWith(".fpl") } ?: emptyArray()).sortedByDescending { it.lastModified() }.map { it.name.removeSuffix(".fpl") }
-    fun ficheiro(nome: String) = File(pasta, "$nome.fpl")
-    fun livre(nome: String): String { val n = limpo(nome); if (!ficheiro(n).exists()) return n; var k = 2; while (ficheiro("$n $k").exists()) k++; return "$n $k" }
-    fun le(nome: String) = Projeto(Projeto.decifra(ficheiro(nome).readBytes()), nome)
-    /** Escreve ao lado e só depois troca, para nunca ficar um ficheiro a meio. */
-    fun guarda(nome: String, texto: String) { val novo = File(pasta, "$nome.novo"); novo.writeText(texto); if (!novo.renameTo(ficheiro(nome))) { ficheiro(nome).writeText(texto); novo.delete() } }
-    fun apaga(nome: String) { ficheiro(nome).delete() }
-    fun muda(de: String, para: String): String { val n = limpo(para); if (n == de) return de; val l = livre(n); ficheiro(de).renameTo(ficheiro(l)); return l }
+    // a versão 1 guardava um .fpl por projeto nesta pasta
+    private val pasta = File(c.filesDir, "projetos")
+    fun antigos(): List<Triple<String, String, Long>> = (pasta.listFiles { f -> f.name.endsWith(".fpl") } ?: emptyArray()).mapNotNull { f -> try { Triple(f.name.removeSuffix(".fpl"), f.readText(), f.lastModified()) } catch (_: Exception) { null } }
+    /** Muda o nome à pasta em vez de apagar os projetos. */
+    fun arrumaAntigos() { pasta.renameTo(File(c.filesDir, "projetos-versao-1")) }
 
     /** Nome e bytes de um ficheiro escolhido noutra aplicação. */
     fun recebe(uri: Uri): Pair<String, ByteArray> {
         val nome = if (uri.scheme == "content") c.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } else uri.lastPathSegment
         val b = c.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: throw FileNotFoundException()
-        return (nome ?: "Projeto").replace(Regex("""\.[^.]*$"""), "") to b
+        return (nome ?: "Projeto.fpl") to b
     }
     /** Pedido de partilha com o .fpl em anexo: Drive, WhatsApp, e-mail… */
     fun partilha(nome: String, texto: String): Intent {

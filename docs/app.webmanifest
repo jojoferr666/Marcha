@@ -1,0 +1,12 @@
+{
+  "name": "Marcha",
+  "short_name": "Marcha",
+  "description": "Editor de redes, horários e gráficos de marchas de comboios",
+  "lang": "pt-PT",
+  "start_url": "editor/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14191A",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
