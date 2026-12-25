@@ -10,7 +10,7 @@
 <sta name="Estaleiro" fpl-id="2" fpl-rt="0" km="0:4.8" fpl-pos="192;0" tr="0:2"><track name="1"/>
 <track name="2"/>
 </sta>
-<sta name="Vale de Cima" fpl-id="3" fpl-rt="0" km="0:12.5" fpl-pos="500;0" tr="0:2" fpl-cd="VDC" fpl-tp="Estação" dTi="0:I" dTa="0:II" cl="#14191A" sz="2">
+<sta name="Vale de Cima" fpl-id="3" fpl-rt="0" km="0:12.5" fpl-pos="500;0" tr="0:2" fpl-cd="VDC" fpl-tp="Estação" dTi="0:I" dTa="0:III" cl="#14191A" sz="2">
 
 
 

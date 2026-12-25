@@ -8,7 +8,7 @@ let janela = null, pronta = false, sujo = false, nome = '', podeFechar = false;
 const porAbrir = [];
 
 // endereço próprio (marcha://app/...) em vez de file://, para a página ter armazenamento e poder ler o exemplo
-protocol.registerSchemesAsPrivileged([{ scheme: 'marcha', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+protocol.registerSchemesAsPrivileged([{ scheme: 'marcha', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
 const leFicheiro = async caminho => ({ caminho, nome: path.basename(caminho), bytes: await readFile(caminho) });
 async function abreCaminho(caminho) {

@@ -1,9 +1,10 @@
 {
   "name": "marcha",
   "productName": "Marcha",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Editor de redes, horários, gráficos de marchas e material circulante de comboios",
   "author": "João Ferreira",
+  "license": "MIT",
   "private": true,
   "main": "desktop/main.js",
   "scripts": {
@@ -26,7 +27,8 @@
       "desktop/main.js",
       "desktop/preload.js",
       "desktop/icon.png",
-      "docs/**"
+      "docs/**",
+      "LICENSE"
     ],
     "artifactName": "Marcha-${os}.${ext}",
     "fileAssociations": [

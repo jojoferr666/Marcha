@@ -1,6 +1,6 @@
 // `npm run site`: mostra o site neste computador
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
-const DOCS = path.join(__dirname, '../docs'), TIPOS = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', fpl: 'application/octet-stream' };
+const DOCS = path.join(__dirname, '../docs'), TIPOS = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4', fpl: 'application/octet-stream' };
 const servidor = http.createServer((q, r) => {
   let f = path.normalize(path.join(DOCS, decodeURIComponent(new URL(q.url, 'http://x').pathname))); if (f.endsWith(path.sep)) f += 'index.html';
   if (!f.startsWith(DOCS + path.sep)) { r.writeHead(404).end(); return; }

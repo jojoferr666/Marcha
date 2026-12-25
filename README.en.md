@@ -14,16 +14,17 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 | --- | --- |
 | **Network** | Write or paste several stations in a row. Map and diagram, like a metro map. Tracks with a name, platform, length and direction. |
 | **Trains** | Services with a frequency and a return trip, rebuilt when you change the frequency. Drag on the graph, type in the timetable, paste from Excel. |
-| **Board** | The line track by track, with trains moving along the strokes. Change tracks, platforms and crossovers, and divert trains. |
+| **Board** | The whole network track by track, with trains moving along the strokes and each line always on the same side. Change tracks, platforms and crossovers, and divert trains. |
 | **Rolling stock** | Locomotives, multiple units, coaches, trainsets and rosters. Each trainset can have a different roster each day; if it ends far away, there are proposals to bring it back. |
 | **Staff** | Shifts for drivers, conductors and catering, each with their own rules for driving, breaks and rest. |
-| **Conflicts** | Single track, stations, block sections, margins, rolling stock, shifts and connections. Solve them one by one or all at once. |
-| **Delays** | Who waits for whom, where trains overtake and which connections are missed. How many arrive on time over hundreds of simulated days. |
+| **Conflicts** | Single track, stations, switches, block sections, margins, rolling stock, shifts and connections. Compare several solutions, with what each one causes next, and as a last resort cancel a train. |
+| **Delays** | Who waits for whom, where trains overtake and which connections are missed. Five rules for who goes first. How many arrive on time over hundreds of simulated days, and where to put slack. |
 | **Times and capacity** | Times calculated from forces, gradients and curves. Capacity with the UIC Code 406 method. Planning figures, not certified ones. |
 | **Minutes at nodes** | The network with the minutes of each service at each node, and the waits when changing. |
 | **Calendar** | Days of the week, holidays, exceptions and variants for works, with their own times. |
 | **Documents** | Station timetable, graph, working timetable, line timetable, trainset timetable, shift sheets, diversions and running time report. |
 | **Data** | Reads `.fpl`, CSV, Excel, GTFS, OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG and PNG. |
+| **Learning** | 44 tutorials, 17 of them guided inside the editor, with the percentage you have done, and 7 short videos. |
 | **Two devices** | The same file in a shared folder, with changes from both sides merged. |
 
 What is missing is under [What it does not do](https://jojoferr666.github.io/Marcha/en/documentacao.html#falta).
@@ -61,6 +62,10 @@ They open the editor in Chrome. They do not cover a real Android phone, the Wind
 ## Privacy
 
 Projects stay on your device. Marcha has no accounts and no server. It uses the internet only for the map, the OpenStreetMap search and the European line register, when you ask for them, and to ask GitHub which version is the latest. In the apps you can turn that off under Settings › Look. A new version is only downloaded when you press “Install now”.
+
+## Licence
+
+The code is free under the [MIT licence](LICENSE): you may use it, change it and distribute it, as long as you keep the copyright notice. The fonts, icons and maps have their own licences.
 
 ## Credits
 

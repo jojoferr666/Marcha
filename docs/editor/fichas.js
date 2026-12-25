@@ -62,9 +62,8 @@ function poeNaRotacao(cs, v) { // '' tira, '+' cria, senão junta à rotação v
 }
 
 function fichaConflito() {
-  const { P, conf: f } = S, t = textoConflito(f), sol = P.solucoes(f);
-  return [cabeca(t.titulo, fechaFicha), el('p', { textContent: t.texto }), sol.length ? el('h3', { textContent: 'Soluções' }) : nota(f.tipo === 'fechada' ? 'Desvia o comboio por outro percurso ou suprime-o nesta variante.' : 'Muda a hora de um dos comboios ou o número de vias da estação.'),
-    sol.map(s => el('div', { className: 'conf' }, s.via ? [el('b', { textContent: `${s.c.nome} usa a via ${s.via}` }), el('p', { textContent: `Em ${s.c.par[s.k].e.nome}. As horas não mudam.` })] : [el('b', { textContent: `${s.c.nome} espera em ${s.c.par[s.k].e.nome}` }), el('p', { textContent: `Parte ${num1(s.seg / 60)} min mais tarde, depois do ${s.outro.nome}, e o resto da viagem atrasa o mesmo.` })], el('p', { textContent: s.sobram ? `Ainda há ${conta(s.sobram, 'conflito', 'conflitos')} no projeto.` : 'Fica sem conflitos.' }), botao('certo', 'Aplicar', () => { muda(() => P.resolve(s), { msg: s.via ? `O ${s.c.nome} passa para a via ${s.via}.` : `O ${s.c.nome} espera ${num1(s.seg / 60)} min.` }); }, 'pri'))),
+  const { P, conf: f } = S, t = textoConflito(f);
+  return [cabeca(t.titulo, fechaFicha), el('p', { textContent: t.texto }), f.tipo === 'fechada' ? nota('Desvia o comboio por outro percurso ou suprime-o nesta variante.') : [el('h3', { textContent: 'Soluções' }), solucoesDe(f)],
     f.tipo === 'fechada' ? el('div', { className: 'acoes' }, botao('troca', 'Mudar percurso', () => caixaMudaPercurso(f.x.c)), botao('', 'Suprimir nesta variante', () => muda(() => P.edita(() => { const v = P.m.variantes.find(v => v.id === P.variante); P.poeAtr(f.x.c.x, f.x.c.id ? {} : { id: 'x' + f.x.c.i }); (v.supr ??= []).push(f.x.c.x.getAttribute('id')); }, 'Suprimir comboio')))) : null,
     el('div', { className: 'acoes' }, [...new Set([f.x.c, f.y.c])].map(c => botao('comboio', c.nome, () => escolhe({ com: c }))))];
 }

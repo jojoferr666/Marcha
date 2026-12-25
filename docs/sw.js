@@ -1,4 +1,4 @@
-// Deixa o site abrir sem internet. Com internet vai sempre buscar a versão mais nova; a cópia só serve quando não há rede.
+// Deixa o site abrir sem internet. Com internet vai sempre buscar a versão mais nova; a cópia só serve quando não há rede. Os vídeos não se guardam.
 const CAIXA = 'marcha', JUNTO = u => new URL(u, self.registration.scope).href;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CAIXA), pag = await (await fetch(JUNTO('editor/index.html'))).text(), css = await (await fetch(JUNTO('editor/marca.css'))).text();
@@ -10,6 +10,6 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
     const c = await caches.open(CAIXA), chave = e.request.url.split(/[?#]/)[0];
-    try { const r = await fetch(e.request); if (r.ok) c.put(chave, r.clone()); return r; } catch (erro) { return await c.match(chave) ?? await c.match(chave + 'index.html') ?? Promise.reject(erro); }
+    try { const r = await fetch(e.request); if (r.status === 200 && !chave.endsWith('.mp4')) c.put(chave, r.clone()); return r; } catch (erro) { return await c.match(chave) ?? await c.match(chave + 'index.html') ?? Promise.reject(erro); }
   })());
 });

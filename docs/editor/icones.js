@@ -1,5 +1,8 @@
 // Ícones Lucide (licença ISC, https://lucide.dev)
 const ICONES = {
+  "paraCima": "<path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" />",
+  "paraBaixo": "<path d=\"M12 5v14\" /> <path d=\"m19 12-7 7-7-7\" />",
+  "video": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m10 8 6 4-6 4z\" />",
   "rede": "<path d=\"m10.586 5.414-5.172 5.172\" /> <path d=\"m18.586 13.414-5.172 5.172\" /> <path d=\"M6 12h12\" /> <circle cx=\"12\" cy=\"20\" r=\"2\" /> <circle cx=\"12\" cy=\"4\" r=\"2\" /> <circle cx=\"20\" cy=\"12\" r=\"2\" /> <circle cx=\"4\" cy=\"12\" r=\"2\" />",
   "grafico": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\" />",
   "tabela": "<path d=\"M3 9h18\" /> <path d=\"M9 3v18\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />",
