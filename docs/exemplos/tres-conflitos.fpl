@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Norte" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Cruzeiro" fpl-id="2" fpl-rt="0" km="0:8" fpl-pos="320;0" tr="0:2"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Fonte" fpl-id="3" fpl-rt="0" km="0:15" fpl-pos="600;0" tr="0:2"><track name="1"/>
+</sta>
+<sta name="Lameiro" fpl-id="4" fpl-rt="0" km="0:22" fpl-pos="880;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Sul" fpl-id="5" fpl-rt="0" km="0:30" fpl-pos="1200;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+</stations>
+<trains>
+<tr name="11" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="1" cl="#0B62AE"><t fpl-id="1" a="" d="08:00"/>
+<t fpl-id="2" a="08:08" d="08:09"/>
+<t fpl-id="3" a="08:16" d="08:17"/>
+<t fpl-id="4" a="08:24" d="08:25"/>
+<t fpl-id="5" a="08:33" d=""/>
+</tr>
+<tr name="12" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2" cl="#B3261E"><t fpl-id="5" a="" d="08:26"/>
+<t fpl-id="4" a="08:34" d="08:35"/>
+<t fpl-id="3" a="08:42" d="08:43"/>
+<t fpl-id="2" a="08:50" d="08:51"/>
+<t fpl-id="1" a="08:59" d=""/>
+</tr>
+<tr name="21" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="3" cl="#0B62AE"><t fpl-id="1" a="" d="11:00"/>
+<t fpl-id="2" a="11:10:30" d="11:11:30"/>
+<t fpl-id="3" a="11:21" d="11:22"/>
+<t fpl-id="4" a="11:31:30" d="11:32:30"/>
+<t fpl-id="5" a="11:43" d=""/>
+</tr>
+<tr name="23" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="4" cl="#B3261E"><t fpl-id="1" a="" d="11:05"/>
+<t fpl-id="2" a="11:12" d="11:12:30"/>
+<t fpl-id="3" a="11:18:30" d="11:19"/>
+<t fpl-id="4" a="11:25" d="11:25:30"/>
+<t fpl-id="5" a="11:32:30" d=""/>
+</tr>
+<tr name="31" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5" cl="#0B62AE"><t fpl-id="1" a="" d="15:00"/>
+<t fpl-id="2" a="15:08" d="15:10"/>
+<t fpl-id="3" a="15:17" d="15:19"/>
+<t fpl-id="4" a="15:26" d=""/>
+</tr>
+<tr name="32" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="6" cl="#B3261E"><t fpl-id="4" a="" d="15:10"/>
+<t fpl-id="3" a="15:17" d="15:19"/>
+<t fpl-id="2" a="15:26" d="15:28"/>
+<t fpl-id="1" a="15:36" d=""/>
+</tr>
+</trains>
+<transitions/>
+</jTrainGraph_timetable>

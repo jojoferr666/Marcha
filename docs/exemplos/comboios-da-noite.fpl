@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Porto Velho" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0" tr="0:2"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+<track name="4"/>
+<track name="5"/>
+</sta>
+<sta name="Campo Maior de Cima" fpl-id="2" fpl-rt="0" km="0:62" fpl-pos="2480;0" tr="0:2"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Planalto" fpl-id="3" fpl-rt="0" km="0:141" fpl-pos="5640;0" tr="0:2"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Ribeirão" fpl-id="4" fpl-rt="0" km="0:214" fpl-pos="8560;0" tr="0:2"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Capital" fpl-id="5" fpl-rt="0" km="0:318" fpl-pos="12720;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+<track name="4"/>
+<track name="5"/>
+<track name="6"/>
+<track name="7"/>
+<track name="8"/>
+</sta>
+</stations>
+<trains>
+<tr name="801" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="1" cl="#0B62AE"><t fpl-id="1" a="" d="21:45"/>
+<t fpl-id="2" a="22:29" d="22:34"/>
+<t fpl-id="3" a="23:30" d="23:35"/>
+<t fpl-id="4" a="00:26:30" d="00:31:30"/>
+<t fpl-id="5" a="01:45" d=""/>
+</tr>
+<tr name="802" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="2" cl="#0B62AE"><t fpl-id="5" a="" d="22:30"/>
+<t fpl-id="4" a="23:43:30" d="23:48:30"/>
+<t fpl-id="3" a="00:40" d="00:45"/>
+<t fpl-id="2" a="01:41" d="01:46"/>
+<t fpl-id="1" a="02:30" d=""/>
+</tr>
+<tr name="90001" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111000" id="3" cl="#7A4B12"><t fpl-id="1" a="" d="20:30"/>
+<t fpl-id="2" a="21:52:30" d="22:36"/>
+<t fpl-id="3" a="00:21:30" d="00:23:30"/>
+<t fpl-id="4" a="" d="02:01"/>
+<t fpl-id="5" a="04:19:30" d=""/>
+</tr>
+</trains>
+<transitions/>
+</jTrainGraph_timetable>

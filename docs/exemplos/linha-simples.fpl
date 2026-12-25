@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="012" name="Linha simples" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Barca" kml="0" kmr="0"/>
+<sta name="Olival" kml="5.3" kmr="5.3"/>
+<sta name="Fornos" kml="11.9" kmr="11.9"/>
+<sta name="Castelo" kml="19.4" kmr="19.4"/>
+</stations>
+<trains>
+<ti name="1" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="1" cl="#0000FF"><t a="" d="07:00"/>
+<t a="07:07" d="07:08"/>
+<t a="07:17" d="07:18"/>
+<t a="07:28" d=""/>
+</ti>
+<ta name="2" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2" cl="#0000FF"><t a="08:16" d=""/>
+<t a="08:08" d="08:09"/>
+<t a="07:58" d="07:59"/>
+<t a="" d="07:48"/>
+</ta>
+<ti name="3" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="3" cl="#0000FF"><t a="" d="09:00"/>
+<t a="09:07" d="09:08"/>
+<t a="09:17" d="09:18"/>
+<t a="09:28" d=""/>
+</ti>
+<ta name="4" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="4" cl="#0000FF"><t a="10:16" d=""/>
+<t a="10:08" d="10:09"/>
+<t a="09:58" d="09:59"/>
+<t a="" d="09:48"/>
+</ta>
+<ti name="5" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5" cl="#0000FF"><t a="" d="11:00"/>
+<t a="11:07" d="11:08"/>
+<t a="11:17" d="11:18"/>
+<t a="11:28" d=""/>
+</ti>
+<ta name="6" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="6" cl="#0000FF"><t a="12:16" d=""/>
+<t a="12:08" d="12:09"/>
+<t a="11:58" d="11:59"/>
+<t a="" d="11:48"/>
+</ta>
+<ti name="7" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="7" cl="#0000FF"><t a="" d="13:00"/>
+<t a="13:07" d="13:08"/>
+<t a="13:17" d="13:18"/>
+<t a="13:28" d=""/>
+</ti>
+<ta name="8" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="8" cl="#0000FF"><t a="14:16" d=""/>
+<t a="14:08" d="14:09"/>
+<t a="13:58" d="13:59"/>
+<t a="" d="13:48"/>
+</ta>
+<ti name="9" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="9" cl="#0000FF"><t a="" d="15:00"/>
+<t a="15:07" d="15:08"/>
+<t a="15:17" d="15:18"/>
+<t a="15:28" d=""/>
+</ti>
+<ta name="10" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="10" cl="#0000FF"><t a="16:16" d=""/>
+<t a="16:08" d="16:09"/>
+<t a="15:58" d="15:59"/>
+<t a="" d="15:48"/>
+</ta>
+<ti name="11" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="11" cl="#0000FF"><t a="" d="17:00"/>
+<t a="17:07" d="17:08"/>
+<t a="17:17" d="17:18"/>
+<t a="17:28" d=""/>
+</ti>
+<ta name="12" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="12" cl="#0000FF"><t a="18:16" d=""/>
+<t a="18:08" d="18:09"/>
+<t a="17:58" d="17:59"/>
+<t a="" d="17:48"/>
+</ta>
+<ti name="13" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="13" cl="#0000FF"><t a="" d="19:00"/>
+<t a="19:07" d="19:08"/>
+<t a="19:17" d="19:18"/>
+<t a="19:28" d=""/>
+</ti>
+<ta name="14" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="14" cl="#0000FF"><t a="20:16" d=""/>
+<t a="20:08" d="20:09"/>
+<t a="19:58" d="19:59"/>
+<t a="" d="19:48"/>
+</ta>
+</trains>
+</jTrainGraph_timetable>
