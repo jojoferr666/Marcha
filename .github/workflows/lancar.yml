@@ -1,0 +1,92 @@
+# Testa o Marcha, compila o instalador do Windows e o .apk do Android e junta-os a uma Release.
+# Corre quando se envia uma etiqueta com o número da versão (v3.1.0 ou 3.1.0). À mão (Actions › Lançar versão › Run workflow) faz tudo menos a Release: serve para experimentar.
+# Segredos para o .apk (Settings › Secrets and variables › Actions): CHAVE_ANDROID (o ficheiro da chave em base64), CHAVE_SENHA, CHAVE_NOME e CHAVE_NOME_SENHA.
+name: Lançar versão
+on:
+  push:
+    tags: ['v*', '[0-9]*']
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: A etiqueta é a da versão?
+        if: github.ref_type == 'tag'
+        run: |
+          V=$(node -p "require('./package.json').version")
+          test "${GITHUB_REF_NAME#v}" = "$V" || { echo "::error::A etiqueta é $GITHUB_REF_NAME, mas o package.json diz $V."; exit 1; }
+          grep -q "VERSAO = '$V'" docs/editor/definicoes.js || { echo "::error::Falta mudar VERSAO em docs/editor/definicoes.js."; exit 1; }
+          grep -q "versionName = \"$V\"" android/app/build.gradle.kts || { echo "::error::Falta mudar versionName em android/app/build.gradle.kts."; exit 1; }
+      - run: npm install --no-save --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  windows:
+    needs: testes
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run instalador
+      - uses: actions/upload-artifact@v7
+        with: { name: windows, path: instaladores/Marcha-win.exe, if-no-files-found: error }
+
+  android:
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHAVE_ANDROID: ${{ secrets.CHAVE_ANDROID }}
+    steps:
+      - if: env.CHAVE_ANDROID == ''
+        run: echo "::warning::Sem o segredo CHAVE_ANDROID não há .apk nesta versão."
+      - if: env.CHAVE_ANDROID != ''
+        uses: actions/checkout@v7
+      - if: env.CHAVE_ANDROID != ''
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - if: env.CHAVE_ANDROID != ''
+        name: Compilar e assinar
+        working-directory: android
+        env:
+          MARCHA_CHAVE: ${{ runner.temp }}/chave.jks
+          MARCHA_CHAVE_SENHA: ${{ secrets.CHAVE_SENHA }}
+          MARCHA_CHAVE_NOME: ${{ secrets.CHAVE_NOME }}
+          MARCHA_CHAVE_NOME_SENHA: ${{ secrets.CHAVE_NOME_SENHA }}
+        run: |
+          printf '%s' "$CHAVE_ANDROID" | base64 -di > "$MARCHA_CHAVE"
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mv app/build/outputs/apk/release/app-release.apk ../Marcha.apk
+          rm -f "$MARCHA_CHAVE"
+      - if: env.CHAVE_ANDROID != ''
+        uses: actions/upload-artifact@v7
+        with: { name: android, path: Marcha.apk, if-no-files-found: error }
+
+  lancar:
+    if: github.ref_type == 'tag'
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: ficheiros, merge-multiple: true }
+      # se a Release já foi criada à mão no site do GitHub, só lhe junta os ficheiros
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Marcha ${GITHUB_REF_NAME#v}" --generate-notes --draft
+          gh release upload "$GITHUB_REF_NAME" ficheiros/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

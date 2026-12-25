@@ -3,6 +3,8 @@
 
     <!-- Só para o mapa e para procurar linhas no OpenStreetMap. Tudo o resto funciona sem internet. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para instalar uma versão nova do Marcha quando a pessoa carrega em «Instalar agora». O Android pergunta sempre antes. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"

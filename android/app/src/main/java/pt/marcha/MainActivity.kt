@@ -34,6 +34,7 @@ class MainActivity : Activity() {
     private var porAbrir: Uri? = null
     private var inteiro: Pair<View, WebChromeClient.CustomViewCallback>? = null
     private var impressao: WebView? = null
+    private val atualiza by lazy { Atualiza(this) { estado, texto -> js("window.marchaAtualiza?.(${JSONObject.quote(estado)}, ${JSONObject.quote(texto)})") } }
 
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
@@ -129,6 +130,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        atualiza.larga()
         if (::web.isInitialized) { raiz.removeView(web); web.destroy() }
         super.onDestroy()
     }
@@ -203,6 +205,9 @@ class MainActivity : Activity() {
             impressao = w // sem isto, a página desaparece antes de acabar de imprimir
             w.loadDataWithBaseURL(BASE + "editor/", html, "text/html", "utf-8", null)
         }
+
+        /** Descarrega e instala uma versão nova. A página fica a saber por marchaAtualiza(estado, texto). */
+        @JavascriptInterface fun atualiza(url: String, sha: String) = runOnUiThread { atualiza.comeca(url, sha) }
 
         @JavascriptInterface fun abreDoc(pagina: String) = runOnUiThread { startActivity(Intent(this@MainActivity, DocsActivity::class.java).putExtra("pagina", pagina)) }
 

@@ -4,7 +4,7 @@
   const EN = document.documentElement.lang === 'en', LOC = EN ? 'en-GB' : 'pt-PT';
   const lista = document.getElementById('descargas'); if (!lista) return;
   const dono = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1], repo = document.querySelector('meta[name=repositorio]').content || (dono ? `${dono}/${location.pathname.split('/')[1] || location.hostname}` : '');
-  const estado = document.getElementById('versao'), tipos = { windows: /\.exe$/i, linux: /\.AppImage$/i, mac: /\.dmg$/i, android: /\.apk$/i }; if (!repo) return;
+  const estado = document.getElementById('versao'), tipos = { windows: /\.exe$/i, android: /\.apk$/i }; if (!repo) return;
   try {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`); if (!r.ok) return; const v = await r.json();
     let n = 0; for (const li of lista.children) {

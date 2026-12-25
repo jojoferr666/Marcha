@@ -15,7 +15,10 @@ contextBridge.exposeInMainWorld('marchaPC', {
   menu: m => ipcRenderer.send('menu', m),
   caminhoDe: ficheiro => webUtils.getPathForFile(ficheiro) || null,
   estado: e => ipcRenderer.send('estado', e),
+  windows: process.platform === 'win32',
+  atualiza: o => ipcRenderer.invoke('atualiza', o),
+  aoAtualizar: f => { ipcRenderer.removeAllListeners('atualiza').on('atualiza', (_, e, x) => f(e, x)); },
   pronto: () => ipcRenderer.send('pronto'),
-  aoAbrir: f => ipcRenderer.on('abrir', (_, r) => f(r)),
-  aoMenu: f => ipcRenderer.on('menu', (_, acao) => f(acao)),
+  aoAbrir: f => { ipcRenderer.on('abrir', (_, r) => f(r)); },
+  aoMenu: f => { ipcRenderer.on('menu', (_, acao) => f(acao)); },
 });

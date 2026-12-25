@@ -14,27 +14,32 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | --- | --- |
 | **Rede** | Escreve ou cola várias estações de seguida. Mapa e esquema, como um mapa de metro. Vias com nome, plataforma, comprimento e sentido. |
 | **Comboios** | Serviços com cadência e regresso, que se refazem quando mudas a cadência. Arrastar no gráfico, escrever no horário, colar do Excel. |
-| **Quadro** | As vias uma a uma, com os comboios a andar. Desvia um comboio só nesse dia ou para sempre. |
+| **Quadro** | A linha via a via, com os comboios a andar pelos traços. Muda vias, plataformas e mudanças de linha, e desvia comboios. |
 | **Material** | Locomotivas, automotoras, carruagens, composições e rotações. Cada composição pode ter outra rotação em cada dia; se acabar longe, há propostas para a trazer. |
 | **Pessoal** | Turnos de maquinista, revisor e bar, cada um com as suas regras de condução, pausas e descanso. |
 | **Conflitos** | Via única, estações, cantões, margens, material, turnos e ligações. Resolve um de cada vez ou todos ao mesmo tempo. |
-| **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. |
+| **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. Quantos chegam a horas em centenas de dias simulados. |
 | **Tempos e capacidade** | Tempos calculados com forças, rampas e curvas. Capacidade pelo método do Código 406 da UIC. São contas para planear, não certificados. |
-| **Calendário** | Dias da semana, feriados, exceções e variantes para obras. |
+| **Minutos nos nós** | A rede com os minutos de cada serviço em cada nó e as esperas ao mudar. |
+| **Calendário** | Dias da semana, feriados, exceções e variantes para obras, com horas próprias. |
 | **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios e relatório de tempos. |
-| **Dados** | Lê `.fpl`, CSV, Excel, GTFS, OpenStreetMap e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
+| **Dados** | Lê `.fpl`, CSV, Excel, GTFS, OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
 O programa, os manuais e os tutoriais estão em português e em inglês. O que falta está em [O que não faz](https://jojoferr666.github.io/Marcha/documentacao.html#falta).
 
-## Pôr a funcionar
+## Instalar
+
+Descarrega o `.exe` (Windows 10 ou 11, 64 bits) ou o `.apk` (Android 8 ou mais recente) em [Releases](https://github.com/jojoferr666/Marcha/releases). Daí para a frente, as duas aplicações procuram versões novas quando abrem e instalam-nas quando mandas.
+
+## Pôr a funcionar a partir do código
 
 | Quero | Preciso de | Faço |
 | --- | --- | --- |
 | Usar no browser | nada | abrir o endereço em cima; depois da primeira vez abre sem internet |
 | O site neste computador | Node.js 22.12 | `npm run site` e abrir o endereço que aparece |
 | A aplicação de computador | Node.js 22.12 | `npm install` (só na primeira vez) e `npm start` |
-| O instalador do computador | o mesmo | `npm run instalador`; fica em `instaladores/` |
+| O instalador do Windows | o mesmo, num computador com Windows | `npm run instalador`; fica em `instaladores/` |
 | A aplicação Android | Android Studio | abrir a pasta `android/` e carregar em **Run** |
 
 No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro «running scripts is disabled».
@@ -45,16 +50,17 @@ No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro �
 docs/                 o site (é esta pasta que o GitHub Pages publica)
   index.html          página inicial
   documentacao.html   o manual
-  tutoriais.html      34 tutoriais
+  tutoriais.html      39 tutoriais
   exemplos.html       página dos exemplos
   en/                 as mesmas quatro páginas em inglês
   manuais/            o manual em PDF, em português e inglês
-  exemplos/           21 projetos .fpl e 5 ficheiros para importar
+  exemplos/           22 projetos .fpl e 5 ficheiros para importar
   editor/             o editor, igual nas três aplicações
   sw.js               deixa o site abrir sem internet
 desktop/              janela, menus, ficheiros e PDF no computador (Electron)
 android/              janela, ficheiros e impressão no Android (Kotlin)
 testes/testa.cjs      os testes do editor
+.github/workflows/    os testes e a compilação de cada versão, no GitHub
 ```
 
 O `docs/` não se copia: o Electron e o Android mostram-no a partir daqui. Quem muda o editor muda-o nos três.
@@ -69,11 +75,14 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `material.js` | Serviços, veículos, composições, rotações, calendário, variantes, tempos de marcha |
 | `regras.js` | Regras de aspeto, verificações, atrasos, números da oferta |
 | `importa.js` | CSV, Excel, GTFS, NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
-| `vias.js` | Vias e sentidos, via por serviço, desvios, noites na estação |
+| `vias.js` | Vias, sentidos e mudanças de linha, via por serviço, desvios, noites na estação |
 | `pessoal.js` | Escala das composições, marcha de serviço, funções e turnos |
 | `quadro.js` | O Quadro |
 | `atrasos.js`, `resolve.js` | Dependências e atrasos; resolver os conflitos todos |
 | `tempos.js`, `capacidade.js` | Tempos com forças; capacidade UIC 406 |
+| `rinf.js` | Rampas, curvas e velocidades do registo europeu |
+| `nos.js`, `pontual.js` | Minutos nos nós; pontualidade em muitos dias |
+| `guia.js` | O guia da primeira linha |
 | `ligado.js` | O mesmo ficheiro em dois aparelhos |
 | `esquema.js`, `rede.js`, `grafico.js` | O desenho do esquema, da rede e do gráfico |
 | `base.js`, `separadores.js` | Botões, caixas, menus, definições do aparelho e separadores |
@@ -97,21 +106,33 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã, o telemóvel, o inglês e a ligação ao Android. Correm também os da aplicação de computador. O que não experimentam: um Android a sério, macOS, Firefox e Safari.
+Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã, o telemóvel, o inglês e a ligação ao Android. Correm também os da aplicação de computador. O que não experimentam: um Android a sério, o instalador do Windows, Firefox e Safari.
 
 ## Lançar uma versão
 
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. `npm run instalador` para o `.exe` ou o `.AppImage`. No Android Studio, **Build › Generate Signed App Bundle or APK › APK**.
-5. No GitHub, **Releases › Draft a new release**, com a etiqueta `v` e o número (por exemplo `v3.0.0`). Junta os ficheiros e publica.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.1.0` e `git push origin v3.1.0`.
 
-A página inicial do site encontra a última versão e mostra os botões para descarregar.
+A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
+
+O `.apk` só sai assinado se o repositório tiver estes segredos, em **Settings › Secrets and variables › Actions**:
+
+| Segredo | O que é |
+| --- | --- |
+| `CHAVE_ANDROID` | o ficheiro `.jks` da chave, em base64 |
+| `CHAVE_SENHA` | a senha do ficheiro |
+| `CHAVE_NOME` | o nome (alias) da chave |
+| `CHAVE_NOME_SENHA` | a senha da chave |
+
+Usa sempre a mesma chave: o Android recusa atualizar uma aplicação assinada com outra. Guarda uma cópia dela fora do repositório.
+
+A página inicial do site e as aplicações encontram a última versão por esta Release.
 
 ## Privacidade
 
-Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa e a procura do OpenStreetMap, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto.
+Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa e a procura do OpenStreetMap e para o registo europeu das linhas, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto. Uma versão nova só se descarrega quando carregas em «Instalar agora».
 
 ## Créditos
 

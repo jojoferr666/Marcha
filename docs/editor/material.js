@@ -60,9 +60,9 @@ alarga({
       if (k) { if (mp) { const i = mp.get(q.e.id), j = mp.get(p.e.id); andar = i !== undefined && j !== undefined && Math.abs(i - j) === 1 ? (i < j ? modelo.par[j].t0 - modelo.par[i].t1 : modelo.par[i].t0 - modelo.par[j].t1) : p.t0 - q.t1; if (j !== undefined && modelo.par[j].a !== null && modelo.par[j].d !== null) parar = modelo.par[j].d - modelo.par[j].a; } else andar = calc ? calc[k] : this.dist(q.e, p.e) / vel * 3600; t += Math.max(A, Math.round(andar / A) * A); }
       const r = { e: p.e, a: k && (p.a !== null || k === c.par.length - 1 || parar) ? t : null, d: null }; if (k < c.par.length - 1) { t += k ? parar : 0; r.d = t; } return r;
     });
-    this.edita(() => { this.poePar(c, par); this.mexido(c); }, 'Refazer horas');
+    this.edita(() => { if (this.emVigor) c.par.forEach((p, k) => { p.a = par[k].a; p.d = par[k].d; this.escreveHoras(p); }); else this.poePar(c, par); this.mexido(c); }, 'Refazer horas');
   },
-  fixaHoras(c) { this.edita(() => { const A = this.def.arred; for (const p of c.x.children) if (p.nodeName === 't' && !p.getAttribute('a') && !p.getAttribute('d')) { const q = c.par.find(o => o.x === p); if (q) p.setAttribute('d', horaFicheiro(Math.round(q.t1 / A) * A)); } this.mexido(c); }, 'Repartir horas'); }, // horas em falta: pela distância
+  fixaHoras(c) { this.edita(() => { const A = this.def.arred; for (const p of c.x.children) if (p.nodeName === 't') { const q = c.par.find(o => o.x === p); if (q && q.a === null && q.d === null) { q.d = Math.round(q.t1 / A) * A; this.escreveHoras(q); } } this.mexido(c); }, 'Repartir horas'); }, // horas em falta: pela distância
   duplica(c, seg, nome, inverte = false) { return this.edita(() => { const l = c.par, t0 = l[0].t1, t1 = l.at(-1).t0, par = inverte ? [...l].reverse().map(p => ({ e: p.e, a: p.d === null ? null : t0 + t1 - p.d, d: p.a === null ? null : t0 + t1 - p.a })) : l; this.poeComboio(nome, c.dias, c.cor, par.map(p => ({ e: p.e, a: p.a === null ? null : p.a + seg, d: p.d === null ? null : p.d + seg })), c.nota, { 'fpl-tfz': c.tfz, 'fpl-last': c.carga, 'fpl-mbr': c.freno }); return this.ultimoId; }, 'Duplicar comboio'); },
 
   // ---- veículos e composições ----
@@ -92,7 +92,7 @@ alarga({
     for (const r of this.m.rots) { const prim = new Map(), x = this.novo('veh', vs, { id: r.id, name: this.composicao(this.compsDaRot(r)[0])?.nome || r.nome }); for (let d = 0; d < 7; d++) { const l = this.itensDoDia(r, d).filter(i => i.c); if (l[0]) prim.set(l[0].c.id, (prim.get(l[0].c.id) ?? '0000000').replace(/./g, (z, k) => k === d ? '1' : z)); l.slice(1).forEach((b, k) => { const a = l[k]; if (a.c.par.at(-1).e !== b.c.par[0].e) return; const ch = `${a.c.id}|${b.c.id}`; pares.set(ch, (pares.get(ch) ?? '0000000').replace(/./g, (z, q) => q === d ? '1' : z)); }); } for (const [zid, d] of prim) this.novo('as', x, { zid, d }); }
     for (const [ch, d] of pares) { const [first, next] = ch.split('|'); this.novo('tra', tr, { first, next, d }); }
   },
-  esqueceComboio(id) { if (this.m.desv) { this.m.desv = this.m.desv.filter(d => d.com !== id); if (!this.m.desv.length) delete this.m.desv; } for (const l of [this.m.rots, this.m.turs]) for (const r of l ?? []) r.itens = r.itens.filter(i => i.com !== id); if (this.m.transb) this.m.transb = this.m.transb.filter(t => t.de !== 'c' + id && t.para !== 'c' + id); },
+  esqueceComboio(id) { for (const v of this.m.variantes ?? []) { if (v.horas) delete v.horas[id]; if (v.supr) v.supr = v.supr.filter(i => i !== id); } if (this.m.desv) { this.m.desv = this.m.desv.filter(d => d.com !== id); if (!this.m.desv.length) delete this.m.desv; } for (const l of [this.m.rots, this.m.turs]) for (const r of l ?? []) r.itens = r.itens.filter(i => i.com !== id); if (this.m.transb) this.m.transb = this.m.transb.filter(t => t.de !== 'c' + id && t.para !== 'c' + id); },
   itensDoDia(r, dia) { // já com horas e estações, por ordem
     const k = typeof dia === 'number' ? dia : this.tipoDeDia(dia);
     return r.itens.filter(i => i.d[k] === '1').map(i => {

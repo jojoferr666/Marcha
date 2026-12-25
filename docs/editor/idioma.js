@@ -340,7 +340,7 @@ const EN = {
 "Nome": "Name",
 "Abreviatura": "Abbreviation",
 "Menos uma via": "One track fewer",
-"Mais uma via": "One track more",
+"Mais uma via": "One more track",
 "Conta para os conflitos: não cabem mais comboios ao mesmo tempo.": "Counts for conflicts: no more trains fit at the same time.",
 "Sem número, assume-se que há sempre lugar.": "With no number, there is always room.",
 "Nomes, comprimentos e via habitual": "Names, lengths and usual track",
@@ -1595,6 +1595,195 @@ const EN = {
 "é só de ida": "outbound only",
 "turnos": "shifts",
 "turno": "shift",
+"Guia da primeira linha": "Guide to your first line",
+"Começar": "Start",
+"A minha primeira linha": "My first line",
+"Pontualidade…": "Punctuality…",
+"Pontualidade": "Punctuality",
+"Ainda não há nenhuma versão publicada.": "There is no published version yet.",
+"Não há internet. Tenta mais tarde.": "There is no internet. Try again later.",
+"Descarrega-a na página das versões e instala por cima. Os teus projetos ficam como estão.": "Download it from the releases page and install over this one. Your projects stay as they are.",
+"Versão nova": "New version",
+"Instalar agora": "Install now",
+"Abrir a página": "Open the page",
+"Depois": "Later",
+"Saltar esta versão": "Skip this version",
+"Descarregado e confirmado. O Android vai perguntar se queres atualizar.": "Downloaded and checked. Android will ask if you want to update.",
+"Descarregado e confirmado. O Marcha fecha, instala e volta a abrir.": "Downloaded and checked. Marcha will close, install and open again.",
+"O Android precisa da tua autorização: liga «Permitir desta fonte» para o Marcha, volta aqui e carrega outra vez em Instalar.": "Android needs your permission: turn on \"Allow from this source\" for Marcha, come back here and press Install again.",
+"Não consegui instalar.": "Could not install.",
+"O que mudou": "What changed",
+"Versões novas": "New versions",
+"O Marcha também procura sozinho quando abre.": "Marcha also checks by itself when it opens.",
+"Procurar agora": "Check now",
+"comboio com horas próprias": "train with its own times",
+"comboios com horas próprias": "trains with their own times",
+"Uma variante fecha vias, baixa velocidades, muda horas ou suprime comboios sem copiar o projeto. Escolhe-a no topo do gráfico ou do horário: as horas que mudares a partir daí valem só nela.": "A variant closes tracks, lowers speeds, changes times or cancels trains without copying the project. Choose it at the top of the graph or timetable: times you change from then on apply only to it.",
+"Quadro com a linha toda num só desenho, que se arrasta e amplia, e onde se mudam vias, plataformas e estações": "Board with the whole line in one drawing you can drag and zoom, and where you edit tracks, platforms and stations",
+"Mudanças de linha em cada ponta de cada estação": "Crossovers at each end of each station",
+"Procura e instala versões novas ao abrir, no Windows e no Android": "Finds and installs new versions when it opens, on Windows and Android",
+"Horas próprias em cada variante": "Own times in each variant",
+"Rampas, curvas e velocidades do registo europeu": "Gradients, curves and speeds from the European register",
+"Minutos nos nós: a rede com as chegadas e partidas de cada serviço": "Minutes at nodes: the network with each service's arrivals and departures",
+"Pontualidade: centenas de dias com atrasos à sorte": "Punctuality: hundreds of days with random delays",
+"Este comboio tem horas próprias nesta variante.": "This train has its own times in this variant.",
+"As horas que mudares valem só nesta variante. A situação normal fica como está.": "Times you change apply only to this variant. The normal situation stays as it is.",
+"Voltar às horas normais": "Go back to the normal times",
+"Podes escrever a chegada e a partida de todas as estações. Sem hora de chegada, o comboio passa sem parar.": "You can type the arrival and departure at every station. Without an arrival time, the train passes without stopping.",
+"O guia começa num projeto novo. O que tens aberto fica guardado em Projetos.": "The guide starts in a new project. The one you have open stays saved in Projects.",
+"Guia passo a passo": "Step-by-step guide",
+"Fechar o guia": "Close the guide",
+"Escreve as estações": "Type the stations",
+"Nome da primeira e Enter. Depois, o nome de cada uma das seguintes e os quilómetros desde a anterior. No fim, carrega em Acrescentar.": "Name of the first one and Enter. Then the name of each following station and the kilometres from the previous one. At the end, press Add.",
+"Cria um comboio": "Create a train",
+"Diz de onde sai, para onde vai e a que horas. O Marcha calcula a chegada e a partida em todas as estações.": "Say where it leaves from, where it goes and when. Marcha works out the arrival and departure at every station.",
+"Repete-o ao longo do dia": "Repeat it through the day",
+"Escolhe o comboio e carrega em Repetir, no painel. Diz de quanto em quanto tempo e até que horas.": "Choose the train and press Repeat in the panel. Say how often and until what time.",
+"Acerta as horas": "Adjust the times",
+"No Horário, carrega numa hora e escreve outra. Podes mudar a chegada e a partida de qualquer estação.": "In the Timetable, click a time and type another. You can change the arrival and departure at any station.",
+"Vê o gráfico": "See the graph",
+"Cada risco é um comboio: o tempo anda para a direita e a linha está na vertical. Arrasta um risco para mudar a hora.": "Each stroke is a train: time runs to the right and the line is vertical. Drag a stroke to change its time.",
+"Põe os comboios a andar": "Set the trains moving",
+"No Quadro, os comboios andam pelas vias à hora da barra de baixo. Carrega no botão de tocar.": "On the Board, trains move along the tracks at the time shown on the bar below. Press the play button.",
+"Está feito": "Done",
+"Já tens uma linha com horário": "You now have a line with a timetable",
+"Guarda o projeto no botão de cima. Os tutoriais, no menu Ajuda, explicam o resto: material, documentos, atrasos e muito mais.": "Save the project with the button at the top. The tutorials, in the Help menu, explain the rest: rolling stock, documents, delays and much more.",
+"Faz por mim": "Do it for me",
+"Arrumar os nós": "Arrange the nodes",
+"Minutos nos nós": "Minutes at nodes",
+"Nós": "Nodes",
+"Nós da rede": "Network nodes",
+"Pormenores do nó": "Node details",
+"Passa a sair ao minuto": "New departure minute",
+"Para mudar só uma hora de uma estação, abre o comboio.": "To change a single time at one station, open the train.",
+"Escreve um minuto de 0 a 59.": "Type a minute from 0 to 59.",
+"Nenhum nesta hora.": "None in this hour.",
+"Mudar o minuto": "Change the minute",
+"Mudar de comboio aqui": "Changing trains here",
+"Vem de": "From",
+"Vai para": "To",
+"Não há mudanças possíveis nesta hora.": "No changes are possible in this hour.",
+"Ficha da estação": "Station details",
+"Deixar de ser nó": "Stop being a node",
+"Ao pé de cada estação: por cima da linha, a negro, o minuto a que se parte; por baixo, o minuto a que se chega.": "Next to each station: above the line, in bold, the minute of departure; below, the minute of arrival.",
+"Carrega numa linha para ver os comboios e mudar o minuto, ou numa estação para ver quanto se espera ao mudar de comboio. Arrasta uma estação para a pôr noutro sítio.": "Click a line to see its trains and change the minute, or a station to see how long you wait when changing trains. Drag a station to move it.",
+"Mostrar também": "Also show",
+"Arrumar sozinho": "Arrange automatically",
+"Guardar desenho": "Save drawing",
+"Com estes atrasos, nenhum dos dias chegou ao fim: há comboios à espera uns dos outros. Baixa os atrasos ou corrige os conflitos.": "With these delays, none of the days could finish: trains are waiting for each other. Lower the delays or fix the conflicts.",
+"Comboios a horas, por hora de chegada": "Trains on time, by hour of arrival",
+"A simular": "Simulating",
+"A simular os dias…": "Simulating the days…",
+"Comboios que se atrasam (%)": "Trains delayed (%)",
+"Atraso médio (min)": "Average delay (min)",
+"Recuperam (%)": "Recovery (%)",
+"A horas até (min)": "On time up to (min)",
+"Este horário aguenta atrasos?": "Can this timetable cope with delays?",
+"O Marcha repete o dia centenas de vezes. Em cada uma, alguns comboios atrasam-se à sorte e os outros esperam por eles. No fim diz quantos chegam a horas e quais são os mais frágeis.": "Marcha repeats the day hundreds of times. Each time, some trains are delayed at random and the others wait for them. At the end it says how many arrive on time and which are the most fragile.",
+"O horário mudou depois desta simulação": "The timetable has changed since this simulation",
+"Simula outra vez para comparar: o resultado de agora fica como «antes».": "Simulate again to compare: the current result is kept as \"before\".",
+"de atraso médio à chegada": "average delay on arrival",
+"das ligações perdem-se": "of connections are missed",
+"chegavam a horas antes": "arrived on time before",
+"dia simulado": "day simulated",
+"dias simulados": "days simulated",
+"A horas, por hora de chegada": "On time, by hour of arrival",
+"Os comboios mais frágeis": "The most fragile trains",
+"A horas": "On time",
+"Atraso médio": "Average delay",
+"Num dia mau": "On a bad day",
+"Ligações que mais se perdem": "Connections missed most often",
+"Perde-se em": "Missed on",
+"Repetir com outros atrasos": "Repeat with other delays",
+"«Num dia mau» é o atraso que só se passa em 5 dias em cada 100. Os atrasos são inventados à sorte com os números de cima: serve para comparar horários, não para prever o que vai acontecer.": "\"On a bad day\" is the delay exceeded on only 5 days in 100. The delays are random, using the numbers above: this is for comparing timetables, not for predicting what will happen.",
+"hora": "hour",
+"Carrega num comboio para o desviar, ou numa estação ou num troço para mudar as vias. Arrasta o fundo para andar pela linha.": "Click a train to divert it, or a station or section to edit its tracks. Drag the background to move along the line.",
+"Mudanças de linha": "Crossovers",
+"Da via de cima para a de baixo": "From the upper track to the lower one",
+"Da via de baixo para a de cima": "From the lower track to the upper one",
+"Nos dois sentidos": "Both ways",
+"Não descritas: o Marcha aceita qualquer via.": "Not described: Marcha accepts any track.",
+"Deixar de descrever": "Stop describing them",
+"Escolher as mudanças": "Choose the crossovers",
+"Nome da estação": "Station name",
+"Vias e plataformas": "Tracks and platforms",
+"Esta estação ainda não tem vias.": "This station has no tracks yet.",
+"Carrega numa via para lhe mudar o número, a plataforma, o comprimento ou o sentido.": "Click a track to change its number, platform, length or direction.",
+"São as agulhas que ligam as vias entre estações. Quando as escolhes, o Marcha só deixa desviar um comboio para onde ele consegue chegar.": "These are the switches that join the tracks between stations. Once you choose them, Marcha only lets you divert a train to where it can actually get.",
+"Só esta estação": "Only this station",
+"Ficha completa": "Full details",
+"Quantas vias": "How many tracks",
+"Única": "Single",
+"Dupla": "Double",
+"Três": "Three",
+"Quatro": "Four",
+"Nome e sentido de cada uma": "Name and direction of each one",
+"Rampas, curvas e velocidades…": "Gradients, curves and speeds…",
+"Rampas, curvas e velocidades": "Gradients, curves and speeds",
+"Portugal": "Portugal",
+"Espanha": "Spain",
+"França": "France",
+"Alemanha": "Germany",
+"Itália": "Italy",
+"Suíça": "Switzerland",
+"Áustria": "Austria",
+"Bélgica": "Belgium",
+"Países Baixos": "Netherlands",
+"Luxemburgo": "Luxembourg",
+"Dinamarca": "Denmark",
+"Suécia": "Sweden",
+"Noruega": "Norway",
+"Finlândia": "Finland",
+"Polónia": "Poland",
+"Chéquia": "Czechia",
+"Eslováquia": "Slovakia",
+"Hungria": "Hungary",
+"Eslovénia": "Slovenia",
+"Croácia": "Croatia",
+"Roménia": "Romania",
+"Bulgária": "Bulgaria",
+"Grécia": "Greece",
+"Estónia": "Estonia",
+"Letónia": "Latvia",
+"Lituânia": "Lithuania",
+"Irlanda": "Ireland",
+"Este ficheiro não é uma resposta do registo europeu.": "This file is not a reply from the European register.",
+"O registo não devolveu troços para esse país.": "The register returned no sections for that country.",
+"Não consegui falar com o registo europeu. Vê a internet, ou usa o ficheiro, aqui em baixo.": "Could not reach the European register. Check your internet, or use the file below.",
+"estação sem par no registo": "station without a match in the register",
+"estações sem par no registo": "stations without a match in the register",
+"Escreve o nome que têm lá, ou deixa assim: o Marcha reparte pelas distâncias.": "Type the name they have there, or leave it: Marcha splits by distance.",
+"troço com dados": "section with data",
+"troços com dados": "sections with data",
+"Nenhum troço com dados. Confirma o país e os nomes das estações.": "No sections with data. Check the country and the station names.",
+"No registo": "In the register",
+"Rampas": "Gradients",
+"Curvas": "Curves",
+"Velocidades": "Speeds",
+"Curva mais apertada": "Tightest curve",
+"reta": "straight",
+"rampa": "gradient",
+"rampas": "gradients",
+"limites": "limits",
+"curva": "curve",
+"curvas": "curves",
+"A vermelho, a distância do registo não bate certo com a tua: confirma se é a mesma linha.": "In red, the register's distance does not match yours: check that it is the same line.",
+"Este ficheiro não é JSON.": "This file is not JSON.",
+"País": "Country",
+"Vêm do registo europeu da infraestrutura (RINF), que os gestores da rede preenchem. Portugal tem limites, rampas e curvas na maior parte das linhas.": "They come from the European Register of Infrastructure (RINF), filled in by the network managers. Portugal has speed limits, gradients and curves for most lines.",
+"Não mexer nos valores que já escrevi": "Keep the values I already typed",
+"Usar um ficheiro": "Use a file",
+"Abre a página do registo já com a pergunta feita, carrega no botão de descarregar os resultados, escolhe JSON e abre aqui esse ficheiro.": "Open the register page with the query already filled in, press the button to download the results, choose JSON and open that file here.",
+"Abrir o registo": "Open the register",
+"Abrir ficheiro .json": "Open .json file",
+"Dados: ERA, Register of Infrastructure. O raio é o da curva mais apertada de cada troço do registo, por isso os tempos calculados ficam do lado seguro.": "Data: ERA, Register of Infrastructure. The radius is that of the tightest curve in each register section, so calculated times are on the safe side.",
+"Usar no projeto": "Use in the project",
+"Procura primeiro.": "Search first.",
+"Escolhe o que queres trazer.": "Choose what you want to bring in.",
+"troço preenchido": "section filled in",
+"troços preenchidos": "sections filled in",
+"Nada mudou: os troços já tinham valores.": "Nothing changed: the sections already had values.",
+"Agulhas de cada estação no Quadro e horas próprias durante as obras": "Switches of each station on the Board, and separate times during the works",
 "Mostrar a lista": "Show the list",
 "NIMBY Rails…": "NIMBY Rails…",
 "Importar do NIMBY Rails": "Import from NIMBY Rails",
@@ -1753,6 +1942,10 @@ const EN_COM = [
 "It pushes the trains of each stretch together as far as safety allows and measures the time taken. Recommended limit ({}): {}% at peak and {}% over the day. Rules in each country may differ: this shows whether you are on the right track, it is not a certification."
 ],
 [
+"{}, {}. Em mais {}, os comboios ficaram à espera uns dos outros e não contam. Cada minuto de atraso à sorte dá {} min à chegada, somando todos.",
+"{}, {}. In {} more, trains ended up waiting for each other and are not counted. Each minute of random delay causes {} min on arrival, adding up all trains."
+],
+[
 "A ligação tem {} mil letras. Alguns programas cortam endereços tão compridos; para um projeto destes é melhor enviar o ficheiro .fpl.",
 "The link has {} thousand characters. Some programs cut addresses this long; for a project like this it is better to send the .fpl file."
 ],
@@ -1763,6 +1956,14 @@ const EN_COM = [
 [
 "Ficam lá {} composições e há lugar para {}. Põe mais vias, escreve os comprimentos ou manda uma para outra estação.",
 "{} trainsets stay there and there is room for {}. Add tracks, write the lengths or send one to another station."
+],
+[
+"A mostrar «{}». Se mudares horas, mudam só nesta variante. As mudanças na rede valem para a situação normal.",
+"Showing \"{}\". Times you change now apply only to this variant. Changes to the network apply to the normal situation."
+],
+[
+"Agora sai ao minuto {}. Mudar o minuto desloca {} deste serviço e sentido, com todas as chegadas e partidas.",
+"It now leaves at minute {}. Changing the minute shifts {} of this service and direction, with all arrivals and departures."
 ],
 [
 "{} km em {} min, sem passageiros. Chega a {} às {} do dia seguinte, {} h antes de sair. Não cria conflitos.",
@@ -1783,6 +1984,10 @@ const EN_COM = [
 [
 "Contas com forças: {} t, {} kW, {} kN ao arrancar, trava a {} m/s², folga de {}%. Resistência {} daN/t.",
 "Calculated with forces: {} t, {} kW, {} kN when starting, brakes at {} m/s², {}% margin. Resistance {} daN/t."
+],
+[
+"A espera conta com o horário a repetir-se de hora a hora, e com {} min no mínimo para mudar.",
+"The wait assumes the timetable repeats every hour, with at least {} min to change."
 ],
 [
 "O {} chega às {}. O {} sai às {} em vez das {}, {} min depois. Se não esperasse, a seguinte era {}.",
@@ -1813,8 +2018,16 @@ const EN_COM = [
 "Not possible even without margin: the calculated minimum is {} min. Check limits, mass and power."
 ],
 [
+"Com pormenor do registo europeu: {}. Escrever um valor aqui apaga esse pormenor.",
+"With detail from the European register: {}. Typing a value here deletes that detail."
+],
+[
 "A mostrar «{}». As mudanças na rede continuam a valer para a situação normal.",
 "Showing «{}». Changes to the network still apply to the normal situation."
+],
+[
+"O registo europeu não respondeu ({}). Tenta mais tarde, ou usa o ficheiro.",
+"The European register did not reply ({}). Try again later, or use the file."
 ],
 [
 "Há uma versão nova do Marcha, a {}. Está em jojoferr666.github.io/Marcha.",
@@ -1827,6 +2040,10 @@ const EN_COM = [
 [
 "{} já existe: só pode ser a última da lista, para ligar as duas linhas.",
 "{} already exists: it can only be the last one in the list, to join the two lines."
+],
+[
+"{}, {}. Cada minuto de atraso à sorte dá {} min à chegada, somando todos.",
+"{}, {}. Each minute of random delay causes {} min on arrival, adding up all trains."
 ],
 [
 "{}: {} linhas, {} com comboios. Já estão escolhidas as que têm comboios.",
@@ -1969,6 +2186,10 @@ const EN_COM = [
 "{} has {} line. Choose the ones you want, or all of them.{}"
 ],
 [
+"O GitHub não respondeu ({}). Tenta mais tarde.",
+"GitHub did not reply ({}). Try again later."
+],
+[
 "Entre {} e {} faz {} km/h de média e o limite é {}.",
 "Between {} and {} it averages {} km/h and the limit is {}."
 ],
@@ -1979,6 +2200,10 @@ const EN_COM = [
 [
 "Ligado a {}. O Marcha guarda e lê lá sozinho.",
 "Linked to {}. Marcha saves and reads there by itself."
+],
+[
+"São {} MB. Os teus projetos ficam como estão.",
+"It is {} MB. Your projects stay as they are."
 ],
 [
 "{} hora marcada; é calculada pela distância.",
@@ -2049,6 +2274,10 @@ const EN_COM = [
 "{} stands still until the other passes, at {}."
 ],
 [
+"sem mudança de linha para lá chegar de {}",
+"no crossover to get there from {}"
+],
+[
 "Acaba em {} e o dia seguinte começa em {}.",
 "It ends in {} and the next day starts in {}."
 ],
@@ -2065,6 +2294,10 @@ const EN_COM = [
 "{} shift, {} on trains, {} min break"
 ],
 [
+"Mudança entre as vias {} e {}, do lado de {}",
+"Crossover between tracks {} and {}, on the {} side"
+],
+[
 "horas mudadas a partir de {}, até {}{} min",
 "times changed from {}, up to {}{} min"
 ],
@@ -2079,6 +2312,10 @@ const EN_COM = [
 [
 "O {} passa a parar sempre na via {} de {}.",
 "{} now always stops on track {} at {}."
+],
+[
+"sem mudança de linha para sair para {}",
+"no crossover to leave towards {}"
 ],
 [
 "{} noutros percursos ou noutros dias.",
@@ -2129,6 +2366,10 @@ const EN_COM = [
 "1 train, the first arrives at {}. {}"
 ],
 [
+"Há uma versão nova do Marcha: a {}",
+"There is a new version of Marcha: {}"
+],
+[
 "Não há caminho para o comboio {}.",
 "There is no path for train {}."
 ],
@@ -2167,6 +2408,10 @@ const EN_COM = [
 [
 "Carrega para voltar a ligar a {}",
 "Press to link to {} again"
+],
+[
+"{} com dados do registo europeu.",
+"{} with data from the European register."
 ],
 [
 "Entre {} e {} faz {} km/h de média.",
@@ -2221,6 +2466,10 @@ const EN_COM = [
 "Taken: {} min of 120, or {}%."
 ],
 [
+"O {} voltou às horas normais.",
+"{} is back to its normal times."
+],
+[
 "{} está duas vezes na lista.",
 "{} is in the list twice."
 ],
@@ -2251,6 +2500,18 @@ const EN_COM = [
 [
 "Apagar «{}» deste aparelho?",
 "Delete «{}» from this device?"
+],
+[
+"Tens a última versão, a {}.",
+"You have the latest version, {}."
+],
+[
+"Escreve um número de {} a {}.",
+"Type a number from {} to {}."
+],
+[
+"chegam a horas (até {} min)",
+"arrive on time (up to {} min)"
 ],
 [
 "{} comboios sem rotação ao {}",
@@ -2359,6 +2620,10 @@ const EN_COM = [
 [
 "sai {} min mais cedo, às {}",
 "leaves {} min earlier, at {}"
+],
+[
+"Não se chega à via {} de {}",
+"Track {} at {} cannot be reached"
 ],
 [
 "{} comboio sem rotação à {}",
@@ -2613,6 +2878,10 @@ const EN_COM = [
 "I cannot read {}: {}"
 ],
 [
+"Das {} às {} h (vazio)",
+"From {} to {} h (empty)"
+],
+[
 "{} estações não têm",
 "{} stations have no"
 ],
@@ -2731,6 +3000,10 @@ const EN_COM = [
 [
 "espera mais {} em {}",
 "waits {} more at {}"
+],
+[
+"A descarregar… {}%",
+"Downloading… {}%"
 ],
 [
 "{} salta estações",
@@ -2909,6 +3182,10 @@ const EN_COM = [
 "{} is responding again."
 ],
 [
+"{}: partida de {}",
+"{}: departure from {}"
+],
+[
 "antes de {} ({})",
 "before {} ({})"
 ],
@@ -2981,6 +3258,10 @@ const EN_COM = [
 "{} has {} lines"
 ],
 [
+"{}, ao minuto {}",
+"{}, at minute {}"
+],
+[
 "chamava-se {}",
 "was called {}"
 ],
@@ -3045,6 +3326,10 @@ const EN_COM = [
 "{} has {} line"
 ],
 [
+"Do lado de {}",
+"On the {} side"
+],
+[
 "Partidas, {}.",
 "Departures, {}."
 ],
@@ -3091,6 +3376,14 @@ const EN_COM = [
 [
 "{} em {}, via {}",
 "{} at {}, track {}"
+],
+[
+"Passo {} de {}",
+"Step {} of {}"
+],
+[
+"Das {} às {} h",
+"From {} to {} h"
 ],
 [
 "Chegada a {}",
@@ -3161,6 +3454,10 @@ const EN_COM = [
 "at {}, track {}"
 ],
 [
+"{} dos dias",
+"{} of days"
+],
+[
 "Veículo {}",
 "Vehicle {}"
 ],
@@ -3219,6 +3516,10 @@ const EN_COM = [
 [
 "{} comboio",
 "{} train"
+],
+[
+"{} a {} km/h",
+"{} to {} km/h"
 ],
 [
 "{} e mais {}",
@@ -3301,6 +3602,10 @@ const EN_COM = [
 ", track {}"
 ],
 [
+"Até {}: {}",
+"To {}: {}"
+],
+[
 "sobe {}‰",
 "climbs {}‰"
 ],
@@ -3327,6 +3632,14 @@ const EN_COM = [
 [
 "Só a {}",
 "Only on {}"
+],
+[
+"{} em {}.",
+"{} out of {}."
+],
+[
+"{} a {} ‰",
+"{} to {} ‰"
 ],
 [
 "{}: {} e {}",
@@ -3363,6 +3676,10 @@ const EN_COM = [
 [
 "às {}",
 "at {}"
+],
+[
+"Em {}",
+"At {}"
 ],
 [
 "{} e {}",

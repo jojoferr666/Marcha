@@ -1,6 +1,6 @@
 // Marcha para computador: a página do editor numa janela própria, a abrir e guardar ficheiros .fpl do disco.
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell } = require('electron');
-const { readdir, readFile, rename, stat, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url');
+const { mkdtemp, readdir, readFile, rename, stat, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url'), { createHash } = require('node:crypto'), { spawn } = require('node:child_process');
 
 const DOCS = path.join(__dirname, '../docs'), FILTRO = [{ name: 'Projetos de horários (.fpl)', extensions: ['fpl'] }, { name: 'Todos os ficheiros', extensions: ['*'] }];
 let menuP = null, htmlPdf = ''; // menu mandado pela página; documento a passar para PDF
@@ -47,6 +47,19 @@ ipcMain.handle('pdf', async (_, o) => {
   htmlPdf = String(o.html); const j = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
   try { await j.loadURL('marcha://app/_pdf.html'); await writeFile(r.filePath, await j.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true })); return r.filePath; } finally { j.destroy(); htmlPdf = ''; }
 });
+// versão nova: descarrega o instalador das versões do projeto no GitHub, confirma que chegou inteiro e corre-o depois de fechar
+const INSTALADOR = /^https:\/\/github\.com\/jojoferr666\/Marcha\/releases\/download\/v[\w.-]+\/[\w.-]+\.exe$/; let aInstalar = null;
+ipcMain.handle('atualiza', async (_, o) => {
+  if (process.platform !== 'win32') return { erro: 'Só dá para instalar a partir daqui no Windows.' }; if (!INSTALADOR.test(o.url) || !/^[0-9a-f]{64}$/.test(o.sha)) return { erro: 'O endereço da versão nova não é o do Marcha.' };
+  try {
+    const r = await net.fetch(o.url); if (!r.ok) return { erro: `O GitHub não deu o ficheiro (${r.status}).` }; const total = +r.headers.get('content-length') || 0, partes = [], h = createHash('sha256'); let n = 0, dito = 0;
+    for await (const p of r.body) { partes.push(p); h.update(p); n += p.length; const x = total ? Math.floor(n / total * 100) : 0; if (x > dito) janela?.webContents.send('atualiza', 'baixa', dito = x); }
+    if (h.digest('hex') !== o.sha) return { erro: 'O ficheiro chegou estragado. Tenta outra vez.' };
+    const f = path.join(await mkdtemp(path.join(app.getPath('temp'), 'marcha-')), 'Marcha-instalador.exe'); await writeFile(f, Buffer.concat(partes)); janela?.webContents.send('atualiza', 'instala'); aInstalar = f; app.quit(); return { ok: true };
+  } catch (e) { return { erro: `Não consegui descarregar. ${e.message}` }; }
+});
+// se a pessoa cancelar o fecho, a instalação fica para quando fechar
+app.on('will-quit', () => { if (aInstalar) spawn(aInstalar, ['--updated', '/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref(); });
 ipcMain.on('doc', (_, p) => { if (/^(en\/)?[a-z]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
 ipcMain.on('menu', (_, m) => { menuP = m; Menu.setApplicationMenu(menu()); });
 ipcMain.on('estado', (_, e) => { sujo = !!e.porGuardar; nome = String(e.nome); janela?.setDocumentEdited(sujo); if (podeFechar && !sujo) janela.close(); });

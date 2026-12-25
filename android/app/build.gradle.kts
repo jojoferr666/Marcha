@@ -13,9 +13,21 @@ android {
         applicationId = "pt.marcha.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4 // sobe um número em cada versão que partilhares
-        versionName = "3.0.0"
+        versionCode = 5 // sobe um número em cada versão que partilhares
+        versionName = "3.1.0"
     }
+    // Assinar sem o Android Studio (no GitHub, por exemplo): a chave e as palavras-passe vêm do ambiente, nunca deste ficheiro
+    val chave = System.getenv("MARCHA_CHAVE")
+    if (chave != null) {
+        signingConfigs.create("lancar") {
+            storeFile = file(chave)
+            storePassword = System.getenv("MARCHA_CHAVE_SENHA")
+            keyAlias = System.getenv("MARCHA_CHAVE_NOME")
+            keyPassword = System.getenv("MARCHA_CHAVE_NOME_SENHA")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("lancar")
+    }
+
     // o editor, os exemplos e a documentação são os mesmos do site
     sourceSets["main"].assets.srcDirs("../../docs")
 
