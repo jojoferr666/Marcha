@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Foz" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="100;300">
+
+<track name="1" marcha-comp="120" marcha-plat="Plataforma 1"/>
+<track name="2" marcha-comp="120"/>
+</sta>
+<sta name="Areal" fpl-id="2" fpl-rt="0" km="0:6" fpl-pos="268;323"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Ponte Velha" fpl-id="3" fpl-rt="0" km="0:13" fpl-pos="464;344">
+
+
+
+<track name="1" marcha-comp="160" marcha-plat="Plataforma 1"/>
+<track name="2" marcha-comp="160" marcha-plat="Plataforma 2"/>
+<track name="3" marcha-comp="90" marcha-plat="Plataforma 3" marcha-topo="1"/>
+<track name="4" marcha-comp="220"/>
+</sta>
+<sta name="Quintãs" fpl-id="4" fpl-rt="0" km="0:21" fpl-pos="688;340"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Serração" fpl-id="5" fpl-rt="0" km="0:30" fpl-pos="940;315">
+
+<track name="1" marcha-comp="100" marcha-plat="Plataforma 1"/>
+<track name="2" marcha-comp="100"/>
+</sta>
+</stations>
+<trains>
+<tr name="801" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="1" cl="#0B62AE"><t fpl-id="3" a="" d="06:05" at="1" dt="1"/>
+<t fpl-id="2" a="06:12" d="06:13"/>
+<t fpl-id="1" a="06:19" d=""/>
+</tr>
+<tr name="802" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2" cl="#0B62AE"><t fpl-id="1" a="" d="07:00"/>
+<t fpl-id="2" a="07:06" d="07:07"/>
+<t fpl-id="3" a="07:14" d="07:15"/>
+<t fpl-id="4" a="07:22:30" d="07:23:30"/>
+<t fpl-id="5" a="07:32" d=""/>
+</tr>
+<tr name="805" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="3" cl="#0B62AE"><t fpl-id="5" a="" d="12:40"/>
+<t fpl-id="4" a="12:48:30" d="12:49:30"/>
+<t fpl-id="3" a="12:57" d="12:58"/>
+<t fpl-id="2" a="13:05" d="13:06"/>
+<t fpl-id="1" a="13:12" d=""/>
+</tr>
+<tr name="808" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="4" cl="#0B62AE"><t fpl-id="1" a="" d="20:30"/>
+<t fpl-id="2" a="20:36" d="20:37"/>
+<t fpl-id="3" a="20:44" d="" at="1" dt="1"/>
+</tr>
+<tr name="811" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5" cl="#0B62AE"><t fpl-id="3" a="" d="06:40" at="1" dt="1"/>
+<t fpl-id="4" a="06:47:30" d="06:48:30"/>
+<t fpl-id="5" a="06:57" d=""/>
+</tr>
+<tr name="812" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="6" cl="#0B62AE"><t fpl-id="5" a="" d="09:10"/>
+<t fpl-id="4" a="09:18:30" d="09:19:30"/>
+<t fpl-id="3" a="09:27" d=""/>
+</tr>
+<tr name="815" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="7" cl="#0B62AE"><t fpl-id="3" a="" d="17:20"/>
+<t fpl-id="4" a="17:27:30" d="17:28:30"/>
+<t fpl-id="5" a="17:37" d=""/>
+</tr>
+<tr name="816" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="8" cl="#0B62AE"><t fpl-id="5" a="" d="21:15"/>
+<t fpl-id="4" a="21:23:30" d="21:24:30"/>
+<t fpl-id="3" a="21:32" d="" at="1" dt="1"/>
+</tr>
+<tr name="821" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="9" cl="#0B62AE"><t fpl-id="1" a="" d="08:15"/>
+<t fpl-id="2" a="08:21" d="08:22"/>
+<t fpl-id="3" a="08:29" d=""/>
+</tr>
+<tr name="822" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="10" cl="#0B62AE"><t fpl-id="3" a="" d="13:30"/>
+<t fpl-id="4" a="13:37:30" d="13:38:30"/>
+<t fpl-id="5" a="13:47" d=""/>
+</tr>
+<tr name="825" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="11" cl="#0B62AE"><t fpl-id="5" a="" d="18:40"/>
+<t fpl-id="4" a="18:48:30" d="18:49:30"/>
+<t fpl-id="3" a="18:57" d="18:58"/>
+<t fpl-id="2" a="19:05" d=""/>
+</tr>
+<tr name="826" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="12" cl="#0B62AE"><t fpl-id="2" a="" d="20:05"/>
+<t fpl-id="3" a="20:12" d="20:13"/>
+<t fpl-id="4" a="20:20:30" d="20:21:30"/>
+<t fpl-id="5" a="20:30" d=""/>
+</tr>
+</trains>
+
+
+
+
+
+<transitions><tra first="1" next="2" d="1111111"/>
+<tra first="2" next="3" d="1111111"/>
+<tra first="3" next="4" d="1111111"/>
+<tra first="5" next="6" d="1111111"/>
+<tra first="6" next="7" d="1111111"/>
+<tra first="7" next="8" d="1111111"/>
+<tra first="9" next="10" d="1111111"/>
+<tra first="10" next="11" d="1111111"/>
+<tra first="11" next="12" d="1111111"/>
+</transitions>
+<vehicles><veh id="1" name="UDD 451"><as zid="1" d="1111111"/>
+</veh>
+<veh id="2" name="UDD 451"><as zid="5" d="1111111"/>
+</veh>
+<veh id="3" name="UDD 453"><as zid="9" d="1111111"/>
+</veh>
+</vehicles>
+<marcha v="2" dados="{&quot;veics&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;tipo&quot;:&quot;auto&quot;,&quot;serie&quot;:&quot;UDD&quot;,&quot;num&quot;:&quot;451&quot;,&quot;tracao&quot;:&quot;Diesel&quot;,&quot;pot&quot;:530,&quot;massa&quot;:72,&quot;freno&quot;:85,&quot;caixas&quot;:2,&quot;acopla&quot;:2,&quot;sent&quot;:140,&quot;vmax&quot;:120,&quot;comp&quot;:60},{&quot;id&quot;:&quot;2&quot;,&quot;tipo&quot;:&quot;auto&quot;,&quot;serie&quot;:&quot;UDD&quot;,&quot;num&quot;:&quot;452&quot;,&quot;tracao&quot;:&quot;Diesel&quot;,&quot;pot&quot;:530,&quot;massa&quot;:72,&quot;freno&quot;:85,&quot;caixas&quot;:2,&quot;acopla&quot;:2,&quot;sent&quot;:140,&quot;vmax&quot;:120,&quot;comp&quot;:60},{&quot;id&quot;:&quot;3&quot;,&quot;tipo&quot;:&quot;auto&quot;,&quot;serie&quot;:&quot;UDD&quot;,&quot;num&quot;:&quot;453&quot;,&quot;tracao&quot;:&quot;Diesel&quot;,&quot;pot&quot;:530,&quot;massa&quot;:72,&quot;freno&quot;:85,&quot;caixas&quot;:2,&quot;acopla&quot;:2,&quot;sent&quot;:140,&quot;vmax&quot;:120,&quot;comp&quot;:60}],&quot;comps&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;UDD 451&quot;,&quot;veics&quot;:[&quot;1&quot;],&quot;pontas&quot;:true,&quot;cor&quot;:&quot;#0B62AE&quot;},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;UDD 452&quot;,&quot;veics&quot;:[&quot;2&quot;],&quot;pontas&quot;:true,&quot;cor&quot;:&quot;#D9660A&quot;},{&quot;id&quot;:&quot;3&quot;,&quot;nome&quot;:&quot;UDD 453&quot;,&quot;veics&quot;:[&quot;3&quot;],&quot;pontas&quot;:true,&quot;cor&quot;:&quot;#12703D&quot;}],&quot;rots&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Volta A&quot;,&quot;comp&quot;:&quot;1&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;1&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;2&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;3&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;4&quot;,&quot;d&quot;:&quot;1111111&quot;}]},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Volta B&quot;,&quot;comp&quot;:&quot;2&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;5&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;6&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;7&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;8&quot;,&quot;d&quot;:&quot;1111111&quot;}]},{&quot;id&quot;:&quot;3&quot;,&quot;nome&quot;:&quot;Volta C&quot;,&quot;comp&quot;:&quot;3&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;9&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;10&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;11&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;12&quot;,&quot;d&quot;:&quot;1111111&quot;}]}],&quot;escala&quot;:{&quot;n&quot;:7,&quot;comps&quot;:{&quot;1&quot;:[&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;2&quot;,&quot;1&quot;],&quot;2&quot;:[&quot;2&quot;,&quot;2&quot;,&quot;2&quot;,&quot;2&quot;,&quot;2&quot;,&quot;1&quot;,&quot;2&quot;],&quot;3&quot;:[&quot;3&quot;,&quot;3&quot;,&quot;3&quot;,&quot;3&quot;,&quot;3&quot;,&quot;3&quot;,&quot;3&quot;]}}}"/>
+</jTrainGraph_timetable>

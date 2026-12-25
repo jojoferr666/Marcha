@@ -45,14 +45,14 @@ class Projeto {
     const { raiz } = this, seccao = n => [...raiz.children].find(c => c.nodeName === n);
     const linear = this.linear = +raiz.getAttribute('version') < 100, xm = this.xM = seccao('marcha') ?? null;
     try { this.m = xm ? JSON.parse(xm.getAttribute('dados') || '{}') : {}; } catch { this.m = {}; } if (!this.m || typeof this.m !== 'object' || Array.isArray(this.m)) this.m = {};
-    this.mTexto = JSON.stringify(this.m); this.def = { ...DEF, ...this.m.def, regras: { ...DEF.regras, ...this.m.def?.regras }, graf: { ...DEF.graf, ...this.m.def?.graf }, doc: { ...DEF.doc, ...this.m.def?.doc } };
+    this.mTexto = JSON.stringify(this.m); this.def = { ...DEF, ...this.m.def, regras: { ...DEF.regras, ...this.m.def?.regras }, graf: { ...DEF.graf, ...this.m.def?.graf }, cap: { ...DEF.cap, ...this.m.def?.cap }, doc: { ...DEF.doc, ...this.m.def?.doc } };
     this.xEstacoes = seccao('stations') ?? raiz.appendChild(raiz.ownerDocument.createElement('stations'));
     this.xComboios = seccao('trains') ?? raiz.appendChild(raiz.ownerDocument.createElement('trains'));
     const estacoes = this.estacoes = [...this.xEstacoes.children].filter(x => x.nodeName === 'sta').map((x, i) => {
       const a = n => x.getAttribute(n), linhas = linear ? ['0'] : [...new Set((a('fpl-rt') ?? '').split(',').filter(Boolean))];
       const km = linear ? { 0: parseFloat(a('kml') ?? a('km') ?? '0') } : Object.fromEntries((a('km') ?? '').split(';').filter(Boolean).map(p => p.split(':')).map(([l, v]) => [l, parseFloat(v)]));
       const pos = (a('fpl-pos') ?? '').split(';').map(Number), temPos = !!a('fpl-pos') && pos.length === 2 && pos.every(isFinite);
-      const tr = [...x.children].filter(t => t.nodeName === 'track').map(t => ({ x: t, nome: t.getAttribute('name') ?? '', comp: +t.getAttribute('marcha-comp') || null }));
+      const tr = [...x.children].filter(t => t.nodeName === 'track').map(t => ({ x: t, nome: t.getAttribute('name') ?? '', comp: +t.getAttribute('marcha-comp') || null, plat: t.getAttribute('marcha-plat') ?? '', sent: +t.getAttribute('marcha-sent') || 0, topo: t.getAttribute('marcha-topo') === '1' })); // sent: 1 só ida, -1 só volta, 0 os dois; topo: via sem saída
       return { x, i, id: linear ? String(i) : a('fpl-id'), nome: a('name') ?? '', linhas, km, pos: temPos ? pos : [0, 0], vias: tr.length || null, tr, cod: a('fpl-cd') ?? '', tipo: a('fpl-tp') ?? '', nota: a('marcha-nota') ?? '', lado: a('marcha-lado') ?? '', facultativa: a('fpl-rq') === '1' || a('fpl-rq') === 'true', estilo: leEstilo(x) };
     });
     const mal = estacoes.find(e => !e.linhas.length || e.linhas.some(l => isNaN(e.km[l])));
@@ -66,8 +66,8 @@ class Projeto {
     this.trocos = new Map();
     for (const l of this.linhas) l.est.forEach((e, i) => {
       const f = l.est[i + 1]; if (!f) return;
-      const n = k => { const v = this.valor(e, k, l.id); return v === null || v === '' || isNaN(v) ? null : +v; }, vias = n('tr'), ob = this.obra(e, f);
-      const t = { l, i, km: f.km[l.id] - e.km[l.id], vias: ob.vias ?? (vias > 0 ? vias : 1), viasNormais: vias > 0 ? vias : 1, vmax: Math.min(ob.vmax ?? Infinity, n('fpl-vmax') ?? Infinity), rampa: n('marcha-rampa') ?? 0, sec: n('marcha-sec') ?? 0, cat: n('marcha-cat') !== 0, nota: this.m.notas?.[l.id + ':' + e.id] ?? '' };
+      const n = k => { const v = this.valor(e, k, l.id); return v === null || v === '' || isNaN(v) ? null : +v; }, vias = n('tr'), ob = this.obra(e, f), vt = this.m.vtr?.[`${e.id}|${f.id}`] ?? null, ab = vt?.filter(v => v.s !== 9);
+      const t = { l, i, km: f.km[l.id] - e.km[l.id], vias: ob.vias ?? ab?.length ?? (vias > 0 ? vias : 1), viasNormais: vias > 0 ? vias : 1, vmax: Math.min(ob.vmax ?? Infinity, n('fpl-vmax') ?? Infinity), rampa: n('marcha-rampa') ?? 0, sec: n('marcha-sec') ?? 0, cat: n('marcha-cat') !== 0, raio: n('marcha-raio') ?? 0, ...(vt && ob.vias === undefined ? { vt, ida: ab.filter(v => v.s >= 0).length, volta: ab.filter(v => v.s <= 0).length } : {}), nota: this.m.notas?.[l.id + ':' + e.id] ?? '' };
       this.trocos.set(`${e.id}|${f.id}`, { ...t, sentido: 1 }); this.trocos.set(`${f.id}|${e.id}`, { ...t, sentido: -1 });
     });
     for (const e of estacoes) e.viz = [];
@@ -77,7 +77,7 @@ class Projeto {
     const virtuais = linear ? [] : (raiz.getAttribute('fpl-vroutes') ?? '').split(';').map(v => v.split(',').map(id => porId.get(id))).filter(v => v.length > 1 && v.every(Boolean));
     const nomesV = this.m.percursos ?? []; this.percursos = [...this.linhas.map(l => ({ chave: 'l' + l.id, est: l.est })), ...virtuais.map((v, i) => ({ chave: 'v' + i, est: this.caminho(v), dado: nomesV[i] })).filter(p => p.est)].filter(p => p.est.length > 1);
     for (const p of this.percursos) { p.nome = p.dado || (p.chave[0] === 'l' && this.m.linhas?.[p.chave.slice(1)]) || `${p.est[0].nome} – ${p.est.at(-1).nome}`; p.km = [0]; p.est.slice(1).forEach((e, i) => p.km.push(p.km[i] + this.dist(p.est[i], e))); p.pos = new Map(p.est.map((e, i) => [e.id, i])); }
-    this.conf = this.verif = this.aspetos = this.rotsFpl = null;
+    this.conf = this.verif = this.aspetos = this.rotsFpl = this.memoC = this.porCom = null;
   }
 
   // o que uma variante em vigor muda num troço: vias abertas (0 = fechado) e velocidade máxima
@@ -97,7 +97,7 @@ class Projeto {
       for (let j = q + 1; j < k; j++) if (par[q].t1 !== null) par[j].t0 = par[j].t1 = par[q].t1 + (par[k].t0 - par[q].t1) * (par[j].s - par[q].s) / (par[k].s - par[q].s || 1);
       q = k;
     }
-    return { x, i, id: a('id'), nome: a('name'), dias: /^[01]{7}$/.test(a('d')) ? a('d') : '1111111', cor: leCor(a('cl')), nota: a('cm'), par: par.filter(p => p.t0 !== null), serv: a('marcha-serv') || null, mao: a('marcha-mao') === '1', datas: leDatas(a('marcha-datas')), tfz: a('fpl-tfz'), carga: a('fpl-last'), freno: a('fpl-mbr'), estilo: leEstilo(x), suprimido: !!(this.variante && this.m.variantes?.find(o => o.id === this.variante)?.supr?.includes(a('id'))) };
+    return { x, i, id: a('id'), nome: a('name'), dias: /^[01]{7}$/.test(a('d')) ? a('d') : '1111111', cor: leCor(a('cl')), nota: a('cm'), par: par.filter(p => p.t0 !== null), serv: a('marcha-serv') || null, mao: a('marcha-mao') === '1', vazio: a('marcha-vazio') === '1', datas: leDatas(a('marcha-datas')), tfz: a('fpl-tfz'), carga: a('fpl-last'), freno: a('fpl-mbr'), estilo: leEstilo(x), suprimido: !!(this.variante && this.m.variantes?.find(o => o.id === this.variante)?.supr?.includes(a('id'))) };
   }
 
   dist(a, b) { return this.trocos.get(`${a.id}|${b.id}`)?.km ?? 1; }
@@ -128,7 +128,7 @@ class Projeto {
     if (!this.xM) this.xM = this.novo('marcha', this.raiz, { v: '2' }); this.xM.setAttribute('dados', t);
   }
   poeM(chave, v, nome) { this.edita(() => { if (v === undefined || v === null) delete this.m[chave]; else this.m[chave] = v; }, nome); }
-  poeDef(d, nome = 'Definições do projeto') { this.edita(() => { const a = this.m.def ?? {}; this.m.def = { ...a, ...d }; for (const k of ['regras', 'graf', 'doc']) if (d[k]) this.m.def[k] = { ...a[k], ...d[k] }; }, nome); }
+  poeDef(d, nome = 'Definições do projeto') { this.edita(() => { const a = this.m.def ?? {}; this.m.def = { ...a, ...d }; for (const k of ['regras', 'graf', 'doc', 'cap']) if (d[k]) this.m.def[k] = { ...a[k], ...d[k] }; }, nome); }
   novoId(lista) { return String((lista ?? []).reduce((m, o) => Math.max(m, +o.id || 0), 0) + 1); }
   poeAtr(x, d) { for (const [k, v] of Object.entries(d)) if (v === null || v === undefined || v === '') x.removeAttribute(k); else x.setAttribute(k, v); }
   volta(de, para) { if (!de.length) return false; para.push(this.texto); const t = de.pop(); if (de === this.desfaz) (this.passosR ??= []).push(this.passos.pop()); else this.passos.push(this.passosR?.pop() ?? { t: Date.now(), nome: 'Alteração' }); this.abre(t); this.porGuardar = true; return true; }
@@ -143,8 +143,13 @@ class Projeto {
   tipoDeDia(data) { const f = this.m.cal?.feriados?.find(f => f.data === data); return f ? f.como : (new Date(data + 'T12:00').getDay() + 6) % 7; }
   comuns(a, b) { // andam alguma vez no mesmo dia?
     if (a.suprimido || b.suprimido) return false; if (!a.datas && !b.datas) { for (let i = 0; i < 7; i++) if (a.dias[i] === '1' && b.dias[i] === '1') return true; return false; }
+    const m = this.memoC ??= new Map(), ka = a.chD ??= a.dias + JSON.stringify(a.datas), kb = b.chD ??= b.dias + JSON.stringify(b.datas), ch = ka < kb ? ka + kb : kb + ka; let v = m.get(ch); if (v === undefined) m.set(ch, v = this.comunsD(a, b)); return v;
+  }
+  comunsD(a, b) { 
     const e = [a.datas, b.datas].flatMap(d => d?.mais ?? []); if (e.some(d => this.anda(a, d) && this.anda(b, d))) return true;
     if (a.datas && b.datas && ((a.datas.ate && b.datas.de && a.datas.ate < b.datas.de) || (b.datas.ate && a.datas.de && b.datas.ate < a.datas.de))) return false;
+    const de = [a.datas?.de, b.datas?.de].filter(Boolean).sort().at(-1), ate = [a.datas?.ate, b.datas?.ate].filter(Boolean).sort()[0]; // num período curto vê-se dia a dia
+    if (de && ate) { const d0 = Date.parse(de + 'T12:00Z'), n = (Date.parse(ate + 'T12:00Z') - d0) / 864e5; if (n < 0) return false; if (n <= 31) { for (let i = 0; i <= n; i++) { const d = new Date(d0 + i * 864e5).toISOString().slice(0, 10); if (this.anda(a, d) && this.anda(b, d)) return true; } return false; } }
     for (let i = 0; i < 7; i++) if (a.dias[i] === '1' && b.dias[i] === '1') return true; return false;
   }
 
@@ -187,9 +192,10 @@ class Projeto {
 
   // acrescenta estações umas a seguir às outras. `itens`: [{ nome, km, vias }], com km contados desde a anterior.
   // De um fim de linha, a linha continua; de outra estação, nasce uma linha nova. O nome de uma estação que já existe liga-se a ela.
-  acrescenta(origem, itens) {
+  // `solta`: começa outra linha que não toca nas que já existem.
+  acrescenta(origem, itens, solta = false) {
     itens = itens.map(i => ({ ...i, nome: i.nome.trim() })).filter(i => i.nome); if (!itens.length) throw Error('Escreve o nome da estação.');
-    if (!origem && this.estacoes.length) throw Error('Escolhe a estação de onde a linha continua.');
+    if (!origem && this.estacoes.length && !(solta && !this.linear)) throw Error('Escolhe a estação de onde a linha continua.');
     itens.forEach((it, i) => { if ((origem || i) && !(it.km > 0)) throw Error(`Falta a distância até ${it.nome}, em km.`); });
     const existe = nome => this.estacoes.find(e => e.nome.localeCompare(nome, 'pt', { sensitivity: 'base' }) === 0), destino = existe(itens.at(-1).nome);
     // se fechar um círculo sobre a própria linha, o troço que falta é uma linha nova
@@ -261,17 +267,18 @@ class Projeto {
     this.edita(() => {
       const fica = new Set(lista.map(v => v.antigo).filter(Boolean)); for (const t of e.tr) if (!fica.has(t.nome)) this.trocaVia(e, t.nome, '');
       for (const v of lista) if (v.antigo && v.antigo !== v.nome) this.trocaVia(e, v.antigo, '\u0001' + v.nome); for (const v of lista) this.trocaVia(e, '\u0001' + v.nome, v.nome); // em dois passos, para se poder trocar duas vias uma pela outra
-      e.tr.forEach(t => t.x.remove()); const antes = e.x.firstElementChild; for (const v of lista) this.novo('track', e.x, { name: v.nome, ...(v.comp > 0 ? { 'marcha-comp': String(v.comp) } : {}) }, antes);
+      e.tr.forEach(t => t.x.remove()); const antes = e.x.firstElementChild; for (const v of lista) this.novo('track', e.x, { name: v.nome, ...(v.comp > 0 ? { 'marcha-comp': String(v.comp) } : {}), ...(v.plat?.trim() ? { 'marcha-plat': v.plat.trim() } : {}), ...(v.sent ? { 'marcha-sent': String(v.sent) } : {}), ...(v.topo ? { 'marcha-topo': '1' } : {}) }, antes);
     }, 'Mudar vias');
   }
   trocaVia(e, de, para) {
     for (const c of this.comboios) for (const p of c.par) if (p.e === e) { if (p.x.getAttribute('at') === de) this.poeAtr(p.x, { at: para }); if (p.x.getAttribute('dt') === de) this.poeAtr(p.x, { dt: para }); for (const o of [...p.x.children]) for (const k of ['so', 'ta']) if (o.getAttribute(k) === de) { if (para) o.setAttribute(k, para); else o.remove(); } }
     for (const k of ['dTi', 'dTa']) for (const l of e.linhas) if (this.valor(e, k, l) === de) this.poeValor(e, k, l, para || null);
+    for (const [k, v] of Object.entries(this.m.pref ?? {})) if (v === de && k.split('|')[1] === e.id) { if (para) this.m.pref[k] = para; else delete this.m.pref[k]; } for (const d of this.m.desv ?? []) if (d.est === e.id && d.via === de) d.via = para; if (this.m.desv) this.m.desv = this.m.desv.filter(d => d.via);
   }
   poeViaHabitual(e, linha, sentido, via) { this.edita(() => this.poeValor(e, sentido > 0 ? 'dTi' : 'dTa', linha, via || null), 'Via habitual'); }
-  // via onde o comboio pára: a que se escolheu, senão a habitual nesse sentido, senão nenhuma
+  // via onde o comboio pára: a que se escolheu no comboio, senão a do serviço nesta estação e sentido, senão a habitual da linha, senão nenhuma
   via(c, k, campo = 'a') {
-    const p = c.par[k], v = campo === 'a' ? p.va || p.vd : p.vd || p.va; if (v) return v; const q = c.par[k + 1] ?? null, o = q ?? c.par[k - 1]; if (!o) return ''; const t = this.trocos.get(q ? `${p.e.id}|${q.e.id}` : `${o.e.id}|${p.e.id}`); return t ? this.valor(p.e, t.sentido > 0 ? 'dTi' : 'dTa', t.l.id) ?? '' : '';
+    const p = c.par[k], v = campo === 'a' ? p.va || p.vd : p.vd || p.va; if (v) return v; const q = c.par[k + 1] ?? null, o = q ?? c.par[k - 1]; if (!o) return ''; const t = this.trocos.get(q ? `${p.e.id}|${q.e.id}` : `${o.e.id}|${p.e.id}`); return t ? (c.serv && this.m.pref?.[`${c.serv}|${p.e.id}|${t.sentido}`]) || (this.valor(p.e, t.sentido > 0 ? 'dTi' : 'dTa', t.l.id) ?? '') : '';
   }
   poeVia(c, k, d) { this.edita(() => { const p = c.par[k]; for (const v of Object.values(d)) if (v && !p.e.tr.some(t => t.nome === v)) throw Error(`${p.e.nome} não tem a via ${v}.`); this.poeAtr(p.x, { ...('va' in d ? { at: d.va } : {}), ...('vd' in d ? { dt: d.vd } : {}) }); }, 'Via do comboio'); }
   poeParagem(c, k, { fac, marca, manobras }) {
@@ -285,11 +292,11 @@ class Projeto {
     this.edita(() => this.poeKm(e, linha, km), 'Mudar quilómetro');
   }
   mudaPosicao(e, x, y) { this.edita(() => e.x.setAttribute('fpl-pos', `${Math.round(x)};${Math.round(y)}`), 'Mover estação'); }
-  mudaTroco(linha, i, vias) { const { est } = this.linhas.find(l => l.id === linha); this.edita(() => est.slice(0, -1).forEach((e, k) => { if (i === null || k === i) this.poeValor(e, 'tr', linha, vias === 1 ? null : String(vias)); }), 'Mudar vias do troço'); }
+  mudaTroco(linha, i, vias) { const { est } = this.linhas.find(l => l.id === linha); this.edita(() => est.slice(0, -1).forEach((e, k) => { if (i === null || k === i) { this.poeValor(e, 'tr', linha, vias === 1 ? null : String(vias)); if (this.m.vtr) delete this.m.vtr[`${e.id}|${est[k + 1].id}`]; } }), 'Mudar vias do troço'); }
 
   // vmax, rampa, cantões e catenária de um troço, ou da linha toda com i = null
   mudaDadosTroco(linha, i, d) {
-    const NOMES = { vmax: 'fpl-vmax', rampa: 'marcha-rampa', sec: 'marcha-sec', cat: 'marcha-cat' }, { est } = this.linhas.find(l => l.id === linha);
+    const NOMES = { vmax: 'fpl-vmax', rampa: 'marcha-rampa', sec: 'marcha-sec', cat: 'marcha-cat', raio: 'marcha-raio' }, { est } = this.linhas.find(l => l.id === linha);
     this.edita(() => est.slice(0, -1).forEach((e, k) => { if (i === null || k === i) for (const [n, v] of Object.entries(d)) this.poeValor(e, NOMES[n], linha, v === null || v === '' || (n === 'cat' && v) ? null : String(n === 'cat' ? 0 : v)); }), 'Dados do troço');
   }
   notaTroco(linha, i, nota) { this.edita(() => { const e = this.linhas.find(l => l.id === linha).est[i], n = this.m.notas ??= {}; if (nota.trim()) n[`${linha}:${e.id}`] = nota.trim(); else delete n[`${linha}:${e.id}`]; }, 'Nota'); }
@@ -298,7 +305,7 @@ class Projeto {
   separaLinha(e, linha) {
     if (this.linear) throw Error('Um ficheiro de uma só linha não se pode separar.'); const l = this.linhas.find(o => o.id === linha), i = l.est.indexOf(e); if (i < 1 || i === l.est.length - 1) throw Error('Escolhe uma estação a meio da linha.');
     const nova = String(this.linhas.reduce((m, o) => Math.max(m, +o.id + 1), 0)), k0 = e.km[linha];
-    this.edita(() => l.est.slice(i).forEach((o, j) => { for (const n of ['tr', 'fpl-vmax', 'marcha-rampa', 'marcha-sec', 'marcha-cat', 'dTi', 'dTa']) { const v = this.valor(o, n, linha); if (v !== null) { this.poeValor(o, n, nova, v); if (j || !['dTi', 'dTa'].includes(n)) this.poeValor(o, n, linha, null); } } const km = o.km[linha] - k0; if (j) { this.poeLinhas(o, o.linhas.map(x => x === linha ? nova : x)); this.poeValor(o, 'km', linha, null); } else this.poeLinhas(o, [...o.linhas, nova]); this.poeKm(o, nova, km); }), 'Separar linha');
+    this.edita(() => l.est.slice(i).forEach((o, j) => { for (const n of ['tr', 'fpl-vmax', 'marcha-rampa', 'marcha-sec', 'marcha-cat', 'marcha-raio', 'dTi', 'dTa']) { const v = this.valor(o, n, linha); if (v !== null) { this.poeValor(o, n, nova, v); if (j || !['dTi', 'dTa'].includes(n)) this.poeValor(o, n, linha, null); } } const km = o.km[linha] - k0; if (j) { this.poeLinhas(o, o.linhas.map(x => x === linha ? nova : x)); this.poeValor(o, 'km', linha, null); } else this.poeLinhas(o, [...o.linhas, nova]); this.poeKm(o, nova, km); }), 'Separar linha');
   }
   // move, roda ou alinha várias estações no mapa
   movePosicoes(lista) { this.edita(() => { for (const [id, x, y] of lista) this.porId.get(id).x.setAttribute('fpl-pos', `${Math.round(x)};${Math.round(y)}`); }, 'Mover estações'); }
@@ -318,7 +325,7 @@ class Projeto {
   apagaLinha(l) {
     this.edita(() => {
       this.usaLinha(l).forEach(c => this.tira(c));
-      for (const e of l.est) if (e.linhas.length === 1) e.x.remove(); else { this.poeLinhas(e, e.linhas.filter(o => o !== l.id)); for (const n of ['km', 'tr', 'dTi', 'dTa', 'fpl-vmax', 'fpl-wl', 'marcha-rampa', 'marcha-sec', 'marcha-cat']) this.poeValor(e, n, l.id, null); }
+      for (const e of l.est) if (e.linhas.length === 1) e.x.remove(); else { this.poeLinhas(e, e.linhas.filter(o => o !== l.id)); for (const n of ['km', 'tr', 'dTi', 'dTa', 'fpl-vmax', 'fpl-wl', 'marcha-rampa', 'marcha-sec', 'marcha-cat', 'marcha-raio']) this.poeValor(e, n, l.id, null); }
       this.limpa();
     }, 'Apagar linha');
   }
@@ -371,7 +378,7 @@ class Projeto {
   poeComboio(nome, dias, cor, par, nota = '', extra = {}) {
     const id = this.proximoId = Math.max(this.proximoId ?? 1, ...this.comboios.map(c => +c.id + 1 || 1)), desce = this.linear && par[0].e.i < par.at(-1).e.i; this.proximoId++;
     const x = this.novo(this.linear ? desce ? 'ti' : 'ta' : 'tr', this.xComboios, { name: nome, 'fpl-tfz': '', 'fpl-mbr': '', 'fpl-last': '', cm: nota, d: dias, id: String(id), ...extra }); if (cor) x.setAttribute('cl', cor); this.ultimoId = String(id);
-    const t = p => ({ a: horaFicheiro(p.a), d: horaFicheiro(p.d) });
+    const t = p => ({ a: horaFicheiro(p.a), d: horaFicheiro(p.d), ...(p.via ? { at: p.via, dt: p.via } : {}) });
     if (this.linear) this.estacoes.forEach(e => { const p = par.find(p => p.e === e); this.novo('t', x, p ? t(p) : { a: '', d: '' }); });
     else for (const p of par) this.novo('t', x, { 'fpl-id': p.e.id, ...t(p) });
   }
@@ -464,7 +471,7 @@ function achaConflitos(P, comboios) {
     l.forEach((x, i) => { for (let j = i + 1; j < l.length && l[j].de <= x.a + folga; j++) {
       const y = l[j]; if (x.c.i === y.c.i || !comum(x.c, y.c)) continue;
       const [e0, e1] = x.t.sentido > 0 ? [x.c.par[x.k].e, x.c.par[x.k + 1].e] : [x.c.par[x.k + 1].e, x.c.par[x.k].e], poe = (tipo, de = y.de, a = Math.min(x.a, y.a)) => r.push({ tipo, x, y, e0, e1, de, a: Math.max(de, a) });
-      if (x.t.sentido === y.t.sentido) {
+      if (x.t.sentido === y.t.sentido) { if (x.t.vt ? (x.t.sentido > 0 ? x.t.ida : x.t.volta) > 1 : x.t.vias > 3) continue; // há duas vias para o mesmo lado
         if (y.de <= x.a && x.a > x.de && (y.a <= x.a || y.de === x.de)) { if (R.alcanca) poe('alcanca'); }
         else if (R.cantao && x.t.sec > 0 && y.de < x.a) { // com n cantões, y só pode entrar no cantão i depois de x sair dele
           const n = x.t.sec, no = (o, u) => o.de + (o.a - o.de) * u; for (let s = 0; s < n; s++) if (no(y, s / n) < no(x, (s + 1) / n)) { poe('cantao', no(y, s / n), no(x, (s + 1) / n)); break; }
@@ -494,7 +501,7 @@ function textoConflito(f) {
 }
 
 // definições do projeto e os valores de origem
-const DEF = { arred: 30, segundos: true, virada: 0, vel: 60, espera: 30, inversao: 300, passo: 2, esquerda: false, sep: 0, cruz: 0, vaga: 0, transb: 180,
+const DEF = { arred: 30, cap: { antes: 60, depois: 30, tipo: 'mista' }, segundos: true, virada: 0, vel: 60, espera: 30, inversao: 300, passo: 2, esquerda: false, sep: 0, cruz: 0, vaga: 0, transb: 180,
   regras: { frente: true, alcanca: true, vias: true, via: true, cantao: true, sep: true, fechada: true, dados: true, material: true, rotacoes: true, transbordos: true },
   graf: { vert: false, igual: false, vias: false, linhas: 0, titulo: '', de: null, ate: null, ligacoes: true, km: true, foraPercurso: true, cantoes: false, numeros: 'meio' },
   doc: { empresa: '', logo: '', letra: 'Barlow', margem: 10, papel: 'A4', deitado: false, css: {}, modelo: {} } };

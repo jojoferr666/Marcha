@@ -24,7 +24,7 @@ class DocsActivity : Activity() {
             }
         })
         comMargens(FrameLayout(this).apply { addView(web) })
-        val pagina = intent.getStringExtra("pagina")?.takeIf { Regex("[a-z]+\\.html(#[\\w-]*)?").matches(it) } ?: "documentacao.html"
+        val pagina = intent.getStringExtra("pagina")?.takeIf { Regex("(en/)?[a-z]+\\.html(#[\\w-]*)?").matches(it) } ?: "documentacao.html"
         web.loadUrl(BASE + pagina)
     }
 

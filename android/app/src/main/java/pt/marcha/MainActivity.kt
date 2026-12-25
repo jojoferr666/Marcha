@@ -29,6 +29,7 @@ class MainActivity : Activity() {
     private lateinit var ficheiros: Ficheiros
     private var escolha: ValueCallback<Array<Uri>>? = null
     private var porGuardar: ByteArray? = null
+    private var pedidoLigado: String? = null // número do pedido da página à espera de um ficheiro para ligar
     private var pronta = false
     private var porAbrir: Uri? = null
     private var inteiro: Pair<View, WebChromeClient.CustomViewCallback>? = null
@@ -90,6 +91,8 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun responde(n: String, o: JSONObject?) = js("marchaLigado(${JSONObject.quote(n)}, ${o ?: "null"})")
+
     private fun js(codigo: String, fim: ValueCallback<String>? = null) = web.evaluateJavascript(codigo, fim)
 
     @Deprecated("A Activity não tem outra forma sem bibliotecas")
@@ -104,6 +107,15 @@ class MainActivity : Activity() {
                     Toast.makeText(this, "Não consegui guardar nesse sítio.", Toast.LENGTH_LONG).show(); false
                 }
                 js("marchaGuardado($ok)")
+            }
+            LIGAR -> {
+                val n = pedidoLigado
+                pedidoLigado = null
+                if (n != null) responde(n, if (uri == null) null else try {
+                    // a autorização fica para a próxima vez que a aplicação abrir
+                    contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                    ficheiros.leLigado(uri, 0)
+                } catch (e: Exception) { JSONObject().put("erro", e.message ?: "Sem autorização.") })
             }
         }
     }
@@ -159,6 +171,26 @@ class MainActivity : Activity() {
             try { @Suppress("DEPRECATION") startActivityForResult(i, GUARDAR) } catch (_: ActivityNotFoundException) { porGuardar = null; js("marchaGuardado(false)") }
         }
 
+        // ---- ficheiro ligado (Google Drive, OneDrive, pasta do telemóvel) ----
+        /** Com `novo` vazio escolhe-se um ficheiro que já existe; senão cria-se um com esse nome. */
+        @JavascriptInterface fun ligaFicheiro(pedido: String, novo: String) = runOnUiThread {
+            pedidoLigado = pedido
+            val i = Intent(if (novo.isEmpty()) Intent.ACTION_OPEN_DOCUMENT else Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(if (novo.isEmpty()) "*/*" else "application/octet-stream")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+            if (novo.isNotEmpty()) i.putExtra(Intent.EXTRA_TITLE, novo)
+            try { @Suppress("DEPRECATION") startActivityForResult(i, LIGAR) } catch (_: ActivityNotFoundException) { pedidoLigado = null; responde(pedido, null) }
+        }
+
+        @JavascriptInterface fun leLigado(pedido: String, uri: String, visto: String) = Thread {
+            val r = try { ficheiros.leLigado(Uri.parse(uri), visto.toDoubleOrNull()?.toLong() ?: 0) } catch (e: Exception) { JSONObject().put("erro", e.message ?: "O ficheiro não responde.") }
+            runOnUiThread { responde(pedido, r) }
+        }.start()
+
+        @JavascriptInterface fun escreveLigado(pedido: String, uri: String, base64: String) = Thread {
+            val r = try { ficheiros.escreveLigado(Uri.parse(uri), Base64.decode(base64, Base64.DEFAULT)) } catch (e: Exception) { JSONObject().put("erro", e.message ?: "O ficheiro não responde.") }
+            runOnUiThread { responde(pedido, r) }
+        }.start()
+
         @JavascriptInterface fun partilha(nome: String, texto: String) = runOnUiThread { startActivity(ficheiros.partilha(nome, texto)) }
 
         @JavascriptInterface fun imprime(html: String, nome: String) = runOnUiThread {
@@ -180,5 +212,5 @@ class MainActivity : Activity() {
         @JavascriptInterface fun antigosLidos() = ficheiros.arrumaAntigos()
     }
 
-    private companion object { const val ABRIR = 1; const val GUARDAR = 2 }
+    private companion object { const val ABRIR = 1; const val GUARDAR = 2; const val LIGAR = 3 }
 }

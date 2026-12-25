@@ -1,6 +1,6 @@
 // Marcha para computador: a página do editor numa janela própria, a abrir e guardar ficheiros .fpl do disco.
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell } = require('electron');
-const { readdir, readFile, rename, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url');
+const { readdir, readFile, rename, stat, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url');
 
 const DOCS = path.join(__dirname, '../docs'), FILTRO = [{ name: 'Projetos de horários (.fpl)', extensions: ['fpl'] }, { name: 'Todos os ficheiros', extensions: ['*'] }];
 let menuP = null, htmlPdf = ''; // menu mandado pela página; documento a passar para PDF
@@ -26,6 +26,15 @@ ipcMain.handle('guarda', async (_, o) => {
   const novo = caminho + '.novo'; await writeFile(novo, o.texto, 'utf8'); await rename(novo, caminho); // se faltar a luz a meio, o ficheiro antigo fica inteiro
   return { caminho, nome: path.basename(caminho) };
 });
+// ficheiro ligado: só se lê e escreve nos que a pessoa escolheu numa caixa do sistema (nesta sessão ou noutra: a lista fica guardada)
+const LIGADOS = path.join(app.getPath('userData'), 'ligados.json'); let ligados = null;
+const podeLigado = async c => { ligados ??= new Set(JSON.parse(await readFile(LIGADOS, 'utf8').catch(() => '[]'))); return ligados.has(c); }, dizErro = e => ({ erro: e.code === 'ENOENT' ? 'o ficheiro já não está lá.' : e.message });
+ipcMain.handle('escolheLigado', async (_, o) => {
+  const r = o.novo ? await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), path.basename(o.nome)), filters: FILTRO }) : await dialog.showOpenDialog(janela, { filters: FILTRO, properties: ['openFile'] }); let c = r.canceled ? null : r.filePath ?? r.filePaths[0]; if (!c) return null; if (!/\.fpl$/i.test(c)) c += '.fpl';
+  await podeLigado(c); ligados.add(c); await writeFile(LIGADOS, JSON.stringify([...ligados]), 'utf8'); return { nome: path.basename(c), caminho: c, bytes: o.novo ? null : await readFile(c), t: o.novo ? 0 : (await stat(c)).mtimeMs };
+});
+ipcMain.handle('leLigado', async (_, o) => { if (!await podeLigado(o.caminho)) return { erro: 'volta a ligar o ficheiro.' }; try { const t = (await stat(o.caminho)).mtimeMs; return t === o.visto ? null : { t, bytes: await readFile(o.caminho) }; } catch (e) { return dizErro(e); } });
+ipcMain.handle('escreveLigado', async (_, o) => { if (!await podeLigado(o.caminho)) return { erro: 'volta a ligar o ficheiro.' }; try { const novo = o.caminho + '.novo'; await writeFile(novo, o.texto, 'utf8'); await rename(novo, o.caminho); return { t: (await stat(o.caminho)).mtimeMs }; } catch (e) { return dizErro(e); } });
 ipcMain.handle('guardaOutro', async (_, o) => { const ext = path.extname(o.nome).slice(1), r = await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), path.basename(o.nome)), filters: [{ name: ext.toUpperCase(), extensions: [ext] }] }); if (r.canceled) return null; await writeFile(r.filePath, Buffer.from(o.bytes)); return r.filePath; });
 ipcMain.handle('pasta', async () => { const r = await dialog.showOpenDialog(janela, { properties: ['openDirectory', 'createDirectory'] }); return r.canceled ? null : r.filePaths[0]; });
 // cópias de segurança: um ficheiro por cópia, e apagam-se as mais antigas deste projeto
@@ -38,7 +47,7 @@ ipcMain.handle('pdf', async (_, o) => {
   htmlPdf = String(o.html); const j = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
   try { await j.loadURL('marcha://app/_pdf.html'); await writeFile(r.filePath, await j.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true })); return r.filePath; } finally { j.destroy(); htmlPdf = ''; }
 });
-ipcMain.on('doc', (_, p) => { if (/^[a-z]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
+ipcMain.on('doc', (_, p) => { if (/^(en\/)?[a-z]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
 ipcMain.on('menu', (_, m) => { menuP = m; Menu.setApplicationMenu(menu()); });
 ipcMain.on('estado', (_, e) => { sujo = !!e.porGuardar; nome = String(e.nome); janela?.setDocumentEdited(sujo); if (podeFechar && !sujo) janela.close(); });
 ipcMain.on('pronto', () => { pronta = true; porAbrir.splice(0).forEach(abreCaminho); });

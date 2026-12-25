@@ -37,7 +37,7 @@ class VistaRede {
   }
   calcula() { // aos bocados, para a página continuar a responder
     const r = this.rede, { forma } = this; this.pronto = (async () => {
-      const g = fazEsquema(r); let p, t = performance.now();
+      const g = fazEsquema({ linhas: r.linhas, estacoes: r.estacoes, trocos: r.trocos, temPosicoes: r.temPosicoes }); let p, t = performance.now();
       while (!(p = g.next()).done) if (performance.now() - t > 14) { await new Promise(ok => setTimeout(ok)); t = performance.now(); if (this.forma !== forma) return; }
       if (this.forma !== forma) return;
       this.esquema = new Map([...p.value].map(([l, pts]) => [l.id, pts.map(q => q.est ? { s: q.s, est: q.est.id } : { s: q.s, de: q.de.id, ate: q.ate.id, f: q.f })])); this.liga(); if (this.modo === 'esq') this.refaz();
@@ -112,6 +112,8 @@ class VistaRede {
       c.globalAlpha = lin && l !== lin ? .18 : 1; c.lineWidth = w; c.strokeStyle = cor['l' + this.cores.get(l.id)]; c.stroke();
       // via dupla: um filete claro a meio do traço
       if (w >= 4 && parado) { c.beginPath(); let ha = false; for (let i = 1; i < pts.length; i++) { const a = pts.slice(0, i).findLast(q => q.est)?.est, b = pts[i].est ?? pts.slice(i).find(q => q.est)?.est; if (rede.trocos.get(`${a?.id}|${b?.id}`)?.vias > 1) { c.moveTo(...p[i - 1]); c.lineTo(...p[i]); ha = true; } } if (ha) { c.lineWidth = w * .26; c.strokeStyle = cor.fundo; c.stroke(); } }
+      // capacidade: cada troço com a cor e a percentagem da secção
+      if (this.capac && parado) for (let i = 1; i < l.est.length; i++) { const o = this.capac.get(`${l.est[i - 1].id}|${l.est[i].id}`); if (!o) continue; const a = pts.findIndex(q => q.est === l.est[i - 1]), b = pts.findIndex(q => q.est === l.est[i]); c.beginPath(); c.moveTo(...p[a]); for (let j = a + 1; j <= b; j++) c.lineTo(...p[j]); c.lineWidth = w + 3; c.strokeStyle = { cheia: cor.vermelho, quase: cor.l3, folga: cor.verde }[o.estado]; c.stroke(); if (l.est[i] === o.sec.est[Math.ceil((o.sec.est.length - 1) / 2)]) { const x = (p[a][0] + p[b][0]) / 2, y = (p[a][1] + p[b][1]) / 2, t = Math.round(Math.max(o.ponta, o.dia) * 100) + '%'; c.font = `600 12px ${LETRA}`; const lg = c.measureText(t).width + 8; c.fillStyle = cor.fundo; c.fillRect(x - lg / 2, y - 8, lg, 16); c.fillStyle = cor.tinta; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y + 1); } }
       // troço fechado por obras: tracejado vermelho por cima
       if (rede.variante && parado) { c.beginPath(); let ha = false; for (let i = 1; i < l.est.length; i++) if (rede.trocos.get(`${l.est[i - 1].id}|${l.est[i].id}`)?.vias === 0) { const a = pts.findIndex(q => q.est === l.est[i - 1]), b = pts.findIndex(q => q.est === l.est[i]); for (let j = a + 1; j <= b; j++) { c.moveTo(...p[j - 1]); c.lineTo(...p[j]); } ha = true; } if (ha) { c.lineWidth = w + 2; c.strokeStyle = cor.fundo; c.stroke(); c.lineWidth = Math.max(3, w * .7); c.setLineDash([7, 6]); c.strokeStyle = cor.vermelho; c.stroke(); c.setLineDash([]); } }
     }
@@ -154,15 +156,19 @@ class VistaRede {
   pintaComboios() {
     const { c, cor, W, H, rede } = this, w = this.grossura, r = Math.max(5, w * .8), postas = []; this.andam = [];
     const mal = new Set(rede.conflitos.filter(f => this.hora >= f.de && this.hora <= f.a && rede.anda(f.x.c, this.dia) && rede.anda(f.y.c, this.dia)).flatMap(f => [f.x.c, f.y.c]));
+    // caixas dos nomes das estações: as etiquetas dos comboios não as tapam
+    const nomes = this.nomes.flatMap(({ e, ang, ox, oy, s, lg }) => { const [x, y] = this.ponto(e), X = x + ox, Y = y + oy, n = ang ? 4 : 1; return Array.from({ length: n }, (_, i) => { const a = X + Math.cos(ang) * s * lg * i / n, b = X + Math.cos(ang) * s * lg * (i + 1) / n, u = Y + Math.sin(ang) * s * lg * i / n, v = Y + Math.sin(ang) * s * lg * (i + 1) / n; return [Math.min(a, b), Math.min(u, v) - 8, Math.abs(b - a), Math.abs(v - u) + 16]; }); }), sem = [];
     c.font = `600 13px ${LETRA}`; c.textAlign = 'left';
     for (const k of rede.comboios) {
       if (!rede.anda(k, this.dia)) continue; const o = rede.onde(k, this.hora); if (!o) continue;
       const [x, y] = this.entre(o), lg = c.measureText(k.nome).width + 14; this.andam.push({ c: k, x, y }); if (x < -lg || y < -30 || x > W + lg || y > H + 30) continue;
-      const lugar = [[12, -30], [12, 10], [-12 - lg, -30], [-12 - lg, 10], [-lg / 2, -38], [-lg / 2, 18]].map(([a, b]) => [x + a, y + b, lg, 21]).find(p => !postas.some(q => p[0] < q[0] + q[2] + 3 && q[0] < p[0] + p[2] + 3 && p[1] < q[1] + q[3] + 3 && q[1] < p[1] + p[3] + 3));
+      const toca = (p, q) => p[0] < q[0] + q[2] + 3 && q[0] < p[0] + p[2] + 3 && p[1] < q[1] + q[3] + 3 && q[1] < p[1] + p[3] + 3, lugar = [[12, -30], [12, 10], [-12 - lg, -30], [-12 - lg, 10], [-lg / 2, -38], [-lg / 2, 18], [22, -52], [22, 32], [-22 - lg, -52], [-22 - lg, 32]].map(([a, b]) => [x + a, y + b, lg, 21]).find(p => !postas.some(q => toca(p, q)) && !nomes.some(q => toca(p, q))); if (!lugar) sem.push([x, y]);
       if (lugar) { postas.push(lugar); c.beginPath(); c.moveTo(x, y); c.lineTo(lugar[0] + (lugar[0] > x ? 0 : lugar[0] + lg < x ? lg : lg / 2), lugar[1] + 10.5); c.lineWidth = 1.5; c.strokeStyle = cor.tinta; c.stroke(); }
       c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = mal.has(k) ? cor.vermelho : '#F4C20D'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#191C16'; c.stroke();
       if (lugar) { c.beginPath(); c.roundRect(...lugar, 4); c.fillStyle = '#191C16'; c.fill(); c.lineWidth = mal.has(k) ? 2.5 : 1; c.strokeStyle = mal.has(k) ? cor.vermelho : cor.fundo; c.stroke(); c.fillStyle = '#F4C20D'; c.fillText(k.nome, lugar[0] + 7, lugar[1] + 11.5); }
     }
+    // vários juntos sem lugar para o número: um só sinal com quantos são
+    const g = new Map(); for (const [x, y] of sem) { const k = `${Math.round(x / 46)}|${Math.round(y / 46)}`, o = g.get(k); o ? (o[0] += x, o[1] += y, o[2]++) : g.set(k, [x, y, 1]); } c.textAlign = 'center'; for (const [x, y, n] of g.values()) if (n > 1) { c.beginPath(); c.arc(x / n, y / n, 11, 0, 7); c.fillStyle = '#191C16'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#F4C20D'; c.stroke(); c.fillStyle = '#F4C20D'; c.fillText(n, x / n, y / n + 1); }
   }
   entre({ a, b, u }) { // ponto do ecrã a uma fração u do caminho entre duas estações vizinhas, seguindo as dobras do esquema
     const t = a !== b && this.rede.trocos.get(`${a.id}|${b.id}`); if (!t) return this.ponto(u < .5 ? a : b);
@@ -178,14 +184,16 @@ class VistaRede {
   anima(ms, f, fim) { cancelAnimationFrame(this.an); if (semMovimento()) ms = 0; const t0 = performance.now(), passo = () => { const u = ms ? Math.min(1, (performance.now() - t0) / ms) : 1; f(u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2); if (u < 1) this.an = requestAnimationFrame(passo); else fim?.(); }; passo(); }
   ajuste(ests, m = this.modo) { // escala e deslocamento para caber um conjunto de estações
     const { W, H } = this, p = ests.map(e => m === 'geo' ? e.pos : this.sitio.get(e.id) ?? [0, 0]), xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const mx = Math.min(160, W * .2), mt = 74, mb = this.hora === null ? 40 : 96, k = Math.min((W - 2 * mx) / (x1 - x0 || 1e-9), (H - mt - mb) / (y1 - y0 || 1e-9), m === 'geo' ? 220 / this.vao : 44);
-    return { k, x: W / 2 - (x0 + x1) / 2 * k, y: mt + (H - mt - mb) / 2 - (y0 + y1) / 2 * k };
+    const mx = Math.min(160, W * .2), mt = 74, mb = this.hora === null ? 40 : 96, K = l => Math.min(l / (x1 - x0 || 1e-9), (H - mt - mb) / (y1 - y0 || 1e-9), m === 'geo' ? 220 / this.vao : 44); let k = K(W - 2 * mx), dx = 0;
+    // o nome de uma estação encostada à direita também tem de caber
+    if (ests.length < 200) { const sai = () => { const o = W / 2 - (x0 + x1) / 2 * k; return Math.max(0, ...ests.map((e, i) => { this.c.font = this.fonte(e); return xs[i] * k + o + this.c.measureText(e.nome).width + 22 - W; })); }; const f = Math.min(sai(), W * .3); if (f > 0) { k = K(W - 2 * mx - f); dx = Math.min(sai(), W * .3); } }
+    return { k, x: W / 2 - (x0 + x1) / 2 * k - Math.min(dx, Math.max(0, W / 2 - (x1 - x0) / 2 * k - 14)), y: mt + (H - mt - mb) / 2 - (y0 + y1) / 2 * k };
   }
   limites(m) { const k = this.ajuste(this.rede.estacoes, m).k; return [k * .7, Math.max(m === 'geo' ? 700 / this.vao : 70, k)]; }
-  vai(alvo) { const v = this.v, de = { ...v }; this.anima(380, u => { v.k = de.k * (alvo.k / de.k) ** u; const f = Math.abs(alvo.k - de.k) < 1e-9 ? u : (v.k - de.k) / (alvo.k - de.k); v.x = lerp(de.x, alvo.x, f); v.y = lerp(de.y, alvo.y, f); this.desenha(); }, () => this.refaz()); }
-  enquadra(ests = this.lin ? this.lin.est : this.rede.estacoes) { if (this.pronta) this.vai(this.ajuste(ests)); }
+  vai(alvo) { this.justo = false; const v = this.v, de = { ...v }; this.anima(380, u => { v.k = de.k * (alvo.k / de.k) ** u; const f = Math.abs(alvo.k - de.k) < 1e-9 ? u : (v.k - de.k) / (alvo.k - de.k); v.x = lerp(de.x, alvo.x, f); v.y = lerp(de.y, alvo.y, f); this.desenha(); }, () => this.refaz()); }
+  enquadra(ests = this.lin ? this.lin.est : this.rede.estacoes) { if (this.pronta) { this.vai(this.ajuste(ests)); this.justo = true; } }
   centra(e) { if (!this.pronta) return; const v = this.v, b = this.limites(this.modo)[1], k = Math.max(v.k, this.modo === 'esq' ? 30 : Math.min(b, v.k * 34 / (this.folga(e) || 34))), [x, y] = this.coord(e); this.vai({ k, x: this.W / 2 - x * k, y: this.H / 2 - y * k }); }
-  amplia(f, x = this.W / 2, y = this.H / 2) { if (!this.pronta) return; const v = this.v, [a, b] = this.limites(this.modo), k = Math.max(a, Math.min(b, v.k * f)); v.x = x - (x - v.x) * k / v.k; v.y = y - (y - v.y) * k / v.k; v.k = k; this.refazJa(); }
+  amplia(f, x = this.W / 2, y = this.H / 2) { if (!this.pronta) return; this.justo = false; const v = this.v, [a, b] = this.limites(this.modo), k = Math.max(a, Math.min(b, v.k * f)); v.x = x - (x - v.x) * k / v.k; v.y = y - (y - v.y) * k / v.k; v.k = k; this.refazJa(); }
 
   // troca de vista: a estação que está a meio do ecrã fica no mesmo sítio e a rede desdobra-se à volta dela
   async poeModo(m, animada = true) {
@@ -193,12 +201,12 @@ class VistaRede {
     while (m === 'esq' && !this.esquema) { this.desenha(); await this.pronto; if (this.quer !== m) return; }
     const rd = this.rede, antes = this.modo, perto = animada && antes !== m && this.V[antes].k > this.ajuste(rd.estacoes, antes).k * 1.35;
     const meio = perto && rd.estacoes.reduce((a, e) => { const [x, y] = this.ponto(e), d = Math.hypot(x - this.W / 2, y - this.H / 2); return d < a.d ? { e, d, x, y, f: this.folga(e) } : a; }, { d: 1e9 });
-    this.modo = m; if (!perto) this.V[m] = this.ajuste(this.lin ? this.lin.est : rd.estacoes, m);
+    this.modo = m; this.justo = !perto; if (!perto) this.V[m] = this.ajuste(this.lin ? this.lin.est : rd.estacoes, m);
     else { this.V[m].k = 1; const [a, b] = this.limites(m), k = Math.max(a, Math.min(b, meio.f / this.folga(meio.e))), [x, y] = this.coord(meio.e); this.V[m] = { k, x: meio.x - x * k, y: meio.y - y * k }; }
     const de = this.mistura, ate = m === 'esq' ? 1 : 0; if (this.W) this.colocaNomes();
     if (animada && this.esquema) this.anima(800, u => { this.mistura = u === 1 ? ate : lerp(de, ate, u); this.desenha(); }); else { this.mistura = ate; this.desenha(); }
   }
-  tamanho(W, H, refaz = true) { const w0 = this.W, h0 = this.H, r = devicePixelRatio || 1; this.W = W; this.H = H; this.tela.width = W * r; this.tela.height = H * r; if (!this.tinha || !W) return; if (!w0) { if (this.pronta) this.V[this.modo] = this.ajuste(this.rede.estacoes); } else for (const v of Object.values(this.V)) { v.x += (W - w0) / 2; v.y += (H - h0) / 2; } if (refaz) this.refaz(); }
+  tamanho(W, H, refaz = true) { const w0 = this.W, h0 = this.H, r = devicePixelRatio || 1; this.W = W; this.H = H; this.tela.width = W * r; this.tela.height = H * r; if (!this.tinha || !W) return; if (!w0) { if (this.pronta) this.V[this.modo] = this.ajuste(this.rede.estacoes); } else for (const v of Object.values(this.V)) { v.x += (W - w0) / 2; v.y += (H - h0) / 2; } if (w0 && this.justo && this.pronta) this.V[this.modo] = this.ajuste(this.lin ? this.lin.est : this.rede.estacoes); if (refaz) this.refaz(); }
 
   achaEstacao(x, y, raio) {
     const p = (this.lin ? this.lin.est : this.rede.estacoes).reduce((m, e) => { const [a, b] = this.ponto(e), d = Math.hypot(a - x, b - y); return d < m.d ? { e, d } : m; }, { d: raio }); if (p.e) return p.e;
@@ -217,7 +225,7 @@ class VistaRede {
       if (this.mistura === 0 || this.mistura === 1) cancelAnimationFrame(this.an);
     });
     tela.addEventListener('pointermove', e => {
-      const a = dedos.get(e.pointerId); if (!a || !this.pronta) return; const b = [e.offsetX, e.offsetY], outro = [...dedos].find(([id]) => id !== e.pointerId)?.[1]; andou += Math.hypot(b[0] - a[0], b[1] - a[1]); dedos.set(e.pointerId, b); const v = this.v;
+      const a = dedos.get(e.pointerId); if (!a || !this.pronta) return; this.justo = false; const b = [e.offsetX, e.offsetY], outro = [...dedos].find(([id]) => id !== e.pointerId)?.[1]; andou += Math.hypot(b[0] - a[0], b[1] - a[1]); dedos.set(e.pointerId, b); const v = this.v;
       if (quadro) { this.caixote = [...quadro, ...b]; return this.desenha(); }
       if (leva) { leva.d[0] += (b[0] - a[0]) / v.k; leva.d[1] += (b[1] - a[1]) / v.k; const enc = [0, 0]; if (leva.l.length === 1 && !e.altKey) for (const i of [0, 1]) { const alvo = leva.l[0].de[i] + leva.d[i], m = this.rede.estacoes.reduce((m, o) => { const d = o === leva.l[0].e ? 0 : pos(o)[i] - alvo; return o !== leva.l[0].e && Math.abs(d) < Math.abs(m) ? d : m; }, 7 / v.k); if (Math.abs(m) < 7 / v.k) enc[i] = m; } // encosta à linha das outras estações; com Alt não
         leva.enc = enc; for (const o of leva.l) poe2(o.e, [o.de[0] + leva.d[0] + enc[0], o.de[1] + leva.d[1] + enc[1]]); this.desenha(); return; }

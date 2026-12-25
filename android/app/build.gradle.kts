@@ -13,8 +13,8 @@ android {
         applicationId = "pt.marcha.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2 // sobe um número em cada versão que partilhares
-        versionName = "2.0.0"
+        versionCode = 4 // sobe um número em cada versão que partilhares
+        versionName = "3.0.0"
     }
     // o editor, os exemplos e a documentação são os mesmos do site
     sourceSets["main"].assets.srcDirs("../../docs")

@@ -3,6 +3,10 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('marchaPC', {
   abre: () => ipcRenderer.invoke('abre'),
   guarda: o => ipcRenderer.invoke('guarda', o),
+  vigia: true,
+  escolheLigado: o => ipcRenderer.invoke('escolheLigado', o),
+  leLigado: o => ipcRenderer.invoke('leLigado', o),
+  escreveLigado: o => ipcRenderer.invoke('escreveLigado', o),
   guardaOutro: o => ipcRenderer.invoke('guardaOutro', o),
   pdf: o => ipcRenderer.invoke('pdf', o),
   pasta: () => ipcRenderer.invoke('pasta'),

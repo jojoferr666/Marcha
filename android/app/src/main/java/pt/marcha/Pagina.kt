@@ -21,7 +21,7 @@ const val BASE = "https://$ANFITRIAO/"
 
 private val TIPOS = mapOf(
     "html" to "text/html", "js" to "text/javascript", "css" to "text/css", "svg" to "image/svg+xml",
-    "png" to "image/png", "woff2" to "font/woff2", "fpl" to "application/xml", "csv" to "text/csv", "zip" to "application/zip",
+    "png" to "image/png", "woff2" to "font/woff2", "fpl" to "application/xml", "csv" to "text/csv", "zip" to "application/zip", "webp" to "image/webp", "pdf" to "application/pdf", "json" to "application/json",
 )
 
 /** Uma página do Marcha: lê os ficheiros de dentro da aplicação e manda os outros endereços para o browser. */

@@ -2,7 +2,9 @@
 
 Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no browser, no computador e no Android, e o mesmo ficheiro de projeto (`.fpl`), que também abre no FPLedit.
 
-**[Abrir o editor](https://jojoferr666.github.io/Marcha/editor/index.html)** · [Site](https://jojoferr666.github.io/Marcha/) · [Documentação](https://jojoferr666.github.io/Marcha/documentacao.html) · [Tutoriais](https://jojoferr666.github.io/Marcha/tutoriais.html) · [Exemplos](https://jojoferr666.github.io/Marcha/exemplos.html) · [Descarregar](https://github.com/jojoferr666/Marcha/releases)
+**[Abrir o editor](https://jojoferr666.github.io/Marcha/editor/index.html)** · [Site](https://jojoferr666.github.io/Marcha/) · [Documentação](https://jojoferr666.github.io/Marcha/documentacao.html) · [Tutoriais](https://jojoferr666.github.io/Marcha/tutoriais.html) · [Exemplos](https://jojoferr666.github.io/Marcha/exemplos.html) · [Descarregar](https://github.com/jojoferr666/Marcha/releases) · [Manual em PDF](docs/manuais/marcha-manual-pt.pdf)
+
+[Read this in English](README.en.md)
 
 ![Um gráfico de marchas à esquerda e a rede com comboios em circulação à direita](docs/imagens/espaco.webp)
 
@@ -10,16 +12,20 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 
 | | |
 | --- | --- |
-| **Rede** | Escreve ou cola várias estações de seguida. Vista por localização e em esquema, como um mapa de metro. Relógio que anda para trás e para a frente. |
+| **Rede** | Escreve ou cola várias estações de seguida. Mapa e esquema, como um mapa de metro. Vias com nome, plataforma, comprimento e sentido. |
 | **Comboios** | Serviços com cadência e regresso, que se refazem quando mudas a cadência. Arrastar no gráfico, escrever no horário, colar do Excel. |
-| **Espaço de trabalho** | 24 tipos de separador que se movem, mudam de nome, ficam lado a lado ou noutra janela. |
-| **Material** | Locomotivas, automotoras, carruagens, composições, rotações, semana e turnos de tripulação. |
-| **Verificações** | Conflitos em via única, nas estações e nos cantões, margens, material, rotações e ligações, com soluções a aplicar. |
+| **Quadro** | As vias uma a uma, com os comboios a andar. Desvia um comboio só nesse dia ou para sempre. |
+| **Material** | Locomotivas, automotoras, carruagens, composições e rotações. Cada composição pode ter outra rotação em cada dia; se acabar longe, há propostas para a trazer. |
+| **Pessoal** | Turnos de maquinista, revisor e bar, cada um com as suas regras de condução, pausas e descanso. |
+| **Conflitos** | Via única, estações, cantões, margens, material, turnos e ligações. Resolve um de cada vez ou todos ao mesmo tempo. |
+| **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. |
+| **Tempos e capacidade** | Tempos calculados com forças, rampas e curvas. Capacidade pelo método do Código 406 da UIC. São contas para planear, não certificados. |
 | **Calendário** | Dias da semana, feriados, exceções e variantes para obras. |
-| **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha e horário de composição. |
-| **Dados** | Lê `.fpl`, CSV, Excel, GTFS e OpenStreetMap. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
+| **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios e relatório de tempos. |
+| **Dados** | Lê `.fpl`, CSV, Excel, GTFS, OpenStreetMap e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
+| **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
-O programa está em português e inglês. Os manuais estão em português.
+O programa, os manuais e os tutoriais estão em português e em inglês. O que falta está em [O que não faz](https://jojoferr666.github.io/Marcha/documentacao.html#falta).
 
 ## Pôr a funcionar
 
@@ -39,9 +45,11 @@ No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro �
 docs/                 o site (é esta pasta que o GitHub Pages publica)
   index.html          página inicial
   documentacao.html   o manual
-  tutoriais.html      23 tutoriais
+  tutoriais.html      34 tutoriais
   exemplos.html       página dos exemplos
-  exemplos/           14 projetos .fpl e 3 ficheiros para importar
+  en/                 as mesmas quatro páginas em inglês
+  manuais/            o manual em PDF, em português e inglês
+  exemplos/           21 projetos .fpl e 5 ficheiros para importar
   editor/             o editor, igual nas três aplicações
   sw.js               deixa o site abrir sem internet
 desktop/              janela, menus, ficheiros e PDF no computador (Electron)
@@ -60,7 +68,13 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `projeto.js` | O projeto: ler e escrever o `.fpl`, estações, comboios, conflitos, anular |
 | `material.js` | Serviços, veículos, composições, rotações, calendário, variantes, tempos de marcha |
 | `regras.js` | Regras de aspeto, verificações, atrasos, números da oferta |
-| `importa.js` | CSV, Excel, GTFS, OpenStreetMap, comparação, ligação só para ver |
+| `importa.js` | CSV, Excel, GTFS, NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
+| `vias.js` | Vias e sentidos, via por serviço, desvios, noites na estação |
+| `pessoal.js` | Escala das composições, marcha de serviço, funções e turnos |
+| `quadro.js` | O Quadro |
+| `atrasos.js`, `resolve.js` | Dependências e atrasos; resolver os conflitos todos |
+| `tempos.js`, `capacidade.js` | Tempos com forças; capacidade UIC 406 |
+| `ligado.js` | O mesmo ficheiro em dois aparelhos |
 | `esquema.js`, `rede.js`, `grafico.js` | O desenho do esquema, da rede e do gráfico |
 | `base.js`, `separadores.js` | Botões, caixas, menus, definições do aparelho e separadores |
 | `vistas.js`, `fichas.js`, `caixas.js`, `listas.js`, `paineis.js`, `documentos.js`, `definicoes.js` | O que aparece em cada separador, ficha e caixa |
@@ -73,7 +87,7 @@ O ficheiro `.fpl` é o único sítio com os dados do projeto. O que o Marcha acr
 
 ## Traduzir
 
-O código está escrito em português e `idioma.js` troca os textos no ecrã. Para acrescentar ou corrigir uma frase em inglês, muda `EN` (frases inteiras) ou `EN_COM` (frases com partes que mudam, marcadas com `{}`). Uma frase sem tradução aparece em português.
+O código está escrito em português e `idioma.js` troca os textos no ecrã. Para acrescentar ou corrigir uma frase em inglês, muda `EN` (frases inteiras) ou `EN_COM` (frases com partes que mudam, marcadas com `{}`). Uma frase sem tradução aparece em português. As páginas em inglês estão em `docs/en/`, com os mesmos nomes de secção.
 
 ## Testes
 
@@ -91,7 +105,7 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
 4. `npm run instalador` para o `.exe` ou o `.AppImage`. No Android Studio, **Build › Generate Signed App Bundle or APK › APK**.
-5. No GitHub, **Releases › Draft a new release**, com a etiqueta `v` e o número (por exemplo `v2.0.0`). Junta os ficheiros e publica.
+5. No GitHub, **Releases › Draft a new release**, com a etiqueta `v` e o número (por exemplo `v3.0.0`). Junta os ficheiros e publica.
 
 A página inicial do site encontra a última versão e mostra os botões para descarregar.
 

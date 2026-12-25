@@ -8,9 +8,12 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import android.util.Base64
 import java.io.File
 import java.io.FileNotFoundException
+import org.json.JSONObject
 
 /** Os ficheiros que entram e saem da aplicação. Os projetos em que se trabalha estão guardados pela página do editor. */
 class Ficheiros(private val c: Context) {
@@ -25,6 +28,19 @@ class Ficheiros(private val c: Context) {
         val nome = if (uri.scheme == "content") c.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } else uri.lastPathSegment
         val b = c.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: throw FileNotFoundException()
         return (nome ?: "Projeto.fpl") to b
+    }
+    // ---- ficheiro ligado ----
+    private fun data(uri: Uri): Long = c.contentResolver.query(uri, arrayOf(DocumentsContract.Document.COLUMN_LAST_MODIFIED), null, null, null)?.use { if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null } ?: 0L
+    /** O ficheiro e a data dele; sem texto se não mudou desde `visto`. Sem data (alguns sítios não a dão), lê sempre. */
+    fun leLigado(uri: Uri, visto: Long): JSONObject {
+        val t = data(uri)
+        if (visto != 0L && t != 0L && t == visto) return JSONObject()
+        val (nome, b) = recebe(uri)
+        return JSONObject().put("nome", nome).put("uri", uri.toString()).put("t", t).put("texto", Base64.encodeToString(b, Base64.NO_WRAP))
+    }
+    fun escreveLigado(uri: Uri, b: ByteArray): JSONObject {
+        (c.contentResolver.openOutputStream(uri, "wt") ?: throw FileNotFoundException()).use { it.write(b) }
+        return JSONObject().put("t", data(uri))
     }
     /** Pedido de partilha com o .fpl em anexo: Drive, WhatsApp, e-mail… */
     fun partilha(nome: String, texto: String): Intent {

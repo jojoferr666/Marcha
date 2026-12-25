@@ -3,7 +3,7 @@ const CAIXA = 'marcha', JUNTO = u => new URL(u, self.registration.scope).href;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CAIXA), pag = await (await fetch(JUNTO('editor/index.html'))).text(), css = await (await fetch(JUNTO('editor/marca.css'))).text();
   const fich = [...pag.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css|svg|webmanifest))"/g), ...css.matchAll(/url\(["']?([\w./-]+\.woff2)/g)].map(m => new URL(m[1], JUNTO('editor/')).href);
-  await c.addAll([...new Set([JUNTO('editor/index.html'), JUNTO('index.html'), JUNTO('documentacao.html'), JUNTO('tutoriais.html'), JUNTO('exemplos.html'), JUNTO('site.css'), JUNTO('site.js'), ...fich])]); self.skipWaiting();
+  await c.addAll([...new Set([JUNTO('editor/index.html'), ...['', 'en/'].flatMap(l => ['index', 'documentacao', 'tutoriais', 'exemplos'].map(p => JUNTO(`${l}${p}.html`))), JUNTO('site.css'), JUNTO('site.js'), ...fich])]); self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
