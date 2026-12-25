@@ -1,7 +1,7 @@
 {
   "name": "marcha",
   "productName": "Marcha",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Editor de redes, horários, gráficos de marchas e material circulante de comboios",
   "author": "João Ferreira",
   "license": "MIT",

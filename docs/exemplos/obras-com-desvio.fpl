@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Ribeira" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0" fpl-vmax="0:100"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Cruzeiro" fpl-id="2" fpl-rt="0,1" km="0:9;1:0" fpl-pos="360;0" fpl-vmax="0:100;1:80"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Lameira" fpl-id="3" fpl-rt="0" km="0:16" fpl-pos="640;0" fpl-vmax="0:100"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Encosta" fpl-id="4" fpl-rt="0" km="0:24" fpl-pos="960;0" fpl-vmax="0:100"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Castelo" fpl-id="5" fpl-rt="0,1" km="0:33;1:29" fpl-pos="1320;0" fpl-vmax="0:100"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Foz" fpl-id="6" fpl-rt="0" km="0:44" fpl-pos="1760;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Pedreira" fpl-id="7" fpl-rt="1" km="1:10" fpl-pos="360;400" fpl-vmax="1:80"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Albufeira" fpl-id="8" fpl-rt="1" km="1:19" fpl-pos="360;760" fpl-vmax="1:80"><track name="1"/>
+<track name="2"/>
+</sta>
+</stations>
+<trains>
+<tr name="201" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="1" marcha-serv="1" marcha-n="i0" cl="#0B62AE"><t fpl-id="1" a="" d="06:00"/>
+<t fpl-id="2" a="06:09" d="06:10"/>
+<t fpl-id="3" a="06:17" d="06:18"/>
+<t fpl-id="4" a="06:26" d="06:27"/>
+<t fpl-id="5" a="06:36" d="06:37"/>
+<t fpl-id="6" a="06:48" d=""/>
+</tr><tr name="201A" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="0000000" id="25" cl="#0B62AE" marcha-bus="1" marcha-so="2"><t fpl-id="2" a="" d="06:10"/>
+<t fpl-id="3" a="06:17" d=""/>
+</tr>
+<tr name="202" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2" marcha-serv="1" marcha-n="v0" cl="#0B62AE"><t fpl-id="6" a="" d="07:08"/>
+<t fpl-id="5" a="07:19" d="07:20"/>
+<t fpl-id="4" a="07:29" d="07:30"/>
+<t fpl-id="3" a="07:38" d="07:39"/>
+<t fpl-id="2" a="07:46" d="07:47"/>
+<t fpl-id="1" a="07:56" d=""/>
+</tr><tr name="202A" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="0000000" id="26" cl="#0B62AE" marcha-bus="1" marcha-so="2"><t fpl-id="5" a="" d="07:20"/>
+<t fpl-id="4" a="07:29" d=""/>
+</tr>
+<tr name="203" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="3" marcha-serv="1" marcha-n="i1" cl="#0B62AE"><t fpl-id="1" a="" d="08:00"/>
+<t fpl-id="2" a="08:09" d="08:10"/>
+<t fpl-id="3" a="08:17" d="08:18"/>
+<t fpl-id="4" a="08:26" d="08:27"/>
+<t fpl-id="5" a="08:36" d="08:37"/>
+<t fpl-id="6" a="08:48" d=""/>
+</tr>
+<tr name="204" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="4" marcha-serv="1" marcha-n="v1" cl="#0B62AE"><t fpl-id="6" a="" d="09:08"/>
+<t fpl-id="5" a="09:19" d="09:20"/>
+<t fpl-id="4" a="09:29" d="09:30"/>
+<t fpl-id="3" a="09:38" d="09:39"/>
+<t fpl-id="2" a="09:46" d="09:47"/>
+<t fpl-id="1" a="09:56" d=""/>
+</tr>
+<tr name="205" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5" marcha-serv="1" marcha-n="i2" cl="#0B62AE"><t fpl-id="1" a="" d="10:00"/>
+<t fpl-id="2" a="10:09" d="10:10"/>
+<t fpl-id="3" a="10:17" d="10:18"/>
+<t fpl-id="4" a="10:26" d="10:27"/>
+<t fpl-id="5" a="10:36" d="10:37"/>
+<t fpl-id="6" a="10:48" d=""/>
+</tr>
+<tr name="206" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="6" marcha-serv="1" marcha-n="v2" cl="#0B62AE"><t fpl-id="6" a="" d="11:08"/>
+<t fpl-id="5" a="11:19" d="11:20"/>
+<t fpl-id="4" a="11:29" d="11:30"/>
+<t fpl-id="3" a="11:38" d="11:39"/>
+<t fpl-id="2" a="11:46" d="11:47"/>
+<t fpl-id="1" a="11:56" d=""/>
+</tr>
+<tr name="207" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="7" marcha-serv="1" marcha-n="i3" cl="#0B62AE"><t fpl-id="1" a="" d="12:00"/>
+<t fpl-id="2" a="12:09" d="12:10"/>
+<t fpl-id="3" a="12:17" d="12:18"/>
+<t fpl-id="4" a="12:26" d="12:27"/>
+<t fpl-id="5" a="12:36" d="12:37"/>
+<t fpl-id="6" a="12:48" d=""/>
+</tr><tr name="207A" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="0000000" id="27" cl="#0B62AE" marcha-bus="1" marcha-so="2"><t fpl-id="2" a="" d="12:10"/>
+<t fpl-id="3" a="12:17" d=""/>
+</tr>
+<tr name="208" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="8" marcha-serv="1" marcha-n="v3" cl="#0B62AE"><t fpl-id="6" a="" d="13:08"/>
+<t fpl-id="5" a="13:19" d="13:20"/>
+<t fpl-id="4" a="13:29" d="13:30"/>
+<t fpl-id="3" a="13:38" d="13:39"/>
+<t fpl-id="2" a="13:46" d="13:47"/>
+<t fpl-id="1" a="13:56" d=""/>
+</tr><tr name="208A" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="0000000" id="28" cl="#0B62AE" marcha-bus="1" marcha-so="2"><t fpl-id="5" a="" d="13:20"/>
+<t fpl-id="4" a="13:29" d=""/>
+</tr>
+<tr name="209" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="9" marcha-serv="1" marcha-n="i4" cl="#0B62AE"><t fpl-id="1" a="" d="14:00"/>
+<t fpl-id="2" a="14:09" d="14:10"/>
+<t fpl-id="3" a="14:17" d="14:18"/>
+<t fpl-id="4" a="14:26" d="14:27"/>
+<t fpl-id="5" a="14:36" d="14:37"/>
+<t fpl-id="6" a="14:48" d=""/>
+</tr>
+<tr name="210" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="10" marcha-serv="1" marcha-n="v4" cl="#0B62AE"><t fpl-id="6" a="" d="15:08"/>
+<t fpl-id="5" a="15:19" d="15:20"/>
+<t fpl-id="4" a="15:29" d="15:30"/>
+<t fpl-id="3" a="15:38" d="15:39"/>
+<t fpl-id="2" a="15:46" d="15:47"/>
+<t fpl-id="1" a="15:56" d=""/>
+</tr>
+<tr name="211" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="11" marcha-serv="1" marcha-n="i5" cl="#0B62AE"><t fpl-id="1" a="" d="16:00"/>
+<t fpl-id="2" a="16:09" d="16:10"/>
+<t fpl-id="3" a="16:17" d="16:18"/>
+<t fpl-id="4" a="16:26" d="16:27"/>
+<t fpl-id="5" a="16:36" d="16:37"/>
+<t fpl-id="6" a="16:48" d=""/>
+</tr>
+<tr name="212" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="12" marcha-serv="1" marcha-n="v5" cl="#0B62AE"><t fpl-id="6" a="" d="17:08"/>
+<t fpl-id="5" a="17:19" d="17:20"/>
+<t fpl-id="4" a="17:29" d="17:30"/>
+<t fpl-id="3" a="17:38" d="17:39"/>
+<t fpl-id="2" a="17:46" d="17:47"/>
+<t fpl-id="1" a="17:56" d=""/>
+</tr>
+<tr name="213" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="13" marcha-serv="1" marcha-n="i6" cl="#0B62AE"><t fpl-id="1" a="" d="18:00"/>
+<t fpl-id="2" a="18:09" d="18:10"/>
+<t fpl-id="3" a="18:17" d="18:18"/>
+<t fpl-id="4" a="18:26" d="18:27"/>
+<t fpl-id="5" a="18:36" d="18:37"/>
+<t fpl-id="6" a="18:48" d=""/>
+</tr>
+<tr name="214" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="14" marcha-serv="1" marcha-n="v6" cl="#0B62AE"><t fpl-id="6" a="" d="19:08"/>
+<t fpl-id="5" a="19:19" d="19:20"/>
+<t fpl-id="4" a="19:29" d="19:30"/>
+<t fpl-id="3" a="19:38" d="19:39"/>
+<t fpl-id="2" a="19:46" d="19:47"/>
+<t fpl-id="1" a="19:56" d=""/>
+</tr>
+<tr name="601" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="15" marcha-serv="2" marcha-n="i0" cl="#12703D"><t fpl-id="2" a="" d="07:05"/>
+<t fpl-id="7" a="07:17" d="07:18"/>
+<t fpl-id="8" a="07:29" d="07:30"/>
+<t fpl-id="5" a="07:42" d=""/>
+</tr>
+<tr name="602" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="16" marcha-serv="2" marcha-n="v0" cl="#12703D"><t fpl-id="5" a="" d="08:12"/>
+<t fpl-id="8" a="08:24" d="08:25"/>
+<t fpl-id="7" a="08:36" d="08:37"/>
+<t fpl-id="2" a="08:49" d=""/>
+</tr>
+<tr name="603" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="17" marcha-serv="2" marcha-n="i1" cl="#12703D"><t fpl-id="2" a="" d="11:05"/>
+<t fpl-id="7" a="11:17" d="11:18"/>
+<t fpl-id="8" a="11:29" d="11:30"/>
+<t fpl-id="5" a="11:42" d=""/>
+</tr>
+<tr name="604" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="18" marcha-serv="2" marcha-n="v1" cl="#12703D"><t fpl-id="5" a="" d="12:12"/>
+<t fpl-id="8" a="12:24" d="12:25"/>
+<t fpl-id="7" a="12:36" d="12:37"/>
+<t fpl-id="2" a="12:49" d=""/>
+</tr>
+<tr name="605" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="19" marcha-serv="2" marcha-n="i2" cl="#12703D"><t fpl-id="2" a="" d="15:05"/>
+<t fpl-id="7" a="15:17" d="15:18"/>
+<t fpl-id="8" a="15:29" d="15:30"/>
+<t fpl-id="5" a="15:42" d=""/>
+</tr>
+<tr name="606" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111100" id="20" marcha-serv="2" marcha-n="v2" cl="#12703D"><t fpl-id="5" a="" d="16:12"/>
+<t fpl-id="8" a="16:24" d="16:25"/>
+<t fpl-id="7" a="16:36" d="16:37"/>
+<t fpl-id="2" a="16:49" d=""/>
+</tr>
+<tr name="71" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="21" marcha-serv="3" marcha-n="i0" cl="#C6201F"><t fpl-id="1" a="" d="09:10"/>
+<t fpl-id="2" a="09:17" d="09:18"/>
+<t fpl-id="3" a="" d="09:23:30"/>
+<t fpl-id="4" a="" d="09:29:30"/>
+<t fpl-id="5" a="09:36:30" d="09:37:30"/>
+<t fpl-id="6" a="09:46" d=""/>
+</tr>
+<tr name="72" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="22" marcha-serv="3" marcha-n="v0" cl="#C6201F"><t fpl-id="6" a="" d="10:51"/>
+<t fpl-id="5" a="10:59:30" d="11:00:30"/>
+<t fpl-id="4" a="" d="11:07:30"/>
+<t fpl-id="3" a="" d="11:13:30"/>
+<t fpl-id="2" a="11:19" d="11:20"/>
+<t fpl-id="1" a="11:27" d=""/>
+</tr>
+<tr name="73" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="23" marcha-serv="3" marcha-n="i1" cl="#C6201F"><t fpl-id="1" a="" d="17:10"/>
+<t fpl-id="2" a="17:17" d="17:18"/>
+<t fpl-id="3" a="" d="17:23:30"/>
+<t fpl-id="4" a="" d="17:29:30"/>
+<t fpl-id="5" a="17:36:30" d="17:37:30"/>
+<t fpl-id="6" a="17:46" d=""/>
+</tr>
+<tr name="74" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="24" marcha-serv="3" marcha-n="v1" cl="#C6201F"><t fpl-id="6" a="" d="18:51"/>
+<t fpl-id="5" a="18:59:30" d="19:00:30"/>
+<t fpl-id="4" a="" d="19:07:30"/>
+<t fpl-id="3" a="" d="19:13:30"/>
+<t fpl-id="2" a="19:19" d="19:20"/>
+<t fpl-id="1" a="19:27" d=""/>
+</tr>
+</trains>
+
+<transitions><tra first="1" next="2" d="1111111"/>
+<tra first="2" next="21" d="1111111"/>
+<tra first="21" next="22" d="1111111"/>
+<tra first="22" next="7" d="1111111"/>
+<tra first="7" next="8" d="1111111"/>
+<tra first="8" next="11" d="1111111"/>
+<tra first="11" next="12" d="1111111"/>
+<tra first="3" next="4" d="1111111"/>
+<tra first="4" next="13" d="1111111"/>
+<tra first="13" next="14" d="1111111"/>
+<tra first="5" next="6" d="1111111"/>
+<tra first="6" next="9" d="1111111"/>
+<tra first="9" next="10" d="1111111"/>
+<tra first="10" next="23" d="1111111"/>
+<tra first="23" next="24" d="1111111"/>
+<tra first="15" next="16" d="1111100"/>
+<tra first="16" next="17" d="1111100"/>
+<tra first="17" next="18" d="1111100"/>
+<tra first="18" next="19" d="1111100"/>
+<tra first="19" next="20" d="1111100"/>
+</transitions>
+<vehicles><veh id="1" name="Rotação 1"><as zid="1" d="1111111"/>
+</veh>
+<veh id="2" name="Rotação 2"><as zid="3" d="1111111"/>
+</veh>
+<veh id="3" name="Rotação 3"><as zid="5" d="1111111"/>
+</veh>
+<veh id="4" name="Rotação 4"><as zid="15" d="1111100"/>
+</veh>
+</vehicles>
+<marcha v="2" dados="{&quot;servs&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;dias&quot;:&quot;1111111&quot;,&quot;vel&quot;:60,&quot;espera&quot;:60,&quot;param&quot;:null,&quot;volta&quot;:1200,&quot;passo&quot;:2,&quot;cada&quot;:7200,&quot;fim&quot;:64800,&quot;cor&quot;:&quot;#0B62AE&quot;,&quot;nome&quot;:&quot;Regional&quot;,&quot;num&quot;:&quot;201&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;4&quot;,&quot;6&quot;],&quot;partida&quot;:21600},{&quot;id&quot;:&quot;2&quot;,&quot;dias&quot;:&quot;1111100&quot;,&quot;vel&quot;:50,&quot;espera&quot;:60,&quot;param&quot;:null,&quot;volta&quot;:1800,&quot;passo&quot;:2,&quot;cada&quot;:14400,&quot;fim&quot;:61500,&quot;cor&quot;:&quot;#12703D&quot;,&quot;nome&quot;:&quot;Regional do vale&quot;,&quot;num&quot;:&quot;601&quot;,&quot;est&quot;:[&quot;2&quot;,&quot;8&quot;,&quot;5&quot;],&quot;partida&quot;:25500},{&quot;id&quot;:&quot;3&quot;,&quot;dias&quot;:&quot;1111111&quot;,&quot;vel&quot;:80,&quot;espera&quot;:60,&quot;param&quot;:[&quot;2&quot;,&quot;5&quot;],&quot;volta&quot;:3900,&quot;passo&quot;:2,&quot;cada&quot;:28800,&quot;fim&quot;:61800,&quot;cor&quot;:&quot;#C6201F&quot;,&quot;nome&quot;:&quot;Rápido&quot;,&quot;num&quot;:&quot;71&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;4&quot;,&quot;6&quot;],&quot;partida&quot;:33000}],&quot;rots&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Rotação 1&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;1&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;2&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;21&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;22&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;7&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;8&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;11&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;12&quot;,&quot;d&quot;:&quot;1111111&quot;}]},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Rotação 2&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;3&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;4&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;13&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;14&quot;,&quot;d&quot;:&quot;1111111&quot;}]},{&quot;id&quot;:&quot;3&quot;,&quot;nome&quot;:&quot;Rotação 3&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;5&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;6&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;9&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;10&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;23&quot;,&quot;d&quot;:&quot;1111111&quot;},{&quot;com&quot;:&quot;24&quot;,&quot;d&quot;:&quot;1111111&quot;}]},{&quot;id&quot;:&quot;4&quot;,&quot;nome&quot;:&quot;Rotação 4&quot;,&quot;itens&quot;:[{&quot;com&quot;:&quot;15&quot;,&quot;d&quot;:&quot;1111100&quot;},{&quot;com&quot;:&quot;16&quot;,&quot;d&quot;:&quot;1111100&quot;},{&quot;com&quot;:&quot;17&quot;,&quot;d&quot;:&quot;1111100&quot;},{&quot;com&quot;:&quot;18&quot;,&quot;d&quot;:&quot;1111100&quot;},{&quot;com&quot;:&quot;19&quot;,&quot;d&quot;:&quot;1111100&quot;},{&quot;com&quot;:&quot;20&quot;,&quot;d&quot;:&quot;1111100&quot;}]}],&quot;variantes&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Obras na Encosta&quot;,&quot;de&quot;:&quot;2027-05-03&quot;,&quot;ate&quot;:&quot;2027-05-14&quot;,&quot;vias&quot;:{&quot;3|4&quot;:0}},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Obras, já resolvidas&quot;,&quot;de&quot;:&quot;2027-05-03&quot;,&quot;ate&quot;:&quot;2027-05-14&quot;,&quot;vias&quot;:{&quot;3|4&quot;:0},&quot;perc&quot;:{&quot;1&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;06:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;06:09&quot;,&quot;d&quot;:&quot;06:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;06:20&quot;,&quot;d&quot;:&quot;06:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;06:29:30&quot;,&quot;d&quot;:&quot;06:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;06:40&quot;,&quot;d&quot;:&quot;06:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;06:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;2&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;07:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;07:19&quot;,&quot;d&quot;:&quot;07:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;07:30&quot;,&quot;d&quot;:&quot;07:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;07:39:30&quot;,&quot;d&quot;:&quot;07:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;07:50&quot;,&quot;d&quot;:&quot;07:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;08:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;3&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;08:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;08:09&quot;,&quot;d&quot;:&quot;08:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;08:20&quot;,&quot;d&quot;:&quot;08:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;08:29:30&quot;,&quot;d&quot;:&quot;08:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;08:40&quot;,&quot;d&quot;:&quot;08:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;08:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;4&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;09:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;09:19&quot;,&quot;d&quot;:&quot;09:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;09:30&quot;,&quot;d&quot;:&quot;09:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;09:39:30&quot;,&quot;d&quot;:&quot;09:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;09:50&quot;,&quot;d&quot;:&quot;09:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;10:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;5&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;10:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;10:09&quot;,&quot;d&quot;:&quot;10:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;10:20&quot;,&quot;d&quot;:&quot;10:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;10:29:30&quot;,&quot;d&quot;:&quot;10:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;10:40&quot;,&quot;d&quot;:&quot;10:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;10:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;6&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;11:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;11:19&quot;,&quot;d&quot;:&quot;11:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;11:30&quot;,&quot;d&quot;:&quot;11:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;11:39:30&quot;,&quot;d&quot;:&quot;11:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;11:50&quot;,&quot;d&quot;:&quot;11:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;12:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;7&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;12:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;12:09&quot;,&quot;d&quot;:&quot;12:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;12:20&quot;,&quot;d&quot;:&quot;12:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;12:29:30&quot;,&quot;d&quot;:&quot;12:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;12:40&quot;,&quot;d&quot;:&quot;12:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;12:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;8&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;13:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;13:19&quot;,&quot;d&quot;:&quot;13:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;13:30&quot;,&quot;d&quot;:&quot;13:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;13:39:30&quot;,&quot;d&quot;:&quot;13:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;13:50&quot;,&quot;d&quot;:&quot;13:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;14:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;9&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;14:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;14:09&quot;,&quot;d&quot;:&quot;14:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;14:20&quot;,&quot;d&quot;:&quot;14:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;14:29:30&quot;,&quot;d&quot;:&quot;14:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;14:40&quot;,&quot;d&quot;:&quot;14:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;14:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;10&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;15:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;15:19&quot;,&quot;d&quot;:&quot;15:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;15:30&quot;,&quot;d&quot;:&quot;15:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;15:39:30&quot;,&quot;d&quot;:&quot;15:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;15:50&quot;,&quot;d&quot;:&quot;15:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;16:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;11&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;16:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;16:09&quot;,&quot;d&quot;:&quot;16:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;16:20&quot;,&quot;d&quot;:&quot;16:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;16:29:30&quot;,&quot;d&quot;:&quot;16:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;16:40&quot;,&quot;d&quot;:&quot;16:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;16:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;12&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;17:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;17:19&quot;,&quot;d&quot;:&quot;17:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;17:30&quot;,&quot;d&quot;:&quot;17:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;17:39:30&quot;,&quot;d&quot;:&quot;17:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;17:50&quot;,&quot;d&quot;:&quot;17:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;18:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;13&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;18:00&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;18:09&quot;,&quot;d&quot;:&quot;18:10&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;18:20&quot;,&quot;d&quot;:&quot;18:20:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;18:29:30&quot;,&quot;d&quot;:&quot;18:30&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;18:40&quot;,&quot;d&quot;:&quot;18:41&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;18:52&quot;,&quot;d&quot;:&quot;&quot;}],&quot;14&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;19:08&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;19:19&quot;,&quot;d&quot;:&quot;19:20&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;19:30&quot;,&quot;d&quot;:&quot;19:30:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;19:39:30&quot;,&quot;d&quot;:&quot;19:40&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;19:50&quot;,&quot;d&quot;:&quot;19:51&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;20:00&quot;,&quot;d&quot;:&quot;&quot;}],&quot;21&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;09:07:30&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;09:14:30&quot;,&quot;d&quot;:&quot;09:15:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;09:23&quot;,&quot;d&quot;:&quot;09:23:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;09:30:30&quot;,&quot;d&quot;:&quot;09:31&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;09:38:30&quot;,&quot;d&quot;:&quot;09:39:30&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;09:48&quot;,&quot;d&quot;:&quot;&quot;}],&quot;22&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;10:52&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;11:00:30&quot;,&quot;d&quot;:&quot;11:01:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;11:09&quot;,&quot;d&quot;:&quot;11:09:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;11:16:30&quot;,&quot;d&quot;:&quot;11:17&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;11:24:30&quot;,&quot;d&quot;:&quot;11:25:30&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;11:32:30&quot;,&quot;d&quot;:&quot;&quot;}],&quot;23&quot;:[{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;17:07:30&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;17:14:30&quot;,&quot;d&quot;:&quot;17:15:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;17:23&quot;,&quot;d&quot;:&quot;17:23:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;17:30:30&quot;,&quot;d&quot;:&quot;17:31&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;17:38:30&quot;,&quot;d&quot;:&quot;17:39:30&quot;},{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;17:48&quot;,&quot;d&quot;:&quot;&quot;}],&quot;24&quot;:[{&quot;fpl-id&quot;:&quot;6&quot;,&quot;a&quot;:&quot;&quot;,&quot;d&quot;:&quot;18:52&quot;},{&quot;fpl-id&quot;:&quot;5&quot;,&quot;a&quot;:&quot;19:00:30&quot;,&quot;d&quot;:&quot;19:01:30&quot;},{&quot;fpl-id&quot;:&quot;8&quot;,&quot;a&quot;:&quot;19:09&quot;,&quot;d&quot;:&quot;19:09:30&quot;},{&quot;fpl-id&quot;:&quot;7&quot;,&quot;a&quot;:&quot;19:16:30&quot;,&quot;d&quot;:&quot;19:17&quot;},{&quot;fpl-id&quot;:&quot;2&quot;,&quot;a&quot;:&quot;19:24:30&quot;,&quot;d&quot;:&quot;19:25:30&quot;},{&quot;fpl-id&quot;:&quot;1&quot;,&quot;a&quot;:&quot;19:32:30&quot;,&quot;d&quot;:&quot;&quot;}]},&quot;horas&quot;:{&quot;16&quot;:[[&quot;&quot;,&quot;08:12&quot;],[&quot;08:24&quot;,&quot;08:29:30&quot;],[&quot;08:40:30&quot;,&quot;08:41:30&quot;],[&quot;08:53:30&quot;,&quot;&quot;]],&quot;18&quot;:[[&quot;&quot;,&quot;12:12&quot;],[&quot;12:24&quot;,&quot;12:29:30&quot;],[&quot;12:40:30&quot;,&quot;12:41:30&quot;],[&quot;12:53:30&quot;,&quot;&quot;]],&quot;20&quot;:[[&quot;&quot;,&quot;16:12&quot;],[&quot;16:24&quot;,&quot;16:29:30&quot;],[&quot;16:40:30&quot;,&quot;16:41:30&quot;],[&quot;16:53:30&quot;,&quot;&quot;]]},&quot;dias&quot;:{&quot;19&quot;:&quot;1111000&quot;,&quot;20&quot;:&quot;1111000&quot;,&quot;25&quot;:&quot;1111111&quot;,&quot;26&quot;:&quot;1111111&quot;,&quot;27&quot;:&quot;1111111&quot;,&quot;28&quot;:&quot;1111111&quot;}}],&quot;cal&quot;:{&quot;de&quot;:&quot;2027-01-01&quot;,&quot;ate&quot;:&quot;2027-12-31&quot;,&quot;feriados&quot;:[{&quot;data&quot;:&quot;2027-01-01&quot;,&quot;nome&quot;:&quot;Ano Novo&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-03-26&quot;,&quot;nome&quot;:&quot;Sexta-feira Santa&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-03-28&quot;,&quot;nome&quot;:&quot;Páscoa&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-04-25&quot;,&quot;nome&quot;:&quot;Dia da Liberdade&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-05-01&quot;,&quot;nome&quot;:&quot;Dia do Trabalhador&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-05-27&quot;,&quot;nome&quot;:&quot;Corpo de Deus&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-06-10&quot;,&quot;nome&quot;:&quot;Dia de Portugal&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-08-15&quot;,&quot;nome&quot;:&quot;Assunção de Nossa Senhora&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-10-05&quot;,&quot;nome&quot;:&quot;Implantação da República&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-11-01&quot;,&quot;nome&quot;:&quot;Todos os Santos&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-12-01&quot;,&quot;nome&quot;:&quot;Restauração da Independência&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-12-08&quot;,&quot;nome&quot;:&quot;Imaculada Conceição&quot;,&quot;como&quot;:6},{&quot;data&quot;:&quot;2027-12-25&quot;,&quot;nome&quot;:&quot;Natal&quot;,&quot;como&quot;:6}]}}"/>
+</jTrainGraph_timetable>

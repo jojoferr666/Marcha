@@ -1,0 +1,75 @@
+{
+ "marcha": 1,
+ "tipo": "material",
+ "nome": "Regional electric multiple unit",
+ "nota": "Three cars, 25 kV. Sample values.",
+ "dados": {
+  "comps": [
+   {
+    "nome": "RE 301",
+    "veics": [
+     0
+    ],
+    "inv": 5,
+    "pontas": true
+   },
+   {
+    "nome": "RE 302",
+    "veics": [
+     1
+    ],
+    "inv": 5,
+    "pontas": true
+   },
+   {
+    "nome": "RE 301 + 302",
+    "veics": [
+     0,
+     1
+    ],
+    "inv": 6,
+    "pontas": true
+   }
+  ],
+  "veics": [
+   {
+    "tipo": "auto",
+    "serie": "RE 300",
+    "num": "301",
+    "tracao": "Elétrica",
+    "tensao": "25 kV 50 Hz",
+    "caixas": 3,
+    "sent": 180,
+    "pe": 160,
+    "acopla": 2,
+    "cadeira": true,
+    "pot": 1700,
+    "esforco": 160,
+    "vmax": 140,
+    "comp": 66,
+    "massa": 118,
+    "freno": 150,
+    "bitola": 1668
+   },
+   {
+    "tipo": "auto",
+    "serie": "RE 300",
+    "num": "302",
+    "tracao": "Elétrica",
+    "tensao": "25 kV 50 Hz",
+    "caixas": 3,
+    "sent": 180,
+    "pe": 160,
+    "acopla": 2,
+    "cadeira": true,
+    "pot": 1700,
+    "esforco": 160,
+    "vmax": 140,
+    "comp": 66,
+    "massa": 118,
+    "freno": 150,
+    "bitola": 1668
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 // Serviços, percursos dos comboios, tempos de marcha, material circulante, rotações, tripulações e transbordos.
 // Acrescenta-se à classe Projeto. Os dados ficam em P.m; o que o .fpl prevê (vehicles, transitions, fpl-tfz) é escrito também lá.
-const soma = (l, f = x => x) => l.reduce((t, x) => t + (f(x) || 0), 0), diasTxt = d => d === '1111111' ? 'todos os dias' : d === '1111100' ? 'dias úteis' : d === '0000010' ? 'sábados' : d === '0000001' ? 'domingos' : d === '0000011' ? 'fim de semana' : ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].filter((_, i) => d[i] === '1').join(', ');
+const soma = (l, f = x => x) => l.reduce((t, x) => t + (f(x) || 0), 0), diasTxt = d => d === '1111111' ? 'todos os dias' : d === '1111100' ? 'dias úteis' : /^0*10*$/.test(d) ? ['segundas', 'terças', 'quartas', 'quintas', 'sextas', 'sábados', 'domingos'][d.indexOf('1')] : d === '0000011' ? 'fim de semana' : ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].filter((_, i) => d[i] === '1').join(', ');
 const TIPOS_VEIC = { loco: 'Locomotiva', auto: 'Automotora', carr: 'Carruagem ou vagão' }, TIPOS_ITEM = { manut: 'manutenção', vazio: 'marcha em vazio', manobra: 'manobra', reserva: 'reserva', pausa: 'pausa' };
 
 alarga({
@@ -45,9 +45,7 @@ alarga({
   // ---- mudar um comboio já criado ----
   mudaPercurso(c, pontos) { // onde o caminho é o mesmo as horas ficam; o resto calcula-se à velocidade média que o comboio tinha
     if (this.linear) throw Error('Num ficheiro de uma só linha o percurso é sempre o mesmo.'); const est = this.caminho(pontos); if (!est || est.length < 2) throw Error('Não há caminho entre essas estações.');
-    const vel = this.velocidade(c), novo = this.horas(est, c.par[0].t1, vel, this.def.espera, null); let j = 0; while (j < est.length && est[j] === c.par[j]?.e) j++;
-    const par = est.map((e, k) => k < j ? { e, a: c.par[k].a, d: c.par[k].d } : novo[k]); if (j) { const ult = c.par[j - 1], d = (ult.d ?? (par[j - 1].d = ult.t1 + (j < est.length ? this.def.espera : 0))) - (novo[j - 1].d ?? novo[j - 1].a); for (const p of par.slice(j)) { if (p.a !== null) p.a += d; if (p.d !== null) p.d += d; } }
-    this.edita(() => { this.poePar(c, par); this.mexido(c); }, 'Mudar percurso');
+    this.vaiPor(c, this.parPara(c, est));
   },
   velocidade(c) { const km = soma(c.par.slice(1), (p, i) => 0) + c.par.slice(1).reduce((t, p, i) => t + this.dist(c.par[i].e, p.e), 0), s = c.par.slice(1).reduce((t, p, i) => t + p.t0 - c.par[i].t1, 0); return s > 0 ? Math.max(5, km / s * 3600) : this.def.vel; },
   km(c) { return c.par.slice(1).reduce((t, p, i) => t + this.dist(c.par[i].e, p.e), 0); },
@@ -70,9 +68,10 @@ alarga({
   composicao(id) { return this.m.comps?.find(v => v.id === id) ?? null; },
   poeLista(lista, d, nome) { return this.edita(() => { const l = this.m[lista] ??= []; let o = d.id && l.find(v => v.id === d.id); if (!o) l.push(o = { id: this.novoId(l) }); for (const [k, v] of Object.entries(d)) if (k !== 'id') if (v === '' || v === null || v === undefined) delete o[k]; else o[k] = v; if (lista === 'comps' || lista === 'rots') this.sincRot(); return o.id; }, nome); },
   tiraDaLista(lista, ids, nome) { this.edita(() => { this.m[lista] = (this.m[lista] ?? []).filter(o => !ids.includes(o.id)); if (lista === 'veics') for (const c of this.m.comps ?? []) c.veics = c.veics.filter(v => !ids.includes(v)); if (lista === 'comps') for (const r of this.m.rots ?? []) if (ids.includes(r.comp)) delete r.comp; if (!this.m[lista].length) delete this.m[lista]; if (lista === 'comps' && this.m.escala) { for (const i of ids) delete this.m.escala.comps[i]; this.m.escala.trocas = this.m.escala.trocas?.filter(t => !ids.includes(t.comp)); } if (lista !== 'turs') this.sincRot(); }, nome); },
-  nomeVeic(v) { return [v.serie, v.num].filter(Boolean).join(' ') || `Veículo ${v.id}`; },
+  nomeVeic(v) { return ([v.serie, v.num].filter(Boolean).join(' ') || `Veículo ${v.id}`) + (v.qt > 1 ? ` (${v.qt})` : ''); },
   dadosComp(id) {
-    const c = this.composicao(id), v = (c?.veics ?? []).map(i => this.veiculo(i)).filter(Boolean), min = k => { const l = v.map(o => +o[k]).filter(x => x > 0); return l.length ? Math.min(...l) : null; }, s = k => soma(v, o => +o[k]);
+    const c = this.composicao(id), v = (c?.veics ?? []).map(i => this.veiculo(i)).filter(Boolean).flatMap(o => o.qt > 1 ? Array(o.qt).fill(o) : [o]), // um registo pode ser um grupo de vagões iguais
+      min = k => { const l = v.map(o => +o[k]).filter(x => x > 0); return l.length ? Math.min(...l) : null; }, s = k => soma(v, o => +o[k]);
     const massa = s('massa') + s('carga'), pot = s('pot'), mot = v.filter(o => o.tipo !== 'carr'); return { n: v.length, caixas: soma(v, o => o.tipo === 'auto' ? +o.caixas || 1 : o.tipo === 'carr' ? 1 : 0), acopla: min('acopla'), comp: s('comp'), massa, freno: massa ? Math.round(s('freno') / massa * 100) : null, vmax: min('vmax'), lugares: s('sent'), pe: s('pe'), pot, tracao: [...new Set(mot.map(o => o.tracao).filter(Boolean))].join(' + '), eletrica: mot.length > 0 && mot.every(o => o.tracao === 'Elétrica'), forca: s('esforco') || null, trator: soma(mot, o => +o.massa), res: ['rA', 'rB', 'rC'].map((k, i) => massa ? soma(v, o => (+o.massa || 0) * (o[k] ?? resistenciaDe(o)[i])) / (s('massa') || 1) : resistenciaDe({})[i]), acel: pot && massa ? Math.max(.15, Math.min(1.1, pot / massa * .055)) : null, semMotor: v.length > 0 && !mot.length };
   },
 
@@ -92,7 +91,7 @@ alarga({
     for (const r of this.m.rots) { const prim = new Map(), x = this.novo('veh', vs, { id: r.id, name: this.composicao(this.compsDaRot(r)[0])?.nome || r.nome }); for (let d = 0; d < 7; d++) { const l = this.itensDoDia(r, d).filter(i => i.c); if (l[0]) prim.set(l[0].c.id, (prim.get(l[0].c.id) ?? '0000000').replace(/./g, (z, k) => k === d ? '1' : z)); l.slice(1).forEach((b, k) => { const a = l[k]; if (a.c.par.at(-1).e !== b.c.par[0].e) return; const ch = `${a.c.id}|${b.c.id}`; pares.set(ch, (pares.get(ch) ?? '0000000').replace(/./g, (z, q) => q === d ? '1' : z)); }); } for (const [zid, d] of prim) this.novo('as', x, { zid, d }); }
     for (const [ch, d] of pares) { const [first, next] = ch.split('|'); this.novo('tra', tr, { first, next, d }); }
   },
-  esqueceComboio(id) { for (const v of this.m.variantes ?? []) { if (v.horas) delete v.horas[id]; if (v.supr) v.supr = v.supr.filter(i => i !== id); } if (this.m.desv) { this.m.desv = this.m.desv.filter(d => d.com !== id); if (!this.m.desv.length) delete this.m.desv; } for (const l of [this.m.rots, this.m.turs]) for (const r of l ?? []) r.itens = r.itens.filter(i => i.com !== id); if (this.m.transb) this.m.transb = this.m.transb.filter(t => t.de !== 'c' + id && t.para !== 'c' + id); },
+  esqueceComboio(id) { for (const v of this.m.variantes ?? []) { for (const k of ['horas', 'perc', 'dias', 'bus']) if (v[k]) delete v[k][id]; if (v.supr) v.supr = v.supr.filter(i => i !== id); } if (this.m.desv) { this.m.desv = this.m.desv.filter(d => d.com !== id); if (!this.m.desv.length) delete this.m.desv; } for (const l of [this.m.rots, this.m.turs]) for (const r of l ?? []) r.itens = r.itens.filter(i => i.com !== id); if (this.m.transb) this.m.transb = this.m.transb.filter(t => t.de !== 'c' + id && t.para !== 'c' + id); },
   itensDoDia(r, dia) { // já com horas e estações, por ordem
     const k = typeof dia === 'number' ? dia : this.tipoDeDia(dia);
     return r.itens.filter(i => i.d[k] === '1').map(i => {

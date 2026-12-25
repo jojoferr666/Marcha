@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Old City" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0" tr="0:2" fpl-vmax="0:120"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+<track name="4"/>
+</sta>
+<sta name="Fountain" fpl-id="2" fpl-rt="0" km="0:5" fpl-pos="200;0" tr="0:2" fpl-vmax="0:120"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Vale Knot" fpl-id="3" fpl-rt="0,1" km="0:10;1:0" fpl-pos="400;0" tr="0:2" fpl-vmax="0:120;1:80">
+
+
+
+
+<track name="1" marcha-comp="240" marcha-plat="Plataforma A"/>
+<track name="2" marcha-comp="240" marcha-plat="Plataforma A"/>
+<track name="3" marcha-comp="240" marcha-plat="Plataforma B"/>
+<track name="4" marcha-comp="240" marcha-plat="Plataforma B"/>
+<track name="5" marcha-comp="240" marcha-plat="Plataforma C"/>
+</sta>
+<sta name="Pine Hollow" fpl-id="4" fpl-rt="0" km="0:16" fpl-pos="640;0" tr="0:2" fpl-vmax="0:120"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Clearmount" fpl-id="5" fpl-rt="0" km="0:23" fpl-pos="920;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Sandy Bar" fpl-id="6" fpl-rt="1" km="1:7.5" fpl-pos="400;300" fpl-vmax="1:80"><track name="1"/>
+</sta>
+<sta name="Estuary" fpl-id="7" fpl-rt="1" km="1:14" fpl-pos="400;560"><track name="1"/>
+<track name="2"/>
+</sta>
+</stations>
+<trains>
+<tr name="301" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="1" marcha-serv="1" marcha-n="i0" cl="#0B62AE"><t fpl-id="1" a="" d="06:05"/>
+<t fpl-id="2" a="06:09:30" d="06:10:30"/>
+<t fpl-id="3" a="06:15" d="06:16"/>
+<t fpl-id="4" a="06:21" d="06:22"/>
+<t fpl-id="5" a="06:28" d=""/>
+</tr>
+<tr name="302" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="2" marcha-serv="1" marcha-n="v0" cl="#0B62AE"><t fpl-id="5" a="" d="06:53"/>
+<t fpl-id="4" a="06:59" d="07:00"/>
+<t fpl-id="3" a="07:05" d="07:06"/>
+<t fpl-id="2" a="07:10:30" d="07:11:30"/>
+<t fpl-id="1" a="07:16" d=""/>
+</tr>
+<tr name="303" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="3" marcha-serv="1" marcha-n="i1" cl="#0B62AE"><t fpl-id="1" a="" d="07:05"/>
+<t fpl-id="2" a="07:09:30" d="07:10:30"/>
+<t fpl-id="3" a="07:15" d="07:16"/>
+<t fpl-id="4" a="07:21" d="07:22"/>
+<t fpl-id="5" a="07:28" d=""/>
+</tr>
+<tr name="304" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="4" marcha-serv="1" marcha-n="v1" cl="#0B62AE"><t fpl-id="5" a="" d="07:53"/>
+<t fpl-id="4" a="07:59" d="08:00"/>
+<t fpl-id="3" a="08:05" d="08:06"/>
+<t fpl-id="2" a="08:10:30" d="08:11:30"/>
+<t fpl-id="1" a="08:16" d=""/>
+</tr>
+<tr name="305" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="5" marcha-serv="1" marcha-n="i2" cl="#0B62AE"><t fpl-id="1" a="" d="08:05"/>
+<t fpl-id="2" a="08:09:30" d="08:10:30"/>
+<t fpl-id="3" a="08:15" d="08:16"/>
+<t fpl-id="4" a="08:21" d="08:22"/>
+<t fpl-id="5" a="08:28" d=""/>
+</tr>
+<tr name="306" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="6" marcha-serv="1" marcha-n="v2" cl="#0B62AE"><t fpl-id="5" a="" d="08:53"/>
+<t fpl-id="4" a="08:59" d="09:00"/>
+<t fpl-id="3" a="09:05" d="09:06"/>
+<t fpl-id="2" a="09:10:30" d="09:11:30"/>
+<t fpl-id="1" a="09:16" d=""/>
+</tr>
+<tr name="307" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="7" marcha-serv="1" marcha-n="i3" cl="#0B62AE"><t fpl-id="1" a="" d="09:05"/>
+<t fpl-id="2" a="09:09:30" d="09:10:30"/>
+<t fpl-id="3" a="09:15" d="09:16"/>
+<t fpl-id="4" a="09:21" d="09:22"/>
+<t fpl-id="5" a="09:28" d=""/>
+</tr>
+<tr name="308" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="8" marcha-serv="1" marcha-n="v3" cl="#0B62AE"><t fpl-id="5" a="" d="09:53"/>
+<t fpl-id="4" a="09:59" d="10:00"/>
+<t fpl-id="3" a="10:05" d="10:06"/>
+<t fpl-id="2" a="10:10:30" d="10:11:30"/>
+<t fpl-id="1" a="10:16" d=""/>
+</tr>
+<tr name="309" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="9" marcha-serv="1" marcha-n="i4" cl="#0B62AE"><t fpl-id="1" a="" d="10:05"/>
+<t fpl-id="2" a="10:09:30" d="10:10:30"/>
+<t fpl-id="3" a="10:15" d="10:16"/>
+<t fpl-id="4" a="10:21" d="10:22"/>
+<t fpl-id="5" a="10:28" d=""/>
+</tr>
+<tr name="310" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="10" marcha-serv="1" marcha-n="v4" cl="#0B62AE"><t fpl-id="5" a="" d="10:53"/>
+<t fpl-id="4" a="10:59" d="11:00"/>
+<t fpl-id="3" a="11:05" d="11:06"/>
+<t fpl-id="2" a="11:10:30" d="11:11:30"/>
+<t fpl-id="1" a="11:16" d=""/>
+</tr>
+<tr name="311" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="11" marcha-serv="1" marcha-n="i5" cl="#0B62AE"><t fpl-id="1" a="" d="11:05"/>
+<t fpl-id="2" a="11:09:30" d="11:10:30"/>
+<t fpl-id="3" a="11:15" d="11:16"/>
+<t fpl-id="4" a="11:21" d="11:22"/>
+<t fpl-id="5" a="11:28" d=""/>
+</tr>
+<tr name="312" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="12" marcha-serv="1" marcha-n="v5" cl="#0B62AE"><t fpl-id="5" a="" d="11:53"/>
+<t fpl-id="4" a="11:59" d="12:00"/>
+<t fpl-id="3" a="12:05" d="12:06"/>
+<t fpl-id="2" a="12:10:30" d="12:11:30"/>
+<t fpl-id="1" a="12:16" d=""/>
+</tr>
+<tr name="313" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="13" marcha-serv="1" marcha-n="i6" cl="#0B62AE"><t fpl-id="1" a="" d="12:05"/>
+<t fpl-id="2" a="12:09:30" d="12:10:30"/>
+<t fpl-id="3" a="12:15" d="12:16"/>
+<t fpl-id="4" a="12:21" d="12:22"/>
+<t fpl-id="5" a="12:28" d=""/>
+</tr>
+<tr name="314" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="14" marcha-serv="1" marcha-n="v6" cl="#0B62AE"><t fpl-id="5" a="" d="12:53"/>
+<t fpl-id="4" a="12:59" d="13:00"/>
+<t fpl-id="3" a="13:05" d="13:06"/>
+<t fpl-id="2" a="13:10:30" d="13:11:30"/>
+<t fpl-id="1" a="13:16" d=""/>
+</tr>
+<tr name="315" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="15" marcha-serv="1" marcha-n="i7" cl="#0B62AE"><t fpl-id="1" a="" d="13:05"/>
+<t fpl-id="2" a="13:09:30" d="13:10:30"/>
+<t fpl-id="3" a="13:15" d="13:16"/>
+<t fpl-id="4" a="13:21" d="13:22"/>
+<t fpl-id="5" a="13:28" d=""/>
+</tr>
+<tr name="316" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="16" marcha-serv="1" marcha-n="v7" cl="#0B62AE"><t fpl-id="5" a="" d="13:53"/>
+<t fpl-id="4" a="13:59" d="14:00"/>
+<t fpl-id="3" a="14:05" d="14:06"/>
+<t fpl-id="2" a="14:10:30" d="14:11:30"/>
+<t fpl-id="1" a="14:16" d=""/>
+</tr>
+<tr name="317" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="17" marcha-serv="1" marcha-n="i8" cl="#0B62AE"><t fpl-id="1" a="" d="14:05"/>
+<t fpl-id="2" a="14:09:30" d="14:10:30"/>
+<t fpl-id="3" a="14:15" d="14:16"/>
+<t fpl-id="4" a="14:21" d="14:22"/>
+<t fpl-id="5" a="14:28" d=""/>
+</tr>
+<tr name="318" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="18" marcha-serv="1" marcha-n="v8" cl="#0B62AE"><t fpl-id="5" a="" d="14:53"/>
+<t fpl-id="4" a="14:59" d="15:00"/>
+<t fpl-id="3" a="15:05" d="15:06"/>
+<t fpl-id="2" a="15:10:30" d="15:11:30"/>
+<t fpl-id="1" a="15:16" d=""/>
+</tr>
+<tr name="319" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="19" marcha-serv="1" marcha-n="i9" cl="#0B62AE"><t fpl-id="1" a="" d="15:05"/>
+<t fpl-id="2" a="15:09:30" d="15:10:30"/>
+<t fpl-id="3" a="15:15" d="15:16"/>
+<t fpl-id="4" a="15:21" d="15:22"/>
+<t fpl-id="5" a="15:28" d=""/>
+</tr>
+<tr name="320" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="20" marcha-serv="1" marcha-n="v9" cl="#0B62AE"><t fpl-id="5" a="" d="15:53"/>
+<t fpl-id="4" a="15:59" d="16:00"/>
+<t fpl-id="3" a="16:05" d="16:06"/>
+<t fpl-id="2" a="16:10:30" d="16:11:30"/>
+<t fpl-id="1" a="16:16" d=""/>
+</tr>
+<tr name="321" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="21" marcha-serv="1" marcha-n="i10" cl="#0B62AE"><t fpl-id="1" a="" d="16:05"/>
+<t fpl-id="2" a="16:09:30" d="16:10:30"/>
+<t fpl-id="3" a="16:15" d="16:16"/>
+<t fpl-id="4" a="16:21" d="16:22"/>
+<t fpl-id="5" a="16:28" d=""/>
+</tr>
+<tr name="322" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="22" marcha-serv="1" marcha-n="v10" cl="#0B62AE"><t fpl-id="5" a="" d="16:53"/>
+<t fpl-id="4" a="16:59" d="17:00"/>
+<t fpl-id="3" a="17:05" d="17:06"/>
+<t fpl-id="2" a="17:10:30" d="17:11:30"/>
+<t fpl-id="1" a="17:16" d=""/>
+</tr>
+<tr name="323" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="23" marcha-serv="1" marcha-n="i11" cl="#0B62AE"><t fpl-id="1" a="" d="17:05"/>
+<t fpl-id="2" a="17:09:30" d="17:10:30"/>
+<t fpl-id="3" a="17:15" d="17:16"/>
+<t fpl-id="4" a="17:21" d="17:22"/>
+<t fpl-id="5" a="17:28" d=""/>
+</tr>
+<tr name="324" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="24" marcha-serv="1" marcha-n="v11" cl="#0B62AE"><t fpl-id="5" a="" d="17:53"/>
+<t fpl-id="4" a="17:59" d="18:00"/>
+<t fpl-id="3" a="18:05" d="18:06"/>
+<t fpl-id="2" a="18:10:30" d="18:11:30"/>
+<t fpl-id="1" a="18:16" d=""/>
+</tr>
+<tr name="325" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="25" marcha-serv="1" marcha-n="i12" cl="#0B62AE"><t fpl-id="1" a="" d="18:05"/>
+<t fpl-id="2" a="18:09:30" d="18:10:30"/>
+<t fpl-id="3" a="18:15" d="18:16"/>
+<t fpl-id="4" a="18:21" d="18:22"/>
+<t fpl-id="5" a="18:28" d=""/>
+</tr>
+<tr name="326" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="26" marcha-serv="1" marcha-n="v12" cl="#0B62AE"><t fpl-id="5" a="" d="18:53"/>
+<t fpl-id="4" a="18:59" d="19:00"/>
+<t fpl-id="3" a="19:05" d="19:06"/>
+<t fpl-id="2" a="19:10:30" d="19:11:30"/>
+<t fpl-id="1" a="19:16" d=""/>
+</tr>
+<tr name="327" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="27" marcha-serv="1" marcha-n="i13" cl="#0B62AE"><t fpl-id="1" a="" d="19:05"/>
+<t fpl-id="2" a="19:09:30" d="19:10:30"/>
+<t fpl-id="3" a="19:15" d="19:16"/>
+<t fpl-id="4" a="19:21" d="19:22"/>
+<t fpl-id="5" a="19:28" d=""/>
+</tr>
+<tr name="328" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="28" marcha-serv="1" marcha-n="v13" cl="#0B62AE"><t fpl-id="5" a="" d="19:53"/>
+<t fpl-id="4" a="19:59" d="20:00"/>
+<t fpl-id="3" a="20:05" d="20:06"/>
+<t fpl-id="2" a="20:10:30" d="20:11:30"/>
+<t fpl-id="1" a="20:16" d=""/>
+</tr>
+<tr name="329" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="29" marcha-serv="1" marcha-n="i14" cl="#0B62AE"><t fpl-id="1" a="" d="20:05"/>
+<t fpl-id="2" a="20:09:30" d="20:10:30"/>
+<t fpl-id="3" a="20:15" d="20:16"/>
+<t fpl-id="4" a="20:21" d="20:22"/>
+<t fpl-id="5" a="20:28" d=""/>
+</tr>
+<tr name="330" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="30" marcha-serv="1" marcha-n="v14" cl="#0B62AE"><t fpl-id="5" a="" d="20:53"/>
+<t fpl-id="4" a="20:59" d="21:00"/>
+<t fpl-id="3" a="21:05" d="21:06"/>
+<t fpl-id="2" a="21:10:30" d="21:11:30"/>
+<t fpl-id="1" a="21:16" d=""/>
+</tr>
+<tr name="851" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="31" marcha-serv="2" marcha-n="i0" cl="#B45309"><t fpl-id="7" a="" d="05:59"/>
+<t fpl-id="6" a="06:07" d="06:08"/>
+<t fpl-id="3" a="06:17" d=""/>
+</tr>
+<tr name="852" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="32" marcha-serv="2" marcha-n="v0" cl="#B45309"><t fpl-id="3" a="" d="06:27"/>
+<t fpl-id="6" a="06:36" d="06:37"/>
+<t fpl-id="7" a="06:45" d=""/>
+</tr>
+<tr name="853" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="33" marcha-serv="2" marcha-n="i1" cl="#B45309"><t fpl-id="7" a="" d="06:59"/>
+<t fpl-id="6" a="07:07" d="07:08"/>
+<t fpl-id="3" a="07:17" d=""/>
+</tr>
+<tr name="854" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="34" marcha-serv="2" marcha-n="v1" cl="#B45309"><t fpl-id="3" a="" d="07:27"/>
+<t fpl-id="6" a="07:36" d="07:37"/>
+<t fpl-id="7" a="07:45" d=""/>
+</tr>
+<tr name="855" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="35" marcha-serv="2" marcha-n="i2" cl="#B45309"><t fpl-id="7" a="" d="07:59"/>
+<t fpl-id="6" a="08:07" d="08:08"/>
+<t fpl-id="3" a="08:17" d=""/>
+</tr>
+<tr name="856" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="36" marcha-serv="2" marcha-n="v2" cl="#B45309"><t fpl-id="3" a="" d="08:27"/>
+<t fpl-id="6" a="08:36" d="08:37"/>
+<t fpl-id="7" a="08:45" d=""/>
+</tr>
+<tr name="857" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="37" marcha-serv="2" marcha-n="i3" cl="#B45309"><t fpl-id="7" a="" d="08:59"/>
+<t fpl-id="6" a="09:07" d="09:08"/>
+<t fpl-id="3" a="09:17" d=""/>
+</tr>
+<tr name="858" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="38" marcha-serv="2" marcha-n="v3" cl="#B45309"><t fpl-id="3" a="" d="09:27"/>
+<t fpl-id="6" a="09:36" d="09:37"/>
+<t fpl-id="7" a="09:45" d=""/>
+</tr>
+<tr name="859" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="39" marcha-serv="2" marcha-n="i4" cl="#B45309"><t fpl-id="7" a="" d="09:59"/>
+<t fpl-id="6" a="10:07" d="10:08"/>
+<t fpl-id="3" a="10:17" d=""/>
+</tr>
+<tr name="860" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="40" marcha-serv="2" marcha-n="v4" cl="#B45309"><t fpl-id="3" a="" d="10:27"/>
+<t fpl-id="6" a="10:36" d="10:37"/>
+<t fpl-id="7" a="10:45" d=""/>
+</tr>
+<tr name="861" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="41" marcha-serv="2" marcha-n="i5" cl="#B45309"><t fpl-id="7" a="" d="10:59"/>
+<t fpl-id="6" a="11:07" d="11:08"/>
+<t fpl-id="3" a="11:17" d=""/>
+</tr>
+<tr name="862" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="42" marcha-serv="2" marcha-n="v5" cl="#B45309"><t fpl-id="3" a="" d="11:27"/>
+<t fpl-id="6" a="11:36" d="11:37"/>
+<t fpl-id="7" a="11:45" d=""/>
+</tr>
+<tr name="863" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="43" marcha-serv="2" marcha-n="i6" cl="#B45309"><t fpl-id="7" a="" d="11:59"/>
+<t fpl-id="6" a="12:07" d="12:08"/>
+<t fpl-id="3" a="12:17" d=""/>
+</tr>
+<tr name="864" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="44" marcha-serv="2" marcha-n="v6" cl="#B45309"><t fpl-id="3" a="" d="12:27"/>
+<t fpl-id="6" a="12:36" d="12:37"/>
+<t fpl-id="7" a="12:45" d=""/>
+</tr>
+<tr name="865" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="45" marcha-serv="2" marcha-n="i7" cl="#B45309"><t fpl-id="7" a="" d="12:59"/>
+<t fpl-id="6" a="13:07" d="13:08"/>
+<t fpl-id="3" a="13:17" d=""/>
+</tr>
+<tr name="866" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="46" marcha-serv="2" marcha-n="v7" cl="#B45309"><t fpl-id="3" a="" d="13:27"/>
+<t fpl-id="6" a="13:36" d="13:37"/>
+<t fpl-id="7" a="13:45" d=""/>
+</tr>
+<tr name="867" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="47" marcha-serv="2" marcha-n="i8" cl="#B45309"><t fpl-id="7" a="" d="13:59"/>
+<t fpl-id="6" a="14:07" d="14:08"/>
+<t fpl-id="3" a="14:17" d=""/>
+</tr>
+<tr name="868" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="48" marcha-serv="2" marcha-n="v8" cl="#B45309"><t fpl-id="3" a="" d="14:27"/>
+<t fpl-id="6" a="14:36" d="14:37"/>
+<t fpl-id="7" a="14:45" d=""/>
+</tr>
+<tr name="869" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="49" marcha-serv="2" marcha-n="i9" cl="#B45309"><t fpl-id="7" a="" d="14:59"/>
+<t fpl-id="6" a="15:07" d="15:08"/>
+<t fpl-id="3" a="15:17" d=""/>
+</tr>
+<tr name="870" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="50" marcha-serv="2" marcha-n="v9" cl="#B45309"><t fpl-id="3" a="" d="15:27"/>
+<t fpl-id="6" a="15:36" d="15:37"/>
+<t fpl-id="7" a="15:45" d=""/>
+</tr>
+<tr name="871" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="51" marcha-serv="2" marcha-n="i10" cl="#B45309"><t fpl-id="7" a="" d="15:59"/>
+<t fpl-id="6" a="16:07" d="16:08"/>
+<t fpl-id="3" a="16:17" d=""/>
+</tr>
+<tr name="872" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="52" marcha-serv="2" marcha-n="v10" cl="#B45309"><t fpl-id="3" a="" d="16:27"/>
+<t fpl-id="6" a="16:36" d="16:37"/>
+<t fpl-id="7" a="16:45" d=""/>
+</tr>
+<tr name="873" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="53" marcha-serv="2" marcha-n="i11" cl="#B45309"><t fpl-id="7" a="" d="16:59"/>
+<t fpl-id="6" a="17:07" d="17:08"/>
+<t fpl-id="3" a="17:17" d=""/>
+</tr>
+<tr name="874" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="54" marcha-serv="2" marcha-n="v11" cl="#B45309"><t fpl-id="3" a="" d="17:27"/>
+<t fpl-id="6" a="17:36" d="17:37"/>
+<t fpl-id="7" a="17:45" d=""/>
+</tr>
+<tr name="875" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="55" marcha-serv="2" marcha-n="i12" cl="#B45309"><t fpl-id="7" a="" d="17:59"/>
+<t fpl-id="6" a="18:07" d="18:08"/>
+<t fpl-id="3" a="18:17" d=""/>
+</tr>
+<tr name="876" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="56" marcha-serv="2" marcha-n="v12" cl="#B45309"><t fpl-id="3" a="" d="18:27"/>
+<t fpl-id="6" a="18:36" d="18:37"/>
+<t fpl-id="7" a="18:45" d=""/>
+</tr>
+<tr name="877" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="57" marcha-serv="2" marcha-n="i13" cl="#B45309"><t fpl-id="7" a="" d="18:59"/>
+<t fpl-id="6" a="19:07" d="19:08"/>
+<t fpl-id="3" a="19:17" d=""/>
+</tr>
+<tr name="878" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="58" marcha-serv="2" marcha-n="v13" cl="#B45309"><t fpl-id="3" a="" d="19:27"/>
+<t fpl-id="6" a="19:36" d="19:37"/>
+<t fpl-id="7" a="19:45" d=""/>
+</tr>
+<tr name="879" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="59" marcha-serv="2" marcha-n="i14" cl="#B45309"><t fpl-id="7" a="" d="19:59"/>
+<t fpl-id="6" a="20:07" d="20:08"/>
+<t fpl-id="3" a="20:17" d=""/>
+</tr>
+<tr name="880" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="60" marcha-serv="2" marcha-n="v14" cl="#B45309"><t fpl-id="3" a="" d="20:27"/>
+<t fpl-id="6" a="20:36" d="20:37"/>
+<t fpl-id="7" a="20:45" d=""/>
+</tr>
+<tr name="51" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="61" marcha-serv="3" marcha-n="i0" cl="#A61C1C"><t fpl-id="1" a="" d="07:32"/>
+<t fpl-id="2" a="07:35" d="07:36"/>
+<t fpl-id="3" a="07:39" d="07:40"/>
+<t fpl-id="4" a="07:43:30" d="07:44:30"/>
+<t fpl-id="5" a="07:48:30" d=""/>
+</tr>
+<tr name="52" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="62" marcha-serv="3" marcha-n="v0" cl="#A61C1C"><t fpl-id="5" a="" d="08:18:30"/>
+<t fpl-id="4" a="08:22:30" d="08:23:30"/>
+<t fpl-id="3" a="08:27" d="08:28"/>
+<t fpl-id="2" a="08:31" d="08:32"/>
+<t fpl-id="1" a="08:35" d=""/>
+</tr>
+<tr name="53" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="63" marcha-serv="3" marcha-n="i1" cl="#A61C1C"><t fpl-id="1" a="" d="11:32"/>
+<t fpl-id="2" a="11:35" d="11:36"/>
+<t fpl-id="3" a="11:39" d="11:40"/>
+<t fpl-id="4" a="11:43:30" d="11:44:30"/>
+<t fpl-id="5" a="11:48:30" d=""/>
+</tr>
+<tr name="54" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="64" marcha-serv="3" marcha-n="v1" cl="#A61C1C"><t fpl-id="5" a="" d="12:18:30"/>
+<t fpl-id="4" a="12:22:30" d="12:23:30"/>
+<t fpl-id="3" a="12:27" d="12:28"/>
+<t fpl-id="2" a="12:31" d="12:32"/>
+<t fpl-id="1" a="12:35" d=""/>
+</tr>
+<tr name="55" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="65" marcha-serv="3" marcha-n="i2" cl="#A61C1C"><t fpl-id="1" a="" d="15:32"/>
+<t fpl-id="2" a="15:35" d="15:36"/>
+<t fpl-id="3" a="15:39" d="15:40"/>
+<t fpl-id="4" a="15:43:30" d="15:44:30"/>
+<t fpl-id="5" a="15:48:30" d=""/>
+</tr>
+<tr name="56" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="66" marcha-serv="3" marcha-n="v2" cl="#A61C1C"><t fpl-id="5" a="" d="16:18:30"/>
+<t fpl-id="4" a="16:22:30" d="16:23:30"/>
+<t fpl-id="3" a="16:27" d="16:28"/>
+<t fpl-id="2" a="16:31" d="16:32"/>
+<t fpl-id="1" a="16:35" d=""/>
+</tr>
+<tr name="57" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="67" marcha-serv="3" marcha-n="i3" cl="#A61C1C"><t fpl-id="1" a="" d="19:32"/>
+<t fpl-id="2" a="19:35" d="19:36"/>
+<t fpl-id="3" a="19:39" d="19:40"/>
+<t fpl-id="4" a="19:43:30" d="19:44:30"/>
+<t fpl-id="5" a="19:48:30" d=""/>
+</tr>
+<tr name="58" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="68" marcha-serv="3" marcha-n="v3" cl="#A61C1C"><t fpl-id="5" a="" d="20:18:30"/>
+<t fpl-id="4" a="20:22:30" d="20:23:30"/>
+<t fpl-id="3" a="20:27" d="20:28"/>
+<t fpl-id="2" a="20:31" d="20:32"/>
+<t fpl-id="1" a="20:35" d=""/>
+</tr>
+<tr name="990" fpl-tfz="" fpl-mbr="" fpl-last="" cm="" d="1111111" id="69" cl="#6B21A8"><t fpl-id="3" a="" d="10:00"/>
+<t fpl-id="6" a="10:10" d="10:10:30"/>
+<t fpl-id="7" a="10:19" d=""/>
+</tr>
+</trains>
+<transitions/>
+<marcha v="2" dados="{&quot;servs&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;dias&quot;:&quot;1111111&quot;,&quot;vel&quot;:70,&quot;espera&quot;:60,&quot;param&quot;:null,&quot;volta&quot;:1500,&quot;passo&quot;:2,&quot;cada&quot;:3600,&quot;fim&quot;:72300,&quot;cor&quot;:&quot;#0B62AE&quot;,&quot;nome&quot;:&quot;Regional&quot;,&quot;num&quot;:&quot;301&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;5&quot;],&quot;partida&quot;:21900},{&quot;id&quot;:&quot;2&quot;,&quot;dias&quot;:&quot;1111111&quot;,&quot;vel&quot;:50,&quot;espera&quot;:60,&quot;param&quot;:null,&quot;volta&quot;:600,&quot;passo&quot;:2,&quot;cada&quot;:3600,&quot;fim&quot;:71940,&quot;cor&quot;:&quot;#B45309&quot;,&quot;nome&quot;:&quot;Branch&quot;,&quot;num&quot;:&quot;851&quot;,&quot;est&quot;:[&quot;7&quot;,&quot;3&quot;],&quot;partida&quot;:21540},{&quot;id&quot;:&quot;3&quot;,&quot;dias&quot;:&quot;1111111&quot;,&quot;vel&quot;:100,&quot;espera&quot;:60,&quot;param&quot;:null,&quot;volta&quot;:1800,&quot;passo&quot;:2,&quot;cada&quot;:14400,&quot;fim&quot;:70320,&quot;cor&quot;:&quot;#A61C1C&quot;,&quot;nome&quot;:&quot;Fast&quot;,&quot;num&quot;:&quot;51&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;5&quot;],&quot;partida&quot;:27120}],&quot;pref&quot;:{&quot;1|3|1&quot;:&quot;2&quot;,&quot;1|3|-1&quot;:&quot;4&quot;,&quot;2|3|1&quot;:&quot;1&quot;,&quot;2|3|-1&quot;:&quot;1&quot;,&quot;3|3|1&quot;:&quot;1&quot;,&quot;3|3|-1&quot;:&quot;4&quot;,&quot;1|1|1&quot;:&quot;1&quot;,&quot;1|1|-1&quot;:&quot;3&quot;,&quot;3|1|1&quot;:&quot;2&quot;,&quot;3|1|-1&quot;:&quot;4&quot;,&quot;1|5|1&quot;:&quot;1&quot;,&quot;1|5|-1&quot;:&quot;2&quot;,&quot;3|5|1&quot;:&quot;2&quot;,&quot;3|5|-1&quot;:&quot;3&quot;}}"/>
+</jTrainGraph_timetable>

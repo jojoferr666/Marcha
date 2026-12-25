@@ -12,6 +12,15 @@ alarga({
   poeQuadro(k, ch, v) { this.edita(() => { const q = this.m.quadro ??= {}; if (ch === null) { if (v) q[k] = v; else delete q[k]; } else { (q[k] ??= {})[ch] = v; } if (!Object.keys(q).length) delete this.m.quadro; }, 'Desenho do Quadro'); },
   // ---- agulhas ----
   // por onde passa um comboio na ponta da estação, entre a via `nome` e a linha para viz. null se não se souber a via
+  aguDe(e) { return this.m.agus?.[e.id] ?? this.def.agu; }, // segundos nas agulhas: os da estação ou os do projeto
+  poeAgu(e, s) { this.edita(() => { const m = this.m.agus ??= {}; if (s === null) delete m[e.id]; else m[e.id] = s; if (!Object.keys(m).length) delete this.m.agus; }, 'Tempo nas agulhas'); },
+  // agulhas cruzadas em vias que ninguém marcou: a via é a que o Marcha escolheu nesse dia
+  verAgulhas() {
+    if (!this.def.regras.agulha || this.comboios.length > 3000) return []; const r = new Map(), I = this.def.itin, feitos = new Set(); for (let d = 0; d < 7; d++) { const ch = this.comboios.map(c => c.dias[d]).join(''); if (feitos.has(ch)) continue; feitos.add(ch);
+      for (const [id, l] of this.ocupacaoDia(d)) { const e = this.porId.get(id), G = this.aguDe(e); if (e.tr.length < 2 || !G) continue; const ms = []; for (const o of l) { if (o.mat || !o.via) continue; const p = o.c.par, k = o.k, a = k && this.movimento(e, p[k - 1].e, o.via, false), s = p[k + 1] && this.movimento(e, p[k + 1].e, o.via, true); if (a) ms.push({ c: o.c, k, auto: !!o.auto, via: o.via, de: p[k].t0 - G - I, a: p[k].t0, m: a }); if (s) ms.push({ c: o.c, k, auto: !!o.auto, via: o.via, de: p[k].t1, a: p[k].t1 + G, m: s, sai: true }); }
+        ms.sort((x, y) => x.de - y.de); ms.forEach((x, i) => { for (let j = i + 1; j < ms.length && ms[j].de < x.a; j++) { const y = ms[j]; if (x.c === y.c || !(x.auto || y.auto) || !this.cruzam(x.m, y.m)) continue; const k = `${x.c.i}|${y.c.i}|${id}`; if (r.has(k)) continue; const m = o => `o ${o.c.nome} ${o.sai ? 'sai da' : 'entra na'} via ${o.via}${o.auto ? ' (escolhida pelo Marcha)' : ''}`; r.set(k, { tipo: 'dados', leve: true, titulo: `${x.c.nome} e ${y.c.nome} podem cruzar-se nas agulhas de ${e.nome}`, texto: `Às ${fmtHora(y.de)}, ${m(x)} e ${m(y)}. Marca as vias para teres a certeza.`, com: x.auto ? x.c : y.c, est: e, t: y.de }); } }); } }
+    const por = new Map(); for (const v of r.values()) por.set(v.est, [...por.get(v.est) ?? [], v]); return [...por].flatMap(([e, l]) => l.length < 4 ? l : [{ ...l[0], titulo: `${l.length} cruzamentos possíveis nas agulhas de ${e.nome}`, texto: `O primeiro: ${l[0].texto.replace(/^Às/, 'às')}` }]);
+  },
   movimento(e, viz, nome, sai) {
     const m = this.memoM ??= new Map(), ch = `${e.id}|${viz.id}|${nome}|${sai ? 1 : 0}`; let r = m.get(ch); if (r !== undefined) return r; const q = e.tr.findIndex(t => t.nome === nome), t = this.trocos.get(`${e.id}|${viz.id}`);
     if (q < 0 || !t) r = null; else { const p = this.planta(), a = p.aresta(e.id, viz.id), s = this.saidaDe(e, viz, q, sai), esq = a.b.e === e; r = { lado: esq ? -1 : 1, a, lo: Math.min(s.j, s.por), hi: Math.max(s.j, s.por), y: (esq ? a.yb : a.ya) + desvioVia(s.por, a.v.length), q }; } m.set(ch, r); return r;

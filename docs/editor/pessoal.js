@@ -87,7 +87,7 @@ alarga({
   },
   // comboios desse dia que ainda não estão em nenhuma rotação, ou sem pessoas que cheguem de uma função
   semRotacao(d, lista = 'rots', f = 'maq') {
-    const n = new Map(), F = lista === 'turs' ? this.funcao(f) : null; for (const r of F ? this.turnosDe(F.id) : this.rots) for (const i of r.itens) if (i.com && i.d[d] === '1') n.set(i.com, (n.get(i.com) ?? 0) + 1); return this.comboios.filter(c => this.anda(c, d) && (n.get(c.id) ?? 0) < (F ? this.precisa(c, F) : 1));
+    const n = new Map(), F = lista === 'turs' ? this.funcao(f) : null; for (const r of F ? this.turnosDe(F.id) : this.rots) for (const i of r.itens) if (i.com && i.d[d] === '1') n.set(i.com, (n.get(i.com) ?? 0) + 1); return this.comboios.filter(c => !c.bus && !c.suprimido && this.anda(c, d) && (n.get(c.id) ?? 0) < (F ? this.precisa(c, F) : 1));
   },
   turnosAutomaticos(fid) { // cada comboio vai para quem está há menos tempo à espera nessa estação, sem furar as regras
     const f = this.funcao(fid); return this.mudaRots(l => {

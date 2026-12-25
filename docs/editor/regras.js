@@ -6,13 +6,13 @@ alarga({
   // ---- regras de apresentação e de filtragem ----
   campoDe(c, campo) { return campo === 'serv' ? this.servico(c.serv)?.nome ?? '' : campo === 'dias' ? diasTxt(c.dias) : campo === 'comp' ? this.composicaoDe(c)?.nome ?? '' : campo === 'nota' ? c.nota : campo === 'destino' ? c.par.at(-1)?.e.nome ?? '' : c.nome; },
   aspetoDe(c) { // o estilo do comboio, ou o que uma regra mandar; em cada coisa vale a primeira regra que a define
-    const m = this.aspetos ??= new Map(); let a = m.get(c); if (a) return a; a = { cor: c.cor, esp: c.estilo.esp, traco: c.estilo.traco, num: c.estilo.num, mostra: c.estilo.mostra }; const foi = new Set();
+    const m = this.aspetos ??= new Map(); let a = m.get(c); if (a) return a; a = { cor: c.cor, esp: c.estilo.esp, traco: c.bus ? 2 : c.estilo.traco, num: c.estilo.num, mostra: c.estilo.mostra }; const foi = new Set();
     for (const r of this.m.aspeto ?? []) if (cumpre(r, this.campoDe(c, r.campo))) for (const k of ['cor', 'esp', 'traco', 'num', 'mostra']) if (r[k] !== undefined && r[k] !== null && r[k] !== '' && !foi.has(k)) { a[k] = r[k]; foi.add(k); } m.set(c, a); return a;
   },
   visivel(doc, o) { const que = o.par ? 'comboio' : 'estacao'; return !(this.m.filtros ?? []).some(f => f.que === que && f.docs.includes(doc) && cumpre(f, o.nome)); },
 
   // tudo o que há para ver: { tipo, titulo, texto, com, est, conf, rot, dia }. tipo: conflito, dados, material, rotacao, transbordo
-  get verificacoes() { return this.verif ??= [...this.conflitos.map(f => { const t = textoConflito(f); return { tipo: 'conflito', titulo: t.titulo, texto: t.texto, com: f.x.c, est: f.e0, conf: f, t: f.de }; }), ...(this.def.regras.dados ? [...this.verDados(), ...this.verTravessias()] : []), ...(this.def.regras.material ? this.verMaterial() : []), ...(this.def.regras.rotacoes ? [...this.verRotacoes('rots'), ...this.verTurnos(), ...(this.m.rots ? [...this.verDormemFora(), ...this.verEscala(), ...this.verNoites()] : [])] : []), ...(this.def.regras.transbordos ? this.verTransbordos() : [])]; },
+  get verificacoes() { return this.verif ??= [...this.conflitos.map(f => { const t = textoConflito(f); return { tipo: 'conflito', titulo: t.titulo, texto: t.texto, com: f.x.c, est: f.e0, conf: f, t: f.de }; }), ...(this.def.regras.dados ? [...this.verDados(), ...this.verTravessias(), ...this.verAgulhas()] : []), ...(this.def.regras.material ? [...this.verMaterial(), ...this.verParque()] : []), ...(this.def.regras.rotacoes ? [...this.verRotacoes('rots'), ...this.verTurnos(), ...(this.m.rots ? [...this.verDormemFora(), ...this.verEscala(), ...this.verNoites()] : [])] : []), ...(this.def.regras.transbordos ? this.verTransbordos() : [])]; },
   verDados() {
     const r = [], poe = (titulo, texto, o) => r.push({ tipo: 'dados', titulo, texto, ...o }), cod = new Map();
     for (const e of this.estacoes) { if (e.cod) { if (cod.has(e.cod)) poe(`Abreviatura ${e.cod} repetida`, `${cod.get(e.cod).nome} e ${e.nome} têm a mesma abreviatura.`, { est: e }); else cod.set(e.cod, e); } if (!e.nome.trim()) poe('Estação sem nome', 'Uma estação não tem nome.', { est: e }); }
@@ -53,7 +53,7 @@ alarga({
 
   // ---- números ----
   numeros(dia) {
-    const cs = this.comboios.filter(c => this.anda(c, dia) && c.par.length > 1), km = soma(cs, c => this.km(c)), ev = cs.flatMap(c => [[c.par[0].t1, 1], [c.par.at(-1).t0, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let n = 0, max = 0, quando = 0; for (const [t, v] of ev) { n += v; if (n > max) { max = n; quando = t; } }
+    const cs = this.comboios.filter(c => !c.bus && !c.suprimido && this.anda(c, dia) && c.par.length > 1), km = soma(cs, c => this.km(c)), ev = cs.flatMap(c => [[c.par[0].t1, 1], [c.par.at(-1).t0, -1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let n = 0, max = 0, quando = 0; for (const [t, v] of ev) { n += v; if (n > max) { max = n; quando = t; } }
     const grupos = new Map(); for (const c of cs) { const g = this.servico(c.serv)?.nome ?? 'Sem serviço', o = grupos.get(g) ?? { nome: g, n: 0, km: 0, s: 0 }; o.n++; o.km += this.km(c); o.s += c.par.at(-1).t0 - c.par[0].t1; grupos.set(g, o); }
     const tro = [...this.trocos].filter(([, t]) => t.sentido > 0).map(([ch, t]) => { const [a, b] = ch.split('|').map(i => this.porId.get(i)), l = cs.flatMap(c => c.par.slice(1).map((p, k) => [c.par[k], p]).filter(([p, q]) => (p.e === a && q.e === b) || (p.e === b && q.e === a)).map(([p, q]) => q.t0 - p.t1)); return { a, b, t, n: l.length, uso: soma(l) / Math.max(1, t.vias) / 72000 }; }).filter(o => o.n).sort((x, y) => y.uso - x.uso);
     const est = this.estacoes.map(e => ({ e, n: cs.filter(c => c.par.some(p => p.e === e && (p.a !== null || p === c.par[0]))).length })).filter(o => o.n).sort((a, b) => b.n - a.n);
