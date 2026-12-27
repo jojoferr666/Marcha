@@ -15,6 +15,8 @@ contextBridge.exposeInMainWorld('marchaPC', {
   pdf: o => ipcRenderer.invoke('pdf', o),
   pasta: () => ipcRenderer.invoke('pasta'),
   copia: o => ipcRenderer.invoke('copia', o),
+  janelaP: (id, tut) => { ipcRenderer.send('janelaP', id, tut); return true; },
+  foca: () => ipcRenderer.send('foca'),
   doc: p => ipcRenderer.send('doc', p),
   menu: m => ipcRenderer.send('menu', m),
   caminhoDe: ficheiro => webUtils.getPathForFile(ficheiro) || null,

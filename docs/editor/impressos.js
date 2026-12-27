@@ -16,7 +16,7 @@ Object.assign(DOCS, {
     const p = [capa, ...ida, ...volta, ...(nt ? [nt] : [])]; while (p.length % nP) p.push('<section></section>'); const fs = []; for (let i = 0; i < p.length; i += nP) fs.push(`<div class="dobras d${nP}">${p.slice(i, i + nP).join('')}</div>`); return fs; } },
 
   obras: { n: 'Aviso de obras', pede: ['est'], modelos: [['aviso', 'Uma folha por estação'], ['resumo', 'Tudo numa lista']], faz(o) {
-    const { P } = S, v = P.emVigor ?? P.m.variantes?.[0]; if (!v) return vazioDoc('Aviso de obras', '', 'O projeto não tem nenhuma variante. Cria-a em Editar, Variantes e obras.'); const A = new Projeto(P.texto, P.nome), B = new Projeto(P.texto, P.nome); B.variante = v.id; B.le();
+    const { P } = S, v = P.emVigor ?? P.m.variantes?.[0]; if (!v) return vazioDoc('Aviso de obras', '', 'O projeto não tem nenhuma variante. Cria-a em Editar, Variantes e obras.'); const A = new Projeto(P.texto, P.nome, P.sem), B = new Projeto(P.texto, P.nome, P.sem); B.variante = v.id; B.le();
     const de = new Map(A.comboios.map(c => [c.id || 'n' + c.i, c])), quando = v.de || v.ate ? `De ${dataPt(v.de) || '…'} a ${dataPt(v.ate) || '…'}` : validade(), muda = []; // { c, est, texto }
     const fecha = Object.entries(v.vias ?? {}).filter(([, n]) => n === 0).map(([k]) => k.split('|').map(i => P.porId.get(i)?.nome).join(' – '));
     for (const b of B.comboios) { const a = de.get(b.id || 'n' + b.i); if (!a) { b.par.forEach((p, k) => muda.push({ c: b, e: p.e.id, t: p.t1, x: `Autocarro novo${k < b.par.length - 1 ? ` às ${horaV(p.t1)} para ${b.par.at(-1).e.nome}` : `, chega às ${horaV(p.t0)}`}.` })); continue; }

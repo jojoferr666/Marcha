@@ -166,7 +166,7 @@ function* fazEsquema(rede) {
   }
   const partida = [X.slice(), Y.slice(), F.slice()], poe = ([x, y, f]) => { X.set(x); Y.set(y); F.set(f); tudo.es.forEach(traca); }; let melhor = partida, custo = Infinity;
   if (M) {
-    const n = Math.max(3000, Math.min(60000, M * 560)); // shortcut: com mais de umas 100 linhas o esquema fica menos apurado, aumentar quando aparecer uma rede dessas
+    const n = M > 300 ? Math.max(4000, Math.round(60000 * 9e4 / (M * M))) : Math.max(3000, Math.min(60000, M * 560)); // shortcut: numa rede de um país inteiro o esquema fica menos apurado, mas em menos de meio minuto
     for (let i = 0; i < 4; i++) { poe(partida); yield* recoze(n, 14); const c = parcial(tudo); if (c < custo) { custo = c; melhor = [X.slice(), Y.slice(), F.slice()]; } }
     poe(melhor); yield* recoze(Math.round(n * 1.4), 3);
   }
@@ -187,4 +187,14 @@ function* fazEsquema(rede) {
   });
   nos.forEach((e, v) => { if (!incid[v].length) traços.get(rede.linhas.find(l => l.est.includes(e))).push({ s: [X[v], Y[v]], est: e }); });
   return traços;
+}
+// O esquema de uma rede sem objetos lá dentro, [[id da linha, pontos]]: calcula-se noutro fio, para o ecrã não prender, e fica guardado para a próxima vez
+const ESQ = new Map(), semObjetos = m => [...m].map(([l, pts]) => [l.id, pts.map(q => { const s = q.s.map(v => Math.round(v * 100) / 100); return q.est ? { s, est: q.est.id } : { s, de: q.de.id, ate: q.ate.id, f: q.f }; })]);
+const marcaDe = t => { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a, 33) ^ c; b = Math.imul(b, 31) + c | 0; } return `${t.length}-${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}`; };
+function esquemaDe(rede, forma) {
+  const ch = marcaDe(forma); let r = ESQ.get(ch); if (r) return r; let g = {}; try { g = JSON.parse(localStorage.getItem('marcha-esq') ?? '{}'); } catch { /* sem espaço guardado */ } if (g[ch]) { ESQ.set(ch, g[ch]); return g[ch]; }
+  const E = new Map(rede.estacoes.map(e => [e, { id: e.id, linhas: e.linhas, km: e.km, pos: e.pos }])), R = { temPosicoes: rede.temPosicoes, linhas: rede.linhas.map(l => ({ id: l.id, est: l.est.map(e => E.get(e)) })) };
+  const aqui = async () => { const it = fazEsquema(R); let p, t = performance.now(); while (!(p = it.next()).done) if (performance.now() - t > 14) { await new Promise(ok => setTimeout(ok)); t = performance.now(); } return semObjetos(p.value); }; // onde não há outro fio, aos bocados
+  r = new Promise(ok => { try { const u = URL.createObjectURL(new Blob([`${fazEsquema}\nconst semObjetos = ${semObjetos};\nonmessage = e => { const it = fazEsquema(e.data); let p; while (!(p = it.next()).done); postMessage(semObjetos(p.value)); }`], { type: 'text/javascript' })), w = new Worker(u), fim = v => { w.terminate(); URL.revokeObjectURL(u); ok(v); }; w.onmessage = e => fim(e.data); w.onerror = e => { e.preventDefault(); fim(aqui()); }; w.postMessage(R); } catch { ok(aqui()); } });
+  ESQ.set(ch, r); r.then(v => { ESQ.set(ch, v); if (rede.linhas.length < 12) return; const n = { ...g, [ch]: v }, l = Object.keys(n); while (l.length > 4) delete n[l.shift()]; try { localStorage.setItem('marcha-esq', JSON.stringify(n)); } catch { /* não cabe: volta a calcular-se */ } }); return r;
 }

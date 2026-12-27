@@ -79,7 +79,7 @@ alarga({
       const q = l.filter(p => p !== o && p.c !== o.c && p.via === t.nome && p.t1 + this.def.vaga > o.t0 && p.t0 < o.t1 + this.def.vaga).sort((a, b) => b.t1 - a.t1)[0], sc = this.semCaminho(o.c, o.k, t.nome), porque = t.comp && L > t.comp ? `tem ${t.comp} m e o comboio ${Math.round(L)} m` : t.sent && t.sent !== s ? `é só de ${SENTIDOS[t.sent].toLowerCase()}` : sc || (q ? `ocupada pelo ${q.c.nome} até às ${fmtHora(q.t1)}` : ''); return { t, atual: o.via === t.nome, livre: !porque, nao: !!(t.comp && L > t.comp) || !!sc, quem: q?.c ?? null, ate: q?.t1 ?? null, espera: q ? Math.max(0, q.t1 + this.def.vaga - o.t0) : 0, porque }; });
   },
 });
-const CURTO_V = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'], somaDias = (d, n) => new Date(Date.parse(d + 'T12:00Z') + n * 864e5).toISOString().slice(0, 10);
+const segunda = d => somaDias(d, -diaS(d)), CURTO_V = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'], somaDias = (d, n) => new Date(Date.parse(d + 'T12:00Z') + n * 864e5).toISOString().slice(0, 10);
 
 // ---- ficha da estação: desenho das vias ----
 let viaSel = null; // via aberta no desenho: 'estação|nome'

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="City" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Riverside" fpl-id="2" fpl-rt="0" km="0:6" fpl-pos="240;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Millstone" fpl-id="3" fpl-rt="0" km="0:14" fpl-pos="560;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Clearvale" fpl-id="4" fpl-rt="0" km="0:21" fpl-pos="840;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Quarry" fpl-id="5" fpl-rt="0" km="0:30" fpl-pos="1200;0"><track name="1"/>
+</sta>
+<sta name="Spa" fpl-id="6" fpl-rt="0" km="0:38" fpl-pos="1520;0"><track name="1"/>
+<track name="2"/>
+</sta>
+</stations>
+<trains>
+</trains>
+<transitions/>
+<marcha v="2" dados="{&quot;pedidos&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Regional&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;6&quot;],&quot;cada&quot;:3600,&quot;das&quot;:21600,&quot;ate&quot;:72000,&quot;vel&quot;:60,&quot;param&quot;:null,&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#0B62AE&quot;,&quot;volta&quot;:true},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Express&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;6&quot;],&quot;cada&quot;:7200,&quot;das&quot;:25200,&quot;ate&quot;:68400,&quot;vel&quot;:90,&quot;param&quot;:[&quot;1&quot;,&quot;4&quot;,&quot;6&quot;],&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#C6201F&quot;,&quot;volta&quot;:true}],&quot;pedLig&quot;:[],&quot;desafio&quot;:{&quot;ch&quot;:&quot;209-vq8r9i7orp4k&quot;,&quot;s&quot;:[{&quot;m&quot;:2520,&quot;r&quot;:240,&quot;x&quot;:{&quot;i&quot;:{},&quot;v&quot;:{}}},{&quot;m&quot;:2100,&quot;r&quot;:2820,&quot;x&quot;:{&quot;i&quot;:{},&quot;v&quot;:{}}}],&quot;ref&quot;:{&quot;conf&quot;:0,&quot;comps&quot;:3,&quot;espera&quot;:null,&quot;extra&quot;:9.545454545454545,&quot;ok&quot;:0.9071969696969703}}}"/>
+</jTrainGraph_timetable>

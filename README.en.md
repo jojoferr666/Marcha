@@ -15,20 +15,22 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 | **Network** | Write or paste several stations in a row. Map and diagram, like a metro map. Tracks with a name, platform, length and direction. |
 | **Trains** | Services with a frequency and a return trip, rebuilt when you change the frequency. Drag on the graph, type in the timetable, paste from Excel. |
 | **Requests** | You say from where to where, how often and which connections you want. Marcha picks the minutes and shows three timetables to compare. For getting started, on simple networks. |
+| **Challenges** | The same network and the same requests for you and for Marcha. Your timetable is measured against its own and gets points. |
 | **Board** | The whole network track by track, with trains moving along the strokes and each line always on the same side. Change tracks, platforms and crossovers, and divert trains. Shows signals, reserved paths and standing stock. Large networks come in strips. |
 | **Rolling stock** | Locomotives, multiple units, coaches, trainsets and rosters. Each trainset can have a different roster each day; if it ends far away, there are proposals to bring it back. |
 | **Yard and shunting** | Rolling stock is always on some track: it leaves from where it arrived, shunts, and sleeps in the yard, the workshop or a bottomless depot. |
 | **Staff** | Shifts for drivers, conductors and catering, each with their own rules for driving, breaks and rest. |
-| **Conflicts** | Single track, stations, switches, block sections, margins, rolling stock, shifts and connections. Compare several solutions and what each one causes next: waiting, another track, route or day, or a bus. As a last resort, cancel a train. |
+| **Conflicts** | Single track, stations, switches, block sections, margins, rolling stock, shifts and connections. Compare several solutions and what each one causes next: waiting, another track, route or day, or a bus. As a last resort, cancel a train. Each pair of trains has a single line, and anything that depends on estimated times is a minor warning. |
 | **Delays** | Who waits for whom, where trains overtake and which connections are missed. Five rules for who goes first. How many arrive on time over hundreds of simulated days, and where to put slack. Run a day: the clock runs, you decide who goes, turns back, goes another way or is cancelled, and at the end you get a score. |
 | **Times and capacity** | Times calculated from forces, gradients and curves. Capacity with the UIC Code 406 method. Planning figures, not certified ones. |
 | **Minutes at nodes** | The network with the minutes of each service at each node, and the waits when changing. |
-| **Calendar** | Days of the week, holidays, exceptions and variants for works, with their own times, routes, days and buses. |
+| **Calendar** | One week at a time in timetables with dates. Days of the week, holidays, exceptions and variants for works, with their own times, routes, days and buses. |
 | **Compare** | Two timetables side by side: punctuality, conflicts, speed, trainsets and journey times. |
 | **Documents** | Station timetable, graph, working timetable, line timetable, trainset timetable, shift sheets, diversions, running time report, arrivals, pocket timetable, works notice, line map, yard sheet and trainset sheet. |
 | **Extensions** | `.marcha` files with data only, in seven folders: print templates, rolling stock, staff, graph look, networks, scenarios and defaults. 58 are included, and there are more on the site. |
-| **Data** | Reads `.fpl`, CSV, Excel, GTFS (with tracks, line shapes and more than one in the same project), OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG and PNG. |
-| **Learning** | 59 tutorials, 57 of them guided inside the editor, with the percentage you have done, and 10 short videos. The examples have English names too. |
+| **Data** | Reads `.fpl`, CSV, Excel, GTFS (of any size, with tracks, line shapes and more than one in the same project; when a new one comes out, it brings only what changed), OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS (with tracks, access and line shapes), PDF, HTML, SVG and PNG. |
+| **Learning** | 63 tutorials, 60 of them guided inside the editor, with the percentage you have done, and 10 short videos. The examples have English names too. |
+| **Several projects** | Opens on the projects page. Each project has its own window, and closes without closing Marcha. |
 | **Two devices** | The same file in a shared folder, with changes from both sides merged. |
 
 What is missing is under [What it does not do](https://jojoferr666.github.io/Marcha/en/documentacao.html#falta).

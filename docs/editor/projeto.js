@@ -27,7 +27,7 @@ function outroNome(nome, soma) {
 }
 
 class Projeto {
-  constructor(texto, nome) { this.nome = nome; this.desfaz = []; this.refaz = []; this.passos = []; this.variante = null; this.porGuardar = false; this.abre(texto); }
+  constructor(texto, nome, sem) { this.nome = nome; this.sem = sem; this.desfaz = []; this.refaz = []; this.passos = []; this.variante = null; this.porGuardar = false; this.abre(texto); }
 
   static novo(nome) {
     return new Projeto('<?xml version="1.0" encoding="utf-8"?>\n<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">\n<stations>\n</stations>\n<trains>\n</trains>\n<transitions />\n</jTrainGraph_timetable>\n', nome);
@@ -38,11 +38,24 @@ class Projeto {
     const doc = new DOMParser().parseFromString(texto.replace(/^\uFEFF/, ''), 'application/xml'), raiz = doc.documentElement;
     if (doc.querySelector('parsererror')) throw Error('O ficheiro está estragado: não é XML válido.');
     if (raiz.nodeName !== 'jTrainGraph_timetable') throw Error('Isto não é um .fpl do FPLedit nem do jTrainGraph.');
-    this.raiz = raiz; this.le(); this.texto = texto;
+    this.obs?.disconnect(); this.pend = []; this.obs = new MutationObserver(l => this.pend.push(...l)); this.deX = new WeakMap(); this.txt = new WeakMap(); this.estacoes = null; // para saber que comboios mudaram e ler só esses
+    this.raiz = raiz; this.le(); this.texto = texto; this.obs.observe(raiz, { attributes: true, childList: true, subtree: true });
   }
+  // o que mudou desde a última leitura: esquece o que se sabia dos comboios mexidos e diz se foi só neles
+  mexidos() {
+    const l = [...this.pend, ...this.obs.takeRecords()], tr = this.xComboios; this.pend = []; let so = !!this.estacoes && this.varLida === this.variante;
+    for (const m of l) { let x = m.target; if (x === tr) { if (m.type === 'attributes') so = false; continue; } while (x && x.parentNode !== tr) x = x.parentNode; if (x) { this.deX.delete(x); this.txt.delete(x); } else if (!tr?.contains(m.target) && m.target.isConnected) so = false; else if (m.target.isConnected) so = false; } this.varLida = this.variante; return so;
+  }
+  // o ficheiro escrito de novo; cada comboio só se escreve outra vez se mudou
+  escreve() {
+    const S = new XMLSerializer(), abre = x => S.serializeToString(x.cloneNode(false)).replace(/\/>$/, '>'), T = x => { let t = this.txt.get(x); if (t === undefined) this.txt.set(x, t = S.serializeToString(x)); return t; };
+    return `<?xml version="1.0" encoding="utf-8"?>\n${abre(this.raiz)}${Array.from(this.raiz.childNodes, n => n === this.xComboios && n.firstChild ? `${abre(n)}${Array.from(n.childNodes, x => x.nodeType === 1 ? T(x) : S.serializeToString(x)).join('')}</${n.nodeName}>` : S.serializeToString(n)).join('')}</${this.raiz.nodeName}>\n`;
+  }
+  leComboios() { return [...this.xComboios.children].filter(x => /^t[iar]$/.test(x.nodeName) && (!x.hasAttribute('marcha-so') || x.getAttribute('marcha-so') === this.variante)).map((x, i) => { let c = this.deX.get(x); if (c) c.i = i; else this.deX.set(x, c = this.leComboio(x, i)); return c; }); } // os autocarros de uma variante só existem nela
+  limpaContas() { this.conf = this.verif = this.aspetos = this.rotsFpl = this.memoC = this.porCom = this.plantas = this.memoM = this.memoK = this.gem = this.memoPs = this.memoPe = this.idLivre = null; this.temDatas = this.comboios.some(c => c.datas); }
 
   le() {
-    this.memoH = null; this.memoP = undefined;
+    this.memoH = null; this.memoP = undefined; if (this.mexidos()) { this.comboios = this.leComboios(); return this.limpaContas(); } this.deX = new WeakMap();
     const { raiz } = this, seccao = n => [...raiz.children].find(c => c.nodeName === n);
     const linear = this.linear = +raiz.getAttribute('version') < 100, xm = this.xM = seccao('marcha') ?? null;
     try { this.m = xm ? JSON.parse(xm.getAttribute('dados') || '{}') : {}; } catch { this.m = {}; } if (!this.m || typeof this.m !== 'object' || Array.isArray(this.m)) this.m = {};
@@ -74,11 +87,11 @@ class Projeto {
     for (const e of estacoes) e.viz = [];
     for (const k of this.trocos.keys()) { const [a, b] = k.split('|').map(i => porId.get(i)); if (!a.viz.includes(b)) a.viz.push(b); }
 
-    this.comboios = [...this.xComboios.children].filter(x => /^t[iar]$/.test(x.nodeName) && (!x.hasAttribute('marcha-so') || x.getAttribute('marcha-so') === this.variante)).map((x, i) => this.leComboio(x, i)); // os autocarros de uma variante só existem nela
+    this.comboios = this.leComboios();
     const virtuais = linear ? [] : (raiz.getAttribute('fpl-vroutes') ?? '').split(';').map(v => v.split(',').map(id => porId.get(id))).filter(v => v.length > 1 && v.every(Boolean));
     const nomesV = this.m.percursos ?? []; this.percursos = [...this.linhas.map(l => ({ chave: 'l' + l.id, est: l.est })), ...virtuais.map((v, i) => ({ chave: 'v' + i, est: this.caminho(v), dado: nomesV[i] })).filter(p => p.est)].filter(p => p.est.length > 1);
     for (const p of this.percursos) { p.nome = p.dado || (p.chave[0] === 'l' && this.m.linhas?.[p.chave.slice(1)]) || `${p.est[0].nome} – ${p.est.at(-1).nome}`; p.km = [0]; p.est.slice(1).forEach((e, i) => p.km.push(p.km[i] + this.dist(p.est[i], e))); p.pos = new Map(p.est.map((e, i) => [e.id, i])); }
-    this.conf = this.verif = this.aspetos = this.rotsFpl = this.memoC = this.porCom = this.plantas = this.memoM = null;
+    this.limpaContas();
   }
 
   // o que uma variante em vigor muda num troço: vias abertas (0 = fechado) e velocidade máxima
@@ -111,7 +124,7 @@ class Projeto {
       q = k;
     }
     const dv = V?.dias?.[a('id')], busB = a('marcha-bus') === '1', bus = V?.bus?.[a('id')] ?? busB;
-    return { x, i, tsP, bus, diasVar: !!dv, id: a('id'), nome: a('name'), dias: dv ?? (/^[01]{7}$/.test(a('d')) ? a('d') : '1111111'), cor: leCor(a('cl')), nota: a('cm'), par: par.filter(p => p.t0 !== null), serv: a('marcha-serv') || null, mao: a('marcha-mao') === '1', vazio: a('marcha-vazio') === '1', datas: leDatas(a('marcha-datas')), tfz: a('fpl-tfz'), carga: a('fpl-last'), freno: a('fpl-mbr'), estilo: leEstilo(x), proprias: !!hv || !!tsP || !!dv || V?.bus?.[a('id')] !== undefined, so: a('marcha-so'), suprimido: !!(this.variante && this.m.variantes?.find(o => o.id === this.variante)?.supr?.includes(a('id'))) };
+    return { x, i, tsP, bus, diasVar: !!dv, id: a('id'), nome: a('name'), dias: dv ?? (/^[01]{7}$/.test(a('d')) ? a('d') : '1111111'), cor: leCor(a('cl')), nota: a('cm'), par: par.filter(p => p.t0 !== null), serv: a('marcha-serv') || null, mao: a('marcha-mao') === '1', vazio: a('marcha-vazio') === '1', datas: leDatas(a('marcha-datas')), tfz: a('fpl-tfz'), carga: a('fpl-last'), freno: a('fpl-mbr'), estilo: leEstilo(x), conta: a('marcha-conta'), proprias: !!hv || !!tsP || !!dv || V?.bus?.[a('id')] !== undefined, so: a('marcha-so'), suprimido: !!(this.variante && this.m.variantes?.find(o => o.id === this.variante)?.supr?.includes(a('id'))) };
   }
 
   dist(a, b) { return this.trocos.get(`${a.id}|${b.id}`)?.km ?? 1; }
@@ -131,8 +144,8 @@ class Projeto {
     try {
       // repetições ligadas do FPLedit passam a comboios soltos, senão ele voltava a calculá-las por cima do que aqui se mudar
       this.raiz.querySelectorAll('trains > * > tl').forEach(x => x.remove()); for (const c of this.comboios) c.x.removeAttribute('islink');
-      const r = f(); this.guardaPerc(); this.gravaM(); this.le(); this.texto = '<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(this.raiz) + '\n';
-      if (this.texto === antes) return r; this.desfaz.push(antes); this.passos.push({ t: Date.now(), nome }); if (this.desfaz.length > 200) { this.desfaz.shift(); this.passos.shift(); } this.refaz = []; this.porGuardar = true; return r;
+      const r = f(); this.guardaPerc(); this.gravaM(); this.le(); this.texto = this.escreve();
+      if (this.texto === antes) return r; this.desfaz.push(antes); this.passos.push({ t: Date.now(), nome }); while (this.desfaz.length > 200 || (this.desfaz.length > 8 && this.desfaz.length * antes.length > 4e8)) { this.desfaz.shift(); this.passos.shift(); } this.refaz = []; this.porGuardar = true; return r;
     } catch (e) { this.dentro = false; this.abre(antes); throw e; }
   }
   // várias alterações que se anulam de uma vez. Dentro de f os objetos mudam a cada passo: volta a procurá-los pelo id.
@@ -148,28 +161,62 @@ class Projeto {
   volta(de, para) { if (!de.length) return false; para.push(this.texto); const t = de.pop(); if (de === this.desfaz) (this.passosR ??= []).push(this.passos.pop()); else this.passos.push(this.passosR?.pop() ?? { t: Date.now(), nome: 'Alteração' }); this.abre(t); this.porGuardar = true; return true; }
 
   // ---- dias e datas ----
-  // `dia`: null = todos, 0 a 6 = segunda a domingo, 'aaaa-mm-dd' = esse dia, com feriados e exceções
+  // `dia`: null = todos, 0 a 6 = segunda a domingo, 'aaaa-mm-dd' = esse dia, com feriados e exceções.
+  // Se há comboios com datas, «todos» e os dias da semana são os da semana escolhida (this.semana)
   anda(c, dia) {
-    if (dia === null || dia === undefined) return true; if (typeof dia === 'number') return c.dias[dia] === '1'; if (c.suprimido) return false; const d = c.datas;
+    if (dia === null || dia === undefined) return !this.semana || this.diasSem(c).includes('1'); if (typeof dia === 'number') return this.diasSem(c)[dia] === '1'; if (c.suprimido) return false; const d = c.datas;
     if (d?.menos?.includes(dia)) return false; if (d?.mais?.includes(dia)) return true; if ((d?.de && dia < d.de) || (d?.ate && dia > d.ate)) return false;
     const cal = this.m.cal; if ((cal?.de && dia < cal.de) || (cal?.ate && dia > cal.ate)) return false; return c.dias[this.tipoDeDia(dia)] === '1';
   }
   tipoDeDia(data) { const f = this.m.cal?.feriados?.find(f => f.data === data); return f ? f.como : (new Date(data + 'T12:00').getDay() + 6) % 7; }
   // o mesmo projeto com outras horas, só para fazer contas: novos = Map de número interno → { par } ou { supr }. Não se pode editar
   comHoras(novos) {
-    const Q = Object.create(this), cs = this.comboios.map(c => { const n = novos.get(c.i); return !n ? c : n.supr ? { ...c, dias: '0000000', suprimido: true } : n.perc || n.bus || n.dias ? { ...c, par: n.par, dias: n.dias ?? c.dias, bus: !!n.bus, chD: null } : { ...c, par: n.par.map((p, k) => ({ ...p, a: c.par[k].a === null && p.t1 === p.t0 ? null : p.t0, d: c.par[k].d === null && p.t1 === p.t0 ? null : p.t1 })) }; });
-    Object.assign(Q, { comboios: cs, conf: null, verif: null, porCom: null, memoC: null, memoT: undefined, memoTx: null, memoO: undefined, memoOx: null, memoP: undefined, memoPx: null, rotsFpl: null }); return Q;
+    const Q = Object.create(this), cs = this.comboios.map(c => { const n = novos.get(c.i); return !n ? c : n.supr ? { ...c, dias: '0000000', suprimido: true } : n.perc || n.bus || n.dias ? { ...c, par: n.par, dias: n.dias ?? c.dias, bus: !!n.bus, chD: null, sWk: null } : { ...c, par: n.par.map((p, k) => ({ ...p, a: c.par[k].a === null && p.t1 === p.t0 ? null : p.t0, d: c.par[k].d === null && p.t1 === p.t0 ? null : p.t1 })) }; });
+    Object.assign(Q, { comboios: cs, conf: null, verif: null, gem: null, porCom: null, memoC: null, memoPs: null, memoPe: null, memoT: undefined, memoTx: null, memoO: undefined, memoOx: null, memoP: undefined, memoPx: null, rotsFpl: null }); return Q;
   }
+  // ---- semana escolhida ----
+  // this.sem: segunda-feira escolhida, '' = todas as semanas, undefined = a de hoje, ou uma normal
+  get semana() { if (!this.temDatas || this.sem === '') return null; return this.sem ??= this.semanaBoa(); }
+  poeSemana(s) { this.sem = s; Object.assign(this, { conf: null, verif: null, gem: null, porCom: null, memoC: null, memoTx: null, memoOx: null, memoPx: null }); }
+  chaveD(c) { return c.chD ??= c.dias + (c.datas ? JSON.stringify(c.datas) : ''); }
+  // os dias de que o projeto fala, com uma semana de folga de cada lado: fora daí todas as semanas são iguais
+  get calend() {
+    if (this.memoK) return this.memoK; let a = null, b = null; const v = d => { if (!d) return; if (!a || d < a) a = d; if (!b || d > b) b = d; }, cal = this.m.cal, vistos = new Set(); v(cal?.de); v(cal?.ate); for (const f of cal?.feriados ?? []) v(f.data);
+    for (const c of this.comboios) { if (!c.datas || vistos.has(this.chaveD(c))) continue; vistos.add(c.chD); v(c.datas.de); v(c.datas.ate); c.datas.mais?.forEach(v); c.datas.menos?.forEach(v); }
+    const T = d => Date.parse(d + 'T12:00Z') / 864e5, hoje = Date.now() / 864e5 | 0, x = a ? Math.floor(T(a)) - 7 : hoje, d0 = x - (x + 3) % 7, n = Math.min(3700, b ? Math.floor(T(b)) + 15 - d0 : 7); // começa sempre numa segunda-feira. shortcut: 10 anos de calendário chegam
+    const datas = Array.from({ length: n }, (_, i) => new Date((d0 + i) * 864e5).toISOString().slice(0, 10)); return this.memoK = { datas, ind: new Map(datas.map((d, i) => [d, i])), tipo: datas.map(d => (cal?.de && d < cal.de) || (cal?.ate && d > cal.ate) ? -1 : this.tipoDeDia(d)), bits: new Map() };
+  }
+  bits(c) { // um bit por dia do calendário em que o comboio anda
+    const K = this.calend, ch = this.chaveD(c); let r = K.bits.get(ch); if (r) return r; r = new Uint32Array((K.datas.length >> 5) + 1); const d = c.datas, poe = (i, v) => { if (i === undefined) return; if (v) r[i >> 5] |= 1 << (i & 31); else r[i >> 5] &= ~(1 << (i & 31)); };
+    K.tipo.forEach((t, i) => { if (t >= 0 && c.dias[t] === '1' && !(d?.de && K.datas[i] < d.de) && !(d?.ate && K.datas[i] > d.ate)) poe(i, true); }); for (const x of d?.mais ?? []) poe(K.ind.get(x), true); for (const x of d?.menos ?? []) poe(K.ind.get(x), false); K.bits.set(ch, r); return r;
+  }
+  diasSem(c) { // '1111100' da semana escolhida; sem ela, os dias da semana do comboio
+    const s = this.semana; if (!s) return c.dias; if (c.sWk === s) return c.sW; const K = this.calend, i0 = K.ind.get(s); let r = ''; if (i0 === undefined) for (let i = 0; i < 7; i++) r += this.anda({ ...c, suprimido: false }, new Date(Date.parse(s + 'T12:00Z') + i * 864e5).toISOString().slice(0, 10)) ? 1 : 0; else { const b = this.bits(c); for (let i = i0; i < i0 + 7; i++) r += b[i >> 5] >>> (i & 31) & 1; } c.sWk = s; return c.sW = r;
+  }
+  semanas() { // as semanas em que há comboios: { seg, n }
+    const K = this.calend; if (K.sem) return K.sem; const por = new Map(), r = []; for (const c of this.comboios) { const b = this.bits(c), o = por.get(b); por.set(b, (o ?? 0) + 1); }
+    for (let i = 0; i + 7 <= K.datas.length; i += 7) { let n = 0; for (const [b, q] of por) for (let j = i; j < i + 7; j++) if (b[j >> 5] >>> (j & 31) & 1) { n += q; break; } if (n) r.push({ seg: K.datas[i], n }); } return K.sem = r;
+  }
+  semanaBoa() { const l = this.semanas(), h = new Date(), x = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`, m = l.map(o => o.n).sort((a, b) => a - b)[l.length >> 1], a = l.findLast(o => o.seg <= x); return (a && a.n >= m / 2 && Date.parse(x) - Date.parse(a.seg) < 7 * 864e5 ? a : l.find(o => Math.abs(o.n - m) <= m * .02))?.seg ?? ''; } // a de hoje, ou a primeira normal: na semana em que o horário muda andam os comboios dos dois
+
   comuns(a, b) { // andam alguma vez no mesmo dia?
-    if (a.suprimido || b.suprimido || a.bus || b.bus) return false; if (!a.datas && !b.datas) { for (let i = 0; i < 7; i++) if (a.dias[i] === '1' && b.dias[i] === '1') return true; return false; }
-    const m = this.memoC ??= new Map(), ka = a.chD ??= a.dias + JSON.stringify(a.datas), kb = b.chD ??= b.dias + JSON.stringify(b.datas), ch = ka < kb ? ka + kb : kb + ka; let v = m.get(ch); if (v === undefined) m.set(ch, v = this.comunsD(a, b)); return v;
+    if (a.suprimido || b.suprimido || a.bus || b.bus) return false; const s = this.semana, x = s ? this.diasSem(a) : a.dias, y = s ? this.diasSem(b) : b.dias;
+    if (s || (!a.datas && !b.datas)) { for (let i = 0; i < 7; i++) if (x[i] === '1' && y[i] === '1') return true; return false; }
+    const p = this.bits(a), q = this.bits(b); for (let i = 0; i < p.length; i++) if (p[i] & q[i]) return true; return false;
   }
-  comunsD(a, b) { 
-    const e = [a.datas, b.datas].flatMap(d => d?.mais ?? []); if (e.some(d => this.anda(a, d) && this.anda(b, d))) return true;
-    if (a.datas && b.datas && ((a.datas.ate && b.datas.de && a.datas.ate < b.datas.de) || (b.datas.ate && a.datas.de && b.datas.ate < a.datas.de))) return false;
-    const de = [a.datas?.de, b.datas?.de].filter(Boolean).sort().at(-1), ate = [a.datas?.ate, b.datas?.ate].filter(Boolean).sort()[0]; // num período curto vê-se dia a dia
-    if (de && ate) { const d0 = Date.parse(de + 'T12:00Z'), n = (Date.parse(ate + 'T12:00Z') - d0) / 864e5; if (n < 0) return false; if (n <= 31) { for (let i = 0; i <= n; i++) { const d = new Date(d0 + i * 864e5).toISOString().slice(0, 10); if (this.anda(a, d) && this.anda(b, d)) return true; } return false; } }
-    for (let i = 0; i < 7; i++) if (a.dias[i] === '1' && b.dias[i] === '1') return true; return false;
+
+  // ---- o mesmo número mais de uma vez ----
+  // Os ficheiros dos operadores trazem o mesmo comboio em bocados ou em versões. Nada se apaga: aqui diz-se o que cada um é, e quem não conta para os conflitos
+  // par: 'i*N+j' → { a, b, que, n }: 'pedaco' (a faz parte de b), 'igual', 'versoes' (partilham um troço) ou 'segue' (b começa onde a acaba). fora: Map de número interno → porquê
+  get gemeos() {
+    if (this.gem) return this.gem; const G = this.gem = { par: new Map(), fora: new Map(), N: this.comboios.length }, por = new Map(), hora = (p, q) => q && (p.t0 === q.t0 || p.t1 === q.t1), seg = (a, b) => a.par.at(-1).e === b.par[0].e && b.par[0].t1 >= a.par.at(-1).t0 && b.par[0].t1 - a.par.at(-1).t0 < 7200;
+    const dentro = (a, b) => { const s = this.semana, x = s ? this.diasSem(a) : a.dias, y = s ? this.diasSem(b) : b.dias; if (s || (!a.datas && !b.datas)) return [...x].every((v, i) => v === '0' || y[i] === '1'); const p = this.bits(a), q = this.bits(b); return p.every((v, i) => !(v & ~q[i])); };
+    for (const c of this.comboios) { if (c.conta === '0') G.fora.set(c.i, 'escolha'); if (c.par.length > 1 && !c.suprimido) { const l = por.get(c.nome); l ? l.push(c) : por.set(c.nome, [c]); } }
+    for (const l of por.values()) for (let i = 0; i < l.length - 1; i++) for (let j = i + 1; j < l.length; j++) {
+      let a = l[i], b = l[j]; if (!this.comuns(a, b)) continue; if (a.par.length > b.par.length) [a, b] = [b, a]; const m = new Map(b.par.map(p => [p.e, p])), n = a.par.reduce((s, p) => s + (hora(p, m.get(p.e)) ? 1 : 0), 0); let que = null;
+      if (n > 1) { que = n < a.par.length ? 'versoes' : a.par.length === b.par.length ? 'igual' : 'pedaco'; if (que === 'igual' && a.i < b.i) [a, b] = [b, a]; } else if (seg(a, b)) que = 'segue'; else if (seg(b, a)) { que = 'segue'; [a, b] = [b, a]; } else if (n) que = 'versoes'; if (!que) continue;
+      G.par.set(Math.min(a.i, b.i) * G.N + Math.max(a.i, b.i), { a, b, que, n }); if ((que === 'pedaco' || que === 'igual') && !G.fora.has(b.i) && dentro(a, b)) G.fora.set(a.i, que);
+    } return G;
   }
 
   // ---- rede ----
@@ -397,7 +444,7 @@ class Projeto {
     return this.edita(() => { for (let k = 1; k <= n; k++) this.poeComboio(outroNome(c.nome, k * passo), c.dias, c.cor, c.par.map(p => ({ e: p.e, a: p.a === null ? null : p.a + k * cada, d: p.d === null ? null : p.d + k * cada })), c.nota); return n; }, 'Repetir comboio');
   }
   poeComboio(nome, dias, cor, par, nota = '', extra = {}) {
-    const id = this.proximoId = Math.max(this.proximoId ?? 1, ...this.comboios.map(c => +c.id + 1 || 1)), desce = this.linear && par[0].e.i < par.at(-1).e.i; this.proximoId++;
+    const id = this.proximoId = Math.max(this.proximoId ?? 1, this.idLivre ??= this.comboios.reduce((m, c) => Math.max(m, +c.id + 1 || 1), 1)), desce = this.linear && par[0].e.i < par.at(-1).e.i; this.proximoId++;
     const x = this.novo(this.linear ? desce ? 'ti' : 'ta' : 'tr', this.xComboios, { name: nome, 'fpl-tfz': '', 'fpl-mbr': '', 'fpl-last': '', cm: nota, d: dias, id: String(id), ...extra }); if (cor) x.setAttribute('cl', cor); this.ultimoId = String(id);
     const t = p => ({ a: horaFicheiro(p.a), d: horaFicheiro(p.d), ...(p.via ? { at: p.via, dt: p.via } : {}), ...(p.fac ? { 'fpl-rq': '1' } : {}), ...(p.marca ? { 'fpl-zlm': p.marca } : {}) });
     if (this.linear) this.estacoes.forEach(e => { const p = par.find(p => p.e === e); this.novo('t', x, p ? t(p) : { a: '', d: '' }); });
@@ -453,7 +500,7 @@ class Projeto {
   }
 
   // ---- conflitos ----
-  get conflitos() { return this.conf ??= achaConflitos(this, this.comboios); }
+  get conflitos() { return this.conf ??= achaConflitos(this, this.comboios); } // .leves: os que dependem de horas calculadas ou de agulhas que ninguém descreveu; .juntos: comboios a andar juntos
 
   // saídas para dois comboios em conflito: um deles espera até o outro passar. Frente a frente, espera na última estação com desvio.
   solucoes(f) {
@@ -487,8 +534,8 @@ class Projeto {
 // dois comboios que não cabem ao mesmo tempo: 'frente' (via única), 'alcanca' (um apanha o outro), 'cantao' (dois no mesmo cantão),
 // 'sep' (seguem perto demais), 'vias' (estação cheia), 'via' (a mesma via da estação), 'agulha' (cruzam-se à entrada ou à saída da estação) ou 'fechada' (troço fechado para obras)
 function achaConflitos(P, comboios) {
-  const troco = new Map(), estacao = new Map(), junta = (m, k, v) => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); }, r = [], { regras: R, sep, cruz, vaga } = P.def, comum = (a, b) => P.comuns(a, b);
-  for (const c of comboios) if (!c.suprimido && !c.bus) for (let k = 0; k < c.par.length; k++) {
+  const troco = new Map(), estacao = new Map(), junta = (m, k, v) => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); }, r = [], { regras: R, sep, cruz, vaga } = P.def, G = P.gemeos, ch = (a, b) => a.i < b.i ? a.i * G.N + b.i : b.i * G.N + a.i, comum = (a, b) => !(G.par.size && G.par.has(ch(a, b))) && P.comuns(a, b), juntos = new Map(), aPar = (a, b, e) => juntos.size && juntos.get(ch(a, b))?.em.has(e);
+  for (const c of comboios) if (!c.suprimido && !c.bus && !G.fora.has(c.i)) for (let k = 0; k < c.par.length; k++) {
     const p = c.par[k], q = c.par[k + 1], dias = c.par.at(-1).t1 >= DIA ? [0, -DIA] : [0]; // depois da meia-noite conta também no início do dia
     for (const dia of dias) {
       if (q) { const t = P.trocos.get(`${p.e.id}|${q.e.id}`); if (t && q.t0 + dia > 0 && p.t1 + dia < DIA) { const o = { c, k, t, dia, de: p.t1 + dia, a: q.t0 + dia }; if (t.vias === 0) { if (R.fechada && !dia) r.push({ tipo: 'fechada', x: o, y: o, e0: p.e, e1: q.e, de: o.de, a: o.a }); } else junta(troco, t.sentido > 0 ? `${p.e.id}|${q.e.id}` : `${q.e.id}|${p.e.id}`, o); } }
@@ -500,7 +547,8 @@ function achaConflitos(P, comboios) {
     l.forEach((x, i) => { for (let j = i + 1; j < l.length && l[j].de <= x.a + folga; j++) {
       const y = l[j]; if (x.c.i === y.c.i || !comum(x.c, y.c)) continue;
       const [e0, e1] = x.t.sentido > 0 ? [x.c.par[x.k].e, x.c.par[x.k + 1].e] : [x.c.par[x.k + 1].e, x.c.par[x.k].e], poe = (tipo, de = y.de, a = Math.min(x.a, y.a)) => r.push({ tipo, x, y, e0, e1, de, a: Math.max(de, a) });
-      if (x.t.sentido === y.t.sentido) { if (x.t.vt ? (x.t.sentido > 0 ? x.t.ida : x.t.volta) > 1 : x.t.vias > 3) continue; // há duas vias para o mesmo lado
+      if (x.t.sentido === y.t.sentido) { if (y.de === x.de && y.a === x.a && x.a > x.de) { const k = ch(x.c, y.c), o = juntos.get(k) ?? { x: x.c, y: y.c, em: new Set(), t: x.de }; juntos.set(k, o); o.em.add(e0); o.em.add(e1); continue; } // duas composições engatadas, ou um comboio com dois números
+        if (x.t.vt ? (x.t.sentido > 0 ? x.t.ida : x.t.volta) > 1 : x.t.vias > 3) continue; // há duas vias para o mesmo lado
         if (y.de <= x.a && x.a > x.de && (y.a <= x.a || y.de === x.de)) { if (R.alcanca) poe('alcanca'); }
         else if (R.cantao && x.t.sec > 0 && y.de < x.a) { // com n cantões, y só pode entrar no cantão i depois de x sair dele
           const n = x.t.sec, no = (o, u) => o.de + (o.a - o.de) * u; for (let s = 0; s < n; s++) if (no(y, s / n) < no(x, (s + 1) / n)) { poe('cantao', no(y, s / n), no(x, (s + 1) / n)); break; }
@@ -511,16 +559,19 @@ function achaConflitos(P, comboios) {
   for (const [e, l] of estacao) {
     l.sort((x, y) => x.de - y.de || x.c.i - y.c.i); const junto = (x, y) => P.mesmaComposicao?.(x.c, y.c, e);
     l.forEach((x, i) => { // conta quem está na estação quando x chega
-      const ca = l.slice(0, i).filter(y => (y.a + vaga > x.de || (y.a === x.de && y.de === y.a)) && y.c.i !== x.c.i && comum(x.c, y.c) && !junto(x, y));
+      const ca = l.slice(0, i).filter(y => (y.a + vaga > x.de || (y.a === x.de && y.de === y.a)) && y.c.i !== x.c.i && !aPar(x.c, y.c, e) && comum(x.c, y.c) && !junto(x, y));
       if (R.vias && e.vias && ca.length >= e.viasC) r.push({ tipo: 'vias', x, y: ca.at(-1), e0: e, e1: e, de: x.de, a: Math.max(x.de, Math.min(x.a, ca.at(-1).a)) });
       else if (R.via) for (const y of ca) { const v = x.va && (x.va === y.vd || x.va === y.va) ? x.va : ''; if (v) { r.push({ tipo: 'via', via: v, x, y, e0: e, e1: e, de: x.de, a: Math.max(x.de, Math.min(x.a, y.a)) }); break; } }
     });
   }
   if (R.agulha) for (const [e, l] of estacao) { // só onde as vias dos dois comboios são conhecidas
     if (e.tr.length < 2 || !P.aguDe?.(e)) continue; const G = P.aguDe(e), I = P.def.itin, ms = []; for (const o of l) { const p = o.c.par, a = o.k && o.va && P.movimento(e, p[o.k - 1].e, o.va, false), d = p[o.k + 1] && o.vd && P.movimento(e, p[o.k + 1].e, o.vd, true); if (a) ms.push({ c: o.c, k: o.k, dia: o.dia, de: o.de - G - I, a: o.de, m: a }); if (d) ms.push({ c: o.c, k: o.k, dia: o.dia, de: o.a, a: o.a + G, m: d, sai: true }); }
-    ms.sort((x, y) => x.de - y.de || x.c.i - y.c.i); ms.forEach((x, i) => { for (let j = i + 1; j < ms.length && ms[j].de < x.a; j++) { const y = ms[j]; if (x.c.i !== y.c.i && P.cruzam(x.m, y.m) && comum(x.c, y.c)) r.push({ tipo: 'agulha', lado: x.m.lado, x, y, e0: e, e1: e, de: y.de, a: Math.min(x.a, y.a) }); } });
+    ms.sort((x, y) => x.de - y.de || x.c.i - y.c.i); ms.forEach((x, i) => { for (let j = i + 1; j < ms.length && ms[j].de < x.a; j++) { const y = ms[j]; if (x.c.i !== y.c.i && P.cruzam(x.m, y.m) && !aPar(x.c, y.c, e) && comum(x.c, y.c)) r.push({ tipo: 'agulha', lado: x.m.lado, x, y, e0: e, e1: e, de: y.de, a: Math.min(x.a, y.a) }); } });
   }
-  return r.sort((a, b) => a.de - b.de || a.x.c.i - b.x.c.i || a.y.c.i - b.y.c.i);
+  // num ficheiro de um operador, sem hora marcada no sítio do conflito a hora é só uma conta, e ninguém disse como são as agulhas
+  const calc = (o, k) => { const p = o.c.par[k]; return !p || (p.a === null && p.d === null); }, sabe = new Map(), sabido = e => { let v = sabe.get(e); if (v === undefined) { const Q = P.m.quadro; sabe.set(e, v = !!P.m.agus?.[e.id] || [Q?.lado, Q?.cima].some(o => o && Object.keys(o).some(k => k.startsWith(e.id + '|'))) || e.viz.some(f => P.travessias(e, f)?.lista)); } return v; };
+  const leve = f => { if (f.tipo === 'fechada' || !P.m.fontes?.length) return null; const troco = f.e0 !== f.e1; if ([f.x, f.y].some(o => calc(o, o.k) || (troco && calc(o, o.k + 1)))) return 'hora'; return f.tipo === 'agulha' && !sabido(f.e0) ? 'agulha' : null; };
+  r.sort((a, b) => a.de - b.de || a.x.c.i - b.x.c.i || a.y.c.i - b.y.c.i); const s = [], leves = []; for (const f of r) (f.leve = leve(f)) ? leves.push(f) : s.push(f); s.leves = leves; s.juntos = [...juntos.values()]; return s;
 }
 function textoConflito(f) {
   const n = `${f.x.c.nome} e ${f.y.c.nome}`;

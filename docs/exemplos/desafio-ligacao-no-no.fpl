@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Capital" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Campos" fpl-id="2" fpl-rt="0" km="0:9" fpl-pos="360;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Entroncamento do Vale" fpl-id="3" fpl-rt="0,1" km="0:17;1:0" fpl-pos="680;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Olival" fpl-id="4" fpl-rt="0" km="0:24" fpl-pos="960;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Costa" fpl-id="5" fpl-rt="0" km="0:33" fpl-pos="1320;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Barragem" fpl-id="6" fpl-rt="1" km="1:6" fpl-pos="680;240"><track name="1"/>
+</sta>
+<sta name="Serra Alta" fpl-id="7" fpl-rt="1" km="1:14" fpl-pos="680;560"><track name="1"/>
+<track name="2"/>
+</sta>
+</stations>
+<trains>
+</trains>
+<transitions/>
+<marcha v="2" dados="{&quot;pedidos&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Regional&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;5&quot;],&quot;cada&quot;:3600,&quot;das&quot;:21600,&quot;ate&quot;:75600,&quot;vel&quot;:65,&quot;param&quot;:null,&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#0B62AE&quot;,&quot;volta&quot;:true},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Ramal&quot;,&quot;est&quot;:[&quot;3&quot;,&quot;7&quot;],&quot;cada&quot;:3600,&quot;das&quot;:21600,&quot;ate&quot;:75600,&quot;vel&quot;:50,&quot;param&quot;:null,&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#12703D&quot;,&quot;volta&quot;:true}],&quot;pedLig&quot;:[{&quot;a&quot;:&quot;1&quot;,&quot;b&quot;:&quot;2&quot;,&quot;est&quot;:&quot;3&quot;,&quot;min&quot;:240}],&quot;desafio&quot;:{&quot;ch&quot;:&quot;263-u0tqa11xwm5v9&quot;,&quot;s&quot;:[{&quot;m&quot;:60,&quot;r&quot;:1380,&quot;x&quot;:{&quot;i&quot;:{},&quot;v&quot;:{}}},{&quot;m&quot;:1320,&quot;r&quot;:720,&quot;x&quot;:{&quot;i&quot;:{},&quot;v&quot;:{}}}],&quot;ref&quot;:{&quot;conf&quot;:0,&quot;comps&quot;:3,&quot;espera&quot;:4.5,&quot;extra&quot;:0,&quot;ok&quot;:0.929687500000001}}}"/>
+</jTrainGraph_timetable>

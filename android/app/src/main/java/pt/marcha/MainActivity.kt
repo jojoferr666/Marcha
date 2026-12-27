@@ -48,6 +48,7 @@ class MainActivity : Activity() {
             override fun onRenderProcessGone(v: WebView, d: RenderProcessGoneDetail): Boolean { recreate(); return true }
         })
         web.webChromeClient = Janela()
+        web.importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS // os nomes de estações de outros projetos não aparecem como sugestão
         web.addJavascriptInterface(Ponte(), "marchaAndroid")
         raiz.addView(web)
         if (estado == null) porAbrir = pedido(intent)

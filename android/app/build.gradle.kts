@@ -13,8 +13,8 @@ android {
         applicationId = "pt.marcha.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8 // sobe um número em cada versão que partilhares
-        versionName = "3.4.0"
+        versionCode = 9 // sobe um número em cada versão que partilhares
+        versionName = "3.5.0"
     }
     // Assinar sem o Android Studio (no GitHub, por exemplo): a chave e as palavras-passe vêm do ambiente, nunca deste ficheiro
     val chave = System.getenv("MARCHA_CHAVE")

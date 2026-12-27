@@ -16,6 +16,7 @@ function poeDisposicao(o) {
 function tiraViva(id) { const v = vivas.get(id); if (!v) return; v.v.tira?.(); v.no.remove(); vivas.delete(id); }
 
 function abreAba(tipo, { d = {}, nova = false, painel = null, foca = true } = {}) { // se já houver uma aberta, vai para ela
+  if (S.casa) { if (tipo in CASA_T) { casaVer(tipo, d); return mostra(); } return aviso('Abre primeiro um projeto.'); }
   const ha = !nova && (todasAbas().find(a => a.tipo === tipo && a.id === abaFoco()?.id) ?? todasAbas().find(a => a.tipo === tipo)); let a = ha;
   if (ha) Object.assign(ha.d, d); else { a = novaAba(tipo, { ...d }); const p = T.p[painel ?? (T.p[1].abas.length ? T.foco : 0)], i = p.abas.findIndex(x => x.id === p.ativa); p.abas.splice(i + 1, 0, a); }
   const i = painelDe(a.id); T.p[i].ativa = a.id; if (foca) T.foco = i; document.body.classList.remove('comLista'); mostra(); $('aba-' + a.id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return a;

@@ -26,13 +26,13 @@ class VistaRede {
     this.est = nova ? null : rede.porId.get(this.est?.id) ?? null; this.lin = nova ? null : rede.linhas.find(l => l.id === this.lin?.id) ?? null; this.cores = coresDasLinhas(rede.linhas);
     const vaos = rede.linhas.flatMap(l => l.est.slice(1).map((e, i) => Math.hypot(e.pos[0] - l.est[i].pos[0], e.pos[1] - l.est[i].pos[1]))).sort((a, b) => a - b); this.vao = vaos[vaos.length >> 1] || 1;
     const forma = JSON.stringify([rede.linhas.map(l => [l.id, l.est.map(e => e.id)]), rede.estacoes.map(e => e.pos)]);
-    if (forma !== this.forma) { this.forma = forma; this.esquema = null; this.calcula(); }
+    if (forma !== this.forma) { this.forma = forma; this.esquema = null; this.pronto = null; if (this.modo === 'esq' || this.quer === 'esq') this.calcula(); }
     this.liga();
     if (vazia) { const quer = this.modo; this.modo = 'geo'; this.mistura = 0; this.poeModo(rede.temPosicoes ? quer : 'esq', false); }
     else if (!rede.temPosicoes && this.modo === 'geo') this.poeModo('esq', false); else this.refaz();
   }
   liga() { // traço de cada linha: g = ponto no mapa, s = ponto no esquema
-    const { rede } = this, m = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; this.sitio = new Map(); const dv = rede.m.esq ?? {}, zero = [0, 0], soma2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    const { rede } = this; this.ligadas = rede.estacoes; const m = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; this.sitio = new Map(); const dv = rede.m.esq ?? {}, zero = [0, 0], soma2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
     this.pts = new Map(rede.linhas.map(l => [l.id, this.esquema ? this.esquema.get(l.id).map(q => { const e = rede.porId.get(q.est), s = soma2(q.s, e ? dv[e.id] ?? zero : m(dv[q.de] ?? zero, dv[q.ate] ?? zero, q.f)); if (e) this.sitio.set(e.id, s); return { s, est: e, g: e ? e.pos : m(rede.porId.get(q.de).pos, rede.porId.get(q.ate).pos, q.f) }; }) : l.est.map(e => ({ g: e.pos, s: [0, 0], est: e }))]));
     if (rede.m.trac && this.trac !== false) for (const [l, pts] of this.pts) this.pts.set(l, this.comTracado(pts, rede.m.trac));
   }
@@ -45,13 +45,9 @@ class VistaRede {
       const s = [A, ...meio, B].map(p => p.s), fs = ao(s, 1), fg = ao(G, 1); r.push(...[...G.slice(1, -1).map((g, k) => ({ f: fg[k + 1], g, s: em(s, fs, fg[k + 1]) })), ...meio.map((p, k) => ({ f: fs[k + 1], g: em(G, fg, fs[k + 1]), s: p.s }))].sort((a, b) => a.f - b.f));
     } return r;
   }
-  calcula() { // aos bocados, para a página continuar a responder
-    const r = this.rede, { forma } = this; this.pronto = (async () => {
-      const g = fazEsquema({ linhas: r.linhas, estacoes: r.estacoes, trocos: r.trocos, temPosicoes: r.temPosicoes }); let p, t = performance.now();
-      while (!(p = g.next()).done) if (performance.now() - t > 14) { await new Promise(ok => setTimeout(ok)); t = performance.now(); if (this.forma !== forma) return; }
-      if (this.forma !== forma) return;
-      this.esquema = new Map([...p.value].map(([l, pts]) => [l.id, pts.map(q => q.est ? { s: q.s, est: q.est.id } : { s: q.s, de: q.de.id, ate: q.ate.id, f: q.f })])); this.liga(); if (this.modo === 'esq') this.refaz();
-    })();
+  calcula() { // só quando alguém quer ver o esquema
+    const { forma } = this, poe = v => { this.esquema = new Map(v); this.liga(); }, r = esquemaDe(this.rede, forma); if (Array.isArray(r)) { poe(r); this.pronto = Promise.resolve(); return; }
+    this.pronto = r.then(v => { if (this.forma !== forma) return; poe(v); if (this.modo === 'esq') this.refaz(); });
   }
 
   // ---- contas ----
@@ -188,7 +184,7 @@ class VistaRede {
     const f = d[k] ? s / d[k] : 0, q = t.vias > 1 && d[k] ? (this.rede.def.esquerda ? -1 : 1) * Math.min(this.grossura * .6, 5) / d[k] : 0; // em via dupla, cada sentido do seu lado
     return [lerp(p[k][0], p[k + 1][0], f) - (p[k + 1][1] - p[k][1]) * q, lerp(p[k][1], p[k + 1][1], f) + (p[k + 1][0] - p[k][0]) * q];
   }
-  refaz() { clearTimeout(this.t); if (this.pronta && this.W) this.colocaNomes(); this.desenha(); }
+  refaz() { clearTimeout(this.t); if (this.rede?.estacoes !== this.ligadas) return; if (this.pronta && this.W) this.colocaNomes(); this.desenha(); } // a rede mudou por baixo: poe() vem já a seguir
   refazJa() { clearTimeout(this.t); this.t = setTimeout(() => this.refaz(), 90); this.desenha(); } // enquanto o zoom mexe só se desenha; os nomes arrumam-se quando pára
 
   // ---- movimento ----
@@ -209,7 +205,7 @@ class VistaRede {
   // troca de vista: a estação que está a meio do ecrã fica no mesmo sítio e a rede desdobra-se à volta dela
   async poeModo(m, animada = true) {
     const r = this.rede; this.quer = m; this.modoMudou(m); if (!r?.estacoes.length) { this.modo = m; this.mistura = m === 'esq' ? 1 : 0; return; }
-    while (m === 'esq' && !this.esquema) { this.desenha(); await this.pronto; if (this.quer !== m) return; }
+    while (m === 'esq' && !this.esquema) { if (!this.pronto) this.calcula(); if (this.esquema) break; this.desenha(); await this.pronto; if (this.quer !== m) return; }
     const rd = this.rede, antes = this.modo, perto = animada && antes !== m && this.V[antes].k > this.ajuste(rd.estacoes, antes).k * 1.35;
     const meio = perto && rd.estacoes.reduce((a, e) => { const [x, y] = this.ponto(e), d = Math.hypot(x - this.W / 2, y - this.H / 2); return d < a.d ? { e, d, x, y, f: this.folga(e) } : a; }, { d: 1e9 });
     this.modo = m; this.justo = !perto; if (!perto) this.V[m] = this.ajuste(this.lin ? this.lin.est : rd.estacoes, m);

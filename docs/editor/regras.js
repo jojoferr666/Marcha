@@ -12,12 +12,26 @@ alarga({
   visivel(doc, o) { const que = o.par ? 'comboio' : 'estacao'; return !(this.m.filtros ?? []).some(f => f.que === que && f.docs.includes(doc) && cumpre(f, o.nome)); },
 
   // tudo o que há para ver: { tipo, titulo, texto, com, est, conf, rot, dia }. tipo: conflito, dados, material, rotacao, transbordo
-  get verificacoes() { return this.verif ??= [...this.conflitos.map(f => { const t = textoConflito(f); return { tipo: 'conflito', titulo: t.titulo, texto: t.texto, com: f.x.c, est: f.e0, conf: f, t: f.de }; }), ...(this.def.regras.dados ? [...this.verDados(), ...this.verTravessias(), ...this.verAgulhas()] : []), ...(this.def.regras.material ? [...this.verMaterial(), ...this.verParque()] : []), ...(this.def.regras.rotacoes ? [...this.verRotacoes('rots'), ...this.verTurnos(), ...(this.m.rots ? [...this.verDormemFora(), ...this.verEscala(), ...this.verNoites()] : [])] : []), ...(this.def.regras.transbordos ? this.verTransbordos() : [])]; },
+  get verificacoes() { return this.verif ??= [...this.porPares(this.conflitos, 'conflito'), ...this.porPares(this.conflitos.leves, 'aviso'), ...this.verRepetidos(), ...(this.def.regras.dados ? [...this.verDados(), ...this.verTravessias(), ...this.verAgulhas()] : []), ...(this.def.regras.material ? [...this.verMaterial(), ...this.verParque()] : []), ...(this.def.regras.rotacoes ? [...this.verRotacoes('rots'), ...this.verTurnos(), ...(this.m.rots ? [...this.verDormemFora(), ...this.verEscala(), ...this.verNoites()] : [])] : []), ...(this.def.regras.transbordos ? this.verTransbordos() : [])]; },
+  // uma linha por cada par de comboios: dois comboios que se seguem por dez estações são um problema, não dez
+  porPares(l, tipo) {
+    const m = new Map(); for (const f of l) { const a = Math.min(f.x.c.i, f.y.c.i), k = `${a}|${f.x.c.i + f.y.c.i - a}|${f.tipo === 'fechada' ? f.e0.id : ''}`, o = m.get(k); o ? o.push(f) : m.set(k, [f]); }
+    return [...m.values()].map(fs => { const f = fs[0], t = textoConflito(f), n = fs.length - 1, porque = tipo !== 'aviso' ? '' : f.leve === 'hora' ? ' A hora de passagem é calculada pela distância.' : ' O ficheiro não diz como são as agulhas.'; return { tipo, leve: tipo === 'aviso', titulo: t.titulo, texto: t.texto + (n ? ` E em mais ${conta(n, 'sítio', 'sítios')}.` : '') + porque, com: f.x.c, est: f.e0, conf: f, confs: fs, t: f.de }; });
+  },
+  verRepetidos() {
+    const de = c => `${c.par[0].e.nome} – ${c.par.at(-1).e.nome}`, r = []; if (!this.def.regras.dados) return r;
+    for (const { a, b, que, n } of this.gemeos.par.values()) { const o = { tipo: 'repetido', com: a, t: a.par[0].t1 };
+      if (que === 'versoes') { if (a.conta || b.conta) continue; r.push({ ...o, versoes: [a, b], titulo: `${a.nome} tem duas versões no mesmo dia`, texto: `${de(a)} e ${de(b)} têm ${conta(n, 'estação', 'estações')} à mesma hora. Escolhe qual conta para os conflitos.` }); }
+      else r.push({ ...o, leve: true, ...(que === 'segue' ? { titulo: `${a.nome} em dois bocados seguidos`, texto: `${de(a)} e depois ${de(b)}. Contam os dois, e um não é conflito do outro.` } : que === 'igual' ? { titulo: `${a.nome} repetido, igual em tudo`, texto: `${de(a)}. Fica guardado, mas só um conta para os conflitos.` } : { titulo: `${a.nome}: um é um bocado do outro`, texto: `${de(a)} faz parte de ${de(b)}, à mesma hora. Fica guardado, mas não conta para os conflitos.` }) }); }
+    for (const { x, y, em, t } of this.conflitos.juntos) { const l = x.par.filter(p => em.has(p.e)); r.push({ tipo: 'repetido', leve: true, titulo: `${x.nome} e ${y.nome} andam juntos`, texto: `De ${l[0].e.nome} a ${l.at(-1).e.nome}, sempre à mesma hora. Não conta como conflito.`, com: x, t }); } return r;
+  },
+  // versões do mesmo comboio: conta só `c`, ou todas se for null
+  poeConta(l, c) { const ids = this.garanteIds(l), fica = c && ids[l.indexOf(c)]; this.edita(() => { for (const id of ids) this.poeAtr(this.comboios.find(o => o.id === id).x, { 'marcha-conta': c && id !== fica ? '0' : '1' }); }, 'Versão que conta'); },
   verDados() {
-    const r = [], poe = (titulo, texto, o) => r.push({ tipo: 'dados', titulo, texto, ...o }), cod = new Map();
+    const semH = [], r = [], poe = (titulo, texto, o) => r.push({ tipo: 'dados', titulo, texto, ...o }), cod = new Map();
     for (const e of this.estacoes) { if (e.cod) { if (cod.has(e.cod)) poe(`Abreviatura ${e.cod} repetida`, `${cod.get(e.cod).nome} e ${e.nome} têm a mesma abreviatura.`, { est: e }); else cod.set(e.cod, e); } if (!e.nome.trim()) poe('Estação sem nome', 'Uma estação não tem nome.', { est: e }); }
     const nomes = new Map(); for (const c of this.comboios) {
-      const o = nomes.get(c.nome)?.find(o => this.comuns(o, c)); if (o) poe(`Número ${c.nome} repetido`, `Há dois comboios ${c.nome} nos mesmos dias.`, { com: c, t: c.par[0]?.t1 }); nomes.set(c.nome, [...(nomes.get(c.nome) ?? []), c]);
+      const G = this.gemeos, o = nomes.get(c.nome)?.find(o => !G.par.has(o.i * G.N + c.i) && this.comuns(o, c)); if (o) poe(`Número ${c.nome} repetido`, `Há dois comboios ${c.nome} nos mesmos dias.`, { com: c, t: c.par[0]?.t1 }); nomes.set(c.nome, [...(nomes.get(c.nome) ?? []), c]);
       if (c.par.length < 2) { poe(`${c.nome} sem percurso`, 'Tem horas em menos de duas estações.', { com: c }); continue; }
       for (let k = 1; k < c.par.length; k++) {
         const p = c.par[k - 1], q = c.par[k], t = this.trocos.get(`${p.e.id}|${q.e.id}`), s = q.t0 - p.t1; if (!t) { poe(`${c.nome} salta estações`, `${p.e.nome} e ${q.e.nome} não são vizinhas.`, { com: c, est: q.e, t: p.t1 }); break; }
@@ -27,8 +41,9 @@ alarga({
         const v = t.km / s * 3600; if (v > t.vmax * 1.02) { poe(`${c.nome} depressa demais`, `Entre ${p.e.nome} e ${q.e.nome} faz ${Math.round(v)} km/h de média e o limite é ${t.vmax}.`, { com: c, est: q.e, t: p.t1 }); break; }
         if (v > 400) { poe(`${c.nome} depressa demais`, `Entre ${p.e.nome} e ${q.e.nome} faz ${Math.round(v)} km/h de média.`, { com: c, est: q.e, t: p.t1 }); break; }
       }
-      const semHora = c.par.filter(p => p.a === null && p.d === null).length; if (semHora) r.push({ tipo: 'dados', leve: true, titulo: `${c.nome} com horas estimadas`, texto: `${semHora === 1 ? 'Uma estação não tem' : `${semHora} estações não têm`} hora marcada; é calculada pela distância.`, com: c, t: c.par[0].t1 });
+      const semHora = c.par.filter(p => p.a === null && p.d === null).length; if (semHora) semH.push({ tipo: 'dados', leve: true, titulo: `${c.nome} com horas estimadas`, texto: `${semHora === 1 ? 'Uma estação não tem' : `${semHora} estações não têm`} hora marcada; é calculada pela distância.`, com: c, t: c.par[0].t1 });
     }
+    if (semH.length > 40) r.push({ ...semH[0], titulo: `${inteiro(semH.length)} comboios com horas estimadas`, texto: 'Passam em estações sem hora marcada; lá, a hora é calculada pela distância.' }); else r.push(...semH);
     return r;
   },
   verMaterial() {

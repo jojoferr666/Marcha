@@ -1,14 +1,14 @@
 // GTFS: ler os ficheiros dos operadores, por grandes que sejam, e juntar a rede e os comboios ao projeto aberto.
 const DIAS_G = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-// lê uma tabela do GTFS aos bocados: f recebe os valores das colunas pedidas, pela mesma ordem. passo(0 a 1) deixa a página responder
-async function leLinhasG(bytes, cols, f, passo = null) {
-  const dec = new TextDecoder(), N = bytes.length; let idx = null, resto = '', meia = '';
+// lê uma tabela do GTFS aos bocados, à medida que se descomprime: não há limite de tamanho. f recebe os valores das colunas pedidas, pela mesma ordem. passo(0 a 1) deixa a página responder
+async function leLinhasG(fich, cols, f, passo = null) {
+  const dec = new TextDecoder(), N = fich.tam || 1; let idx = null, resto = '', meia = '';
   const parte = l => { if (!l.includes('"')) return l.split(','); const r = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const x = l[i]; if (q) { if (x === '"') { if (l[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; } else if (x === '"') q = true; else if (x === ',') { r.push(c); c = ''; } else c += x; } r.push(c); return r; };
   const linha = l => {
     if (l.endsWith('\r')) l = l.slice(0, -1); if (meia) { l = meia + '\n' + l; meia = ''; } if (l.includes('"') && (l.match(/"/g).length & 1)) { meia = l; return; } if (!l) return; // um campo com mudança de linha dentro de aspas
     const v = parte(l); if (!idx) { const h = v.map(x => x.replace(/^\uFEFF/, '').trim()); idx = cols.map(c => h.indexOf(c)); return; } f(idx.map(i => i < 0 ? '' : (v[i] ?? '').trim()));
   };
-  for (let i = 0; i < N;) { const j = Math.min(N, i + (1 << 20)), t = resto + dec.decode(bytes.subarray(i, j), { stream: j < N }); let p = 0, q; while ((q = t.indexOf('\n', p)) >= 0) { linha(t.slice(p, q)); p = q + 1; } resto = t.slice(p); i = j; await passo?.(i / N); }
+  const l = fich.fluxo().getReader(); for (let i = 0, pausa = 0; ;) { const { done, value } = await l.read(), t = resto + (done ? dec.decode() : dec.decode(value, { stream: true })); let p = 0, q; while ((q = t.indexOf('\n', p)) >= 0) { linha(t.slice(p, q)); p = q + 1; } resto = t.slice(p); if (done) break; i += value.length; if (i - pausa > 1 << 20) { pausa = i; await passo?.(Math.min(1, i / N)); } }
   if (resto) linha(resto);
 }
 const desvioFuso = (fuso, d) => { try { return Date.parse(new Date(d + 'T12:00Z').toLocaleString('sv-SE', { timeZone: fuso }).replace(' ', 'T') + 'Z') - Date.parse(d + 'T12:00Z'); } catch { return 0; } };
@@ -17,7 +17,7 @@ const segHora = t => { const m = /^(\d+):(\d+)(?::(\d+))?/.exec(t); return m ? m
 // prog(0 a 1, o que está a fazer)
 async function abreGtfs(bytes, prog = null) {
   const z = await leZip(bytes), nome = n => [...z.keys()].find(k => k === n || k.endsWith('/' + n)), peso = { 'stop_times.txt': .7, 'trips.txt': .15, 'calendar_dates.txt': .1 }; let feito = 0;
-  const tab = async (n, cols, f, preciso = false, rot = 'A ler o horário') => { const k = nome(n); if (!k) { if (preciso) throw Error(`Falta o ficheiro ${n} dentro do GTFS.`); return false; } const w = prog ? peso[n] ?? .01 : 0; prog?.(feito, rot); await leLinhasG(await z.get(k)(), cols, f, async u => { prog?.(Math.min(1, feito + w * u), rot); await new Promise(ok => setTimeout(ok)); }); feito += w; return true; };
+  const tab = async (n, cols, f, preciso = false, rot = 'A ler o horário') => { const k = nome(n); if (!k) { if (preciso) throw Error(`Falta o ficheiro ${n} dentro do GTFS.`); return false; } const w = prog ? peso[n] ?? .01 : 0; prog?.(feito, rot); await leLinhasG(z.get(k), cols, f, async u => { prog?.(Math.min(1, feito + w * u), rot); await new Promise(ok => setTimeout(ok)); }); feito += w; return true; };
   const rotas = [], agencias = new Map(), st = new Map(), trips = new Map(), cals = new Map(), dat = new Map(), atrib = []; let fuso = '', feed = null;
   await tab('agency.txt', ['agency_id', 'agency_name', 'agency_timezone', 'agency_url'], ([id, n, tz, url]) => { agencias.set(id, { n, url }); fuso ||= tz; });
   await tab('routes.txt', ['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type', 'route_color'], ([id, ag, curto, longo, tipo, cor]) => rotas.push({ id, ag, curto, longo: /^[-–\s]*$/.test(longo) ? '' : longo, tipo, cor }), true);
@@ -61,8 +61,8 @@ async function abreGtfs(bytes, prog = null) {
       const fica = new Set(sai); for (const [b, l] of blocos) { const v = l.filter(o => fica.has(o)); if (v.length > 1) for (const o of v) (o.rots ??= new Map()).set(`Bloco ${b}`, [...o.dias].map(Number)); } // block_id: comboios feitos pelo mesmo material
       const usadas = new Set(sai.flatMap(o => o.par.map(p => p.id))), extra = { plats: new Map([...plats].filter(([id]) => usadas.has(id))), acess: new Map([...usadas].map(id => [id, st.get(id)?.cad]).filter(([, v]) => v)), formas: new Map(), fonte: { quem: [...new Set([...quer].map(id => agencias.get(nr.get(id)?.ag)?.n).filter(Boolean))].join(', ') || [...agencias.values()][0]?.n || '', atrib, de, ate }, fuso };
       // o traçado de cada par de paragens, com menos pontos: um desvio de 20 m não se vê
-      const kF = formasQ.size && nome('shapes.txt'); if (kF) { const pts = new Map([...formasQ.values()].map(o => [o.f, []])); prog?.(.6, 'A ler o traçado das linhas'); await leLinhasG(await z.get(kF)(), ['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence', 'shape_dist_traveled'], ([f, lat, lon, q, m]) => { pts.get(f)?.push([+lat, +lon, +q, m === '' ? NaN : +m]); }, async u => { prog?.(.6 + .4 * u, 'A ler o traçado das linhas'); await new Promise(ok => setTimeout(ok)); }); for (const l of pts.values()) l.sort((a, b) => a[2] - b[2]);
-        for (const [k, o] of formasQ) { const l = pts.get(o.f); if (l.length < 2) continue; const perto = e => l.reduce((m, p, i) => { const d = (p[0] - e.lat) ** 2 + ((p[1] - e.lon) * .75) ** 2; return d < m[0] ? [d, i] : m; }, [Infinity, 0])[1], cab = isFinite(o.m0) && isFinite(o.m1) && isFinite(l.at(-1)[3]); let i = cab ? l.findIndex(p => p[3] >= o.m0) : perto(o.a), j = cab ? l.findLastIndex(p => p[3] <= o.m1) : perto(o.b); if (i < 0 || j < 0) continue; if (i > j) [i, j] = [j, i]; let v = l.slice(i, j + 1).map(p => [p[0], p[1]]); if (v.length < 3) continue; v = alisa(v, .00018); const p0 = o.inv ? o.b : o.a, dist = p => (p[0] - p0.lat) ** 2 + (p[1] - p0.lon) ** 2; if (dist(v[0]) > dist(v.at(-1))) v.reverse(); if (v.length > 2) extra.formas.set(k, v); } }
+      const kF = formasQ.size && nome('shapes.txt'); if (kF) try { const pts = new Map([...formasQ.values()].map(o => [o.f, []])); prog?.(.6, 'A ler o traçado das linhas'); await leLinhasG(z.get(kF), ['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence', 'shape_dist_traveled'], ([f, lat, lon, q, m]) => { pts.get(f)?.push([+lat, +lon, +q, m === '' ? NaN : +m]); }, async u => { prog?.(.6 + .4 * u, 'A ler o traçado das linhas'); await new Promise(ok => setTimeout(ok)); }); for (const l of pts.values()) l.sort((a, b) => a[2] - b[2]);
+        for (const [k, o] of formasQ) { const l = pts.get(o.f); if (l.length < 2) continue; const perto = e => l.reduce((m, p, i) => { const d = (p[0] - e.lat) ** 2 + ((p[1] - e.lon) * .75) ** 2; return d < m[0] ? [d, i] : m; }, [Infinity, 0])[1], cab = isFinite(o.m0) && isFinite(o.m1) && isFinite(l.at(-1)[3]); let i = cab ? l.findIndex(p => p[3] >= o.m0) : perto(o.a), j = cab ? l.findLastIndex(p => p[3] <= o.m1) : perto(o.b); if (i < 0 || j < 0) continue; if (i > j) [i, j] = [j, i]; let v = l.slice(i, j + 1).map(p => [p[0], p[1]]); if (v.length < 3) continue; v = alisa(v, .00018); const p0 = o.inv ? o.b : o.a, dist = p => (p[0] - p0.lat) ** 2 + (p[1] - p0.lon) ** 2; if (dist(v[0]) > dist(v.at(-1))) v.reverse(); if (v.length > 2) extra.formas.set(k, v); } } catch (e) { console.error(e); extra.formas = new Map(); extra.semTraco = true; } // o desenho das linhas nunca pode impedir a importação
       sai.extra = extra; return sai;
     } };
 }
@@ -108,7 +108,7 @@ alarga({
         if (extra.fuso && !this.m.fuso) this.m.fuso = extra.fuso; if (extra.fonte) (this.m.fontes ??= []).push({ nome, ...extra.fonte, em: new Date().toISOString().slice(0, 10) }); if (extra.cal?.de && !this.m.cal) this.m.cal = { ...extra.cal, feriados: [] };
       });
       if (this.estacoes.filter(e => this.geo(e)).length > 1) this.posicoesDoMapa();
-      let n = 0, falhou = 0; const servs = new Map(), rots = new Map(), cams = new Map(), soma = extra.soma || 0, gira = d => d.slice(1) + d[0]; this.m.servs ??= []; const nS = this.m.servs.length;
+      let n = 0, falhou = 0; const servs = new Map(), rots = new Map(), cams = new Map(), soma = extra.soma || 0, gira = d => d.slice(1) + d[0]; this.m.servs ??= []; const nS = this.m.servs.length, nC = this.comboios.length;
       for (const s of seqs) {
         if (s.par[0].d === undefined) continue; const pts = s.par.map(p => this.porId.get(est.get(p.id))), ch = s.par.map(p => est.get(p.id)).join('|'); if (!cams.has(ch)) cams.set(ch, pts.some(e => !e) ? null : this.caminho(pts.filter((e, i) => e !== pts[i - 1]))); const cam = cams.get(ch); if (!cam || cam.length < 2) { falhou++; continue; }
         // hora de outro fuso: um comboio que passa a partir antes da meia-noite sai na véspera
@@ -117,7 +117,7 @@ alarga({
         this.poeComboio(s.nome, vira ? gira(s.dias) : s.dias, s.cor, cam.map(e => { if (pts[q] !== e) return { e, a: null, d: null }; const i = q, p = s.par[i]; let u = p; while (pts[q] === e) u = s.par[q++]; return { e, a: i && p.a !== undefined ? H(p.a) : null, d: q < pts.length ? H(u.d) : null, via: p.via, fac: p.fac, marca: p.marca }; }), '', { ...(sv ? { 'marcha-serv': servs.get(sv), 'marcha-n': 'g' + (this.comboios.length + n), 'marcha-mao': '1' } : {}), ...(s.bus ? { 'marcha-bus': '1' } : {}), ...(datas ? { 'marcha-datas': JSON.stringify(datas) } : {}) }); n++;
         for (const [r, d] of s.rots ?? []) { if (!rots.has(r)) rots.set(r, []); rots.get(r).push({ com: this.ultimoId, d }); }
       }
-      if (!this.m.servs.length) delete this.m.servs; this.edita(() => {}); const duplas = extra.deduz ? this.deduzViaDupla() : [];
+      if (!this.m.servs.length) delete this.m.servs; this.edita(() => {}); if (extra.fonte) this.edita(() => this.marcaG(this.comboios.slice(nC), this.m.fontes.length - 1)); const duplas = extra.deduz ? this.deduzViaDupla() : [];
       if (rots.size) this.mudaRots(l => { for (const [nome, itens] of rots) l.push({ id: this.novoId(l), nome, itens }); });
       return { n, falhou, estacoes: novas.size, juntas: new Set([...est.values()].filter(i => !novas.has(i))).size, ...(extra.deduz ? { duplas } : {}) };
     });

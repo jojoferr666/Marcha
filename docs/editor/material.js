@@ -35,7 +35,7 @@ alarga({
   juntaAoServico(id, cs) { this.edita(() => cs.forEach((c, i) => { this.solta(c); if (id) this.poeAtr(c.x, { 'marcha-serv': id, 'marcha-n': 'x' + c.id + i, 'marcha-mao': '1' }); }), 'Juntar ao serviço'); },
   // a menor espera no terminal que não cria conflitos, a partir do tempo de inversão do projeto
   esperaAutomatica(s) {
-    const base = this.conflitos.length; let m = [Infinity, this.def.inversao]; for (let v = this.def.inversao; v <= this.def.inversao + Math.min(s.cada || 3600, 3600); v += 60) { const Q = new Projeto(this.texto, ''); try { Q.poeServico({ ...s, volta: v }); } catch { continue; } const n = Q.conflitos.length; if (n < m[0]) m = [n, v]; if (n <= base) break; } return m[1];
+    const base = this.conflitos.length; let m = [Infinity, this.def.inversao]; for (let v = this.def.inversao; v <= this.def.inversao + Math.min(s.cada || 3600, 3600); v += 60) { const Q = new Projeto(this.texto, '', this.sem); try { Q.poeServico({ ...s, volta: v }); } catch { continue; } const n = Q.conflitos.length; if (n < m[0]) m = [n, v]; if (n <= base) break; } return m[1];
   },
   // troca as horas de um comboio, guardando vias e marcas das estações que continuam
   poePar(c, par) {

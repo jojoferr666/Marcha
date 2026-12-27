@@ -15,20 +15,22 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | **Rede** | Escreve ou cola várias estações de seguida. Mapa e esquema, como um mapa de metro. Vias com nome, plataforma, comprimento e sentido. |
 | **Comboios** | Serviços com cadência e regresso, que se refazem quando mudas a cadência. Arrastar no gráfico, escrever no horário, colar do Excel. |
 | **Pedidos** | Dizes de onde a onde, de quanto em quanto tempo e que ligações queres. O Marcha escolhe os minutos e mostra três horários para comparares. Para começar, em redes simples. |
+| **Desafios** | A mesma rede e os mesmos pedidos para ti e para o Marcha. O teu horário mede-se contra o dele e dá pontos. |
 | **Quadro** | A rede toda via a via, com os comboios a andar pelos traços e cada linha sempre do mesmo lado. Muda vias, plataformas e mudanças de linha, e desvia comboios. Mostra sinais, caminhos reservados e o material parado. As redes grandes vêm em faixas. |
 | **Material** | Locomotivas, automotoras, carruagens, composições e rotações. Cada composição pode ter outra rotação em cada dia; se acabar longe, há propostas para a trazer. |
 | **Parque e manobras** | O material está sempre numa via: sai de onde chegou, faz manobras e dorme no parque, na oficina ou num depósito sem fundo. |
 | **Pessoal** | Turnos de maquinista, revisor e bar, cada um com as suas regras de condução, pausas e descanso. |
-| **Conflitos** | Via única, estações, agulhas, cantões, margens, material, turnos e ligações. Compara várias soluções e o que cada uma causa a seguir: esperar, mudar de via, de percurso ou de dia, ou passar a autocarro. Em último caso propõe suprimir um comboio. |
+| **Conflitos** | Via única, estações, agulhas, cantões, margens, material, turnos e ligações. Compara várias soluções e o que cada uma causa a seguir: esperar, mudar de via, de percurso ou de dia, ou passar a autocarro. Em último caso propõe suprimir um comboio. Cada par de comboios tem uma linha só, e o que depende de horas calculadas fica como aviso leve. |
 | **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. Cinco regras para quem passa primeiro. Quantos chegam a horas em centenas de dias simulados, e onde pôr folgas. Regular um dia: o relógio anda, és tu a decidir quem segue, volta para trás, vai por outro lado ou é suprimido, e no fim tens uma nota. |
 | **Tempos e capacidade** | Tempos calculados com forças, rampas e curvas. Capacidade pelo método do Código 406 da UIC. São contas para planear, não certificados. |
 | **Minutos nos nós** | A rede com os minutos de cada serviço em cada nó e as esperas ao mudar. |
-| **Calendário** | Dias da semana, feriados, exceções e variantes para obras, com horas, percursos, dias e autocarros próprios. |
+| **Calendário** | Uma semana de cada vez nos horários com datas. Dias da semana, feriados, exceções e variantes para obras, com horas, percursos, dias e autocarros próprios. |
 | **Comparar** | Dois horários lado a lado: pontualidade, conflitos, velocidade, composições e tempos de viagem. |
 | **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios, relatório de tempos, chegadas, horário de bolso, aviso de obras, mapa de linhas, folha do parque e folha da composição. |
 | **Extensões** | Ficheiros `.marcha`, só com dados, em sete pastas: modelos para imprimir, material, pessoal, aspeto do gráfico, redes, cenários e valores. 58 já vêm feitas, e há mais no site. |
-| **Dados** | Lê `.fpl`, CSV, Excel, GTFS (com vias, traçado e mais do que um no mesmo projeto), OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
-| **Aprender** | 59 tutoriais, 57 deles guiados dentro do editor, com a percentagem do que já fizeste, e 10 vídeos curtos. |
+| **Dados** | Lê `.fpl`, CSV, Excel, GTFS (de qualquer tamanho, com vias, traçado e mais do que um no mesmo projeto; quando sai um novo, traz só o que mudou), OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS (com vias, acessos e traçado), PDF, HTML, SVG e PNG. |
+| **Aprender** | 63 tutoriais, 60 deles guiados dentro do editor, com a percentagem do que já fizeste, e 10 vídeos curtos. |
+| **Vários projetos** | Abre na página dos projetos. Cada projeto tem a sua janela, e fecha-se sem fechar o Marcha. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
 O programa, os manuais, os tutoriais e os exemplos estão em português e em inglês. O que falta está em [O que não faz](https://jojoferr666.github.io/Marcha/documentacao.html#falta).
@@ -55,12 +57,12 @@ No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro �
 docs/                 o site (é esta pasta que o GitHub Pages publica)
   index.html          página inicial
   documentacao.html   o manual
-  tutoriais.html      59 tutoriais
+  tutoriais.html      63 tutoriais
   exemplos.html       página dos exemplos
   extensoes.html      página das extensões; os ficheiros estão em extensoes/
   en/                 as mesmas cinco páginas em inglês
   manuais/            o manual em PDF, em português e inglês
-  exemplos/           29 projetos .fpl e 9 ficheiros para importar; en/ tem-nos em inglês
+  exemplos/           33 projetos .fpl e 11 ficheiros para importar; en/ tem-nos em inglês
   videos/             10 vídeos curtos, em português e inglês
   editor/             o editor, igual nas três aplicações
   sw.js               deixa o site abrir sem internet
@@ -84,7 +86,8 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `regras.js` | Regras de aspeto, verificações, atrasos, números da oferta |
 | `importa.js` | CSV, Excel, NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
 | `gtfs.js` | Ler um GTFS aos pedaços e juntá-lo ao projeto: estações, traçado, vias, calendário |
-| `pedidos.js` | O horário feito a partir de pedidos |
+| `atualiza.js` | Trazer uma versão nova de um GTFS já importado; escrever um GTFS |
+| `pedidos.js`, `desafio.js` | O horário feito a partir de pedidos; os desafios e os pontos |
 | `vias.js` | Vias, sentidos e mudanças de linha, via por serviço, desvios, noites na estação |
 | `parque.js` | Onde está o material: via herdada, manobras, parque, oficina e depósito sem fundo |
 | `desvios.js` | Outro percurso, outros dias e autocarros numa variante |
@@ -102,6 +105,7 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `base.js`, `separadores.js` | Botões, caixas, menus, definições do aparelho e separadores |
 | `vistas.js`, `fichas.js`, `caixas.js`, `listas.js`, `paineis.js`, `documentos.js`, `definicoes.js` | O que aparece em cada separador, ficha e caixa |
 | `idioma.js`, `nomes.js` | A tradução para inglês; os nomes dos exemplos em inglês |
+| `casa.js` | A página dos projetos, fechar um projeto e as várias janelas |
 | `app.js` | Comandos, menus, atalhos e arranque |
 
 Para um separador novo, junta uma entrada a `TIPOS`. Para um comando novo, junta-o a `CMD` e a `MENUS`, em `app.js`. Para um tutorial guiado novo, junta-o a `GUIADOS` e a `TUTORIAIS`, em `guia.js`: cada passo tem o texto, o sítio a mostrar, como se sabe que está feito e como se faz sozinho. O campo `doc` de cada separador é a secção do manual que o botão de ajuda abre.
@@ -137,7 +141,7 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.4.0` e `git push origin v3.4.0`.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.5.0` e `git push origin v3.5.0`.
 
 A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
 
@@ -152,7 +156,7 @@ O `.apk` só sai assinado se o repositório tiver estes segredos, em **Settings 
 
 Usa sempre a mesma chave: o Android recusa atualizar uma aplicação assinada com outra. Guarda uma cópia dela fora do repositório.
 
-A página inicial do site e as aplicações encontram a última versão por esta Release.
+A página inicial do site e as aplicações encontram a última versão por esta Release. O site mostra também o texto que lhe escreveres, em «O que há de novo». Se o texto tiver um título `## English`, a página em inglês mostra o que vem depois dele e a portuguesa o que vem antes.
 
 ## Privacidade
 
