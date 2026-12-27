@@ -1,0 +1,50 @@
+{
+ "marcha": 1,
+ "tipo": "pessoal",
+ "nome": "Serviço noturno",
+ "autor": "Marcha",
+ "nota": "Chefe de carruagem-cama e bar, com descanso a bordo.",
+ "en": {
+  "nome": "Overnight service",
+  "nota": "Sleeping-car attendant and catering, with rest on board."
+ },
+ "dados": {
+  "funcs": [
+   {
+    "id": "maq",
+    "nome": "Maquinista",
+    "max": 9,
+    "cond": 8,
+    "condN": 7,
+    "pausas": [
+     [
+      6,
+      45
+     ]
+    ],
+    "casa": 12,
+    "fora": 9,
+    "prep": 20,
+    "arruma": 15,
+    "n": 1,
+    "muda": true
+   },
+   {
+    "id": "cam",
+    "nome": "Chefe de carruagem",
+    "max": 13,
+    "pausas": [
+     [
+      6,
+      180
+     ]
+    ],
+    "casa": 24,
+    "fora": 9,
+    "prep": 60,
+    "arruma": 45,
+    "n": 1
+   }
+  ]
+ }
+}

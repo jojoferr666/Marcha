@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jTrainGraph_timetable version="101" name="" tMin="0" tMax="1440" d="1111111">
+<stations>
+<sta name="Vila Nova" fpl-id="1" fpl-rt="0" km="0:0" fpl-pos="0;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Ribeira" fpl-id="2" fpl-rt="0" km="0:6" fpl-pos="240;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Pinhal" fpl-id="3" fpl-rt="0" km="0:13" fpl-pos="520;0"><track name="1"/>
+</sta>
+<sta name="Entroncamento do Vale" fpl-id="4" fpl-rt="0,1" km="0:18;1:0" fpl-pos="720;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+<track name="4"/>
+</sta>
+<sta name="Serra Nova" fpl-id="5" fpl-rt="0" km="0:27" fpl-pos="1080;0"><track name="1"/>
+<track name="2"/>
+</sta>
+<sta name="Moinhos" fpl-id="6" fpl-rt="0" km="0:33" fpl-pos="1320;0"><track name="1"/>
+</sta>
+<sta name="Termas" fpl-id="7" fpl-rt="0" km="0:41" fpl-pos="1640;0"><track name="1"/>
+<track name="2"/>
+<track name="3"/>
+</sta>
+<sta name="Areal" fpl-id="8" fpl-rt="1" km="1:5" fpl-pos="720;200"><track name="1"/>
+</sta>
+<sta name="Foz" fpl-id="9" fpl-rt="1" km="1:12" fpl-pos="720;480"><track name="1"/>
+<track name="2"/>
+</sta>
+</stations>
+<trains>
+</trains>
+<transitions/>
+<marcha v="2" dados="{&quot;pedidos&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;nome&quot;:&quot;Regional&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;7&quot;],&quot;cada&quot;:3600,&quot;das&quot;:21600,&quot;ate&quot;:75600,&quot;vel&quot;:60,&quot;param&quot;:null,&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#0B62AE&quot;,&quot;volta&quot;:true},{&quot;id&quot;:&quot;2&quot;,&quot;nome&quot;:&quot;Intercidades&quot;,&quot;est&quot;:[&quot;1&quot;,&quot;7&quot;],&quot;cada&quot;:7200,&quot;das&quot;:25200,&quot;ate&quot;:75600,&quot;vel&quot;:90,&quot;param&quot;:[&quot;1&quot;,&quot;4&quot;,&quot;7&quot;],&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#C6201F&quot;,&quot;volta&quot;:true},{&quot;id&quot;:&quot;3&quot;,&quot;nome&quot;:&quot;Ramal&quot;,&quot;est&quot;:[&quot;4&quot;,&quot;9&quot;],&quot;cada&quot;:3600,&quot;das&quot;:23400,&quot;ate&quot;:77400,&quot;vel&quot;:50,&quot;param&quot;:null,&quot;dias&quot;:&quot;1111111&quot;,&quot;cor&quot;:&quot;#12703D&quot;,&quot;volta&quot;:true}],&quot;pedLig&quot;:[{&quot;a&quot;:&quot;1&quot;,&quot;b&quot;:&quot;3&quot;,&quot;est&quot;:&quot;4&quot;,&quot;min&quot;:180}]}"/>
+</jTrainGraph_timetable>

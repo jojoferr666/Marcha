@@ -1,0 +1,55 @@
+{
+ "marcha": 1,
+ "tipo": "rede",
+ "nome": "Linha de fronteira",
+ "autor": "Marcha",
+ "nota": "Duas estações de troca de locomotiva, com muitas vias.",
+ "en": {
+  "nome": "Border line",
+  "nota": "Two stations where locomotives are changed, with many tracks."
+ },
+ "dados": {
+  "linhas": [
+   {
+    "est": [
+     [
+      "Vila Branca",
+      0,
+      3
+     ],
+     [
+      "Olival",
+      14,
+      2
+     ],
+     [
+      "Alto da Serra",
+      16,
+      2
+     ],
+     [
+      "Fronteira",
+      11,
+      8
+     ],
+     [
+      "Cruz Alta",
+      5,
+      7
+     ],
+     [
+      "Planalto",
+      18,
+      2
+     ],
+     [
+      "Cidade Velha",
+      22,
+      4
+     ]
+    ],
+    "vias": 1
+   }
+  ]
+ }
+}

@@ -32,7 +32,7 @@ class VistaGrafico {
   }
   prende() { // não deixa fugir do dia nem do percurso
     const V = this.V, larg = this.compT, total = this.per?.km.at(-1) || 1, vir = this.P?.def.virada ?? 0; if (larg <= 0) return;
-    V.kx = Math.max(larg / (26 * 3600), Math.min(1.2, V.kx)); V.ky = Math.max(this.compE / total, Math.min(Math.max(60, this.compE / total), V.ky));
+    V.kx = Math.max(larg / (26 * 3600), Math.min(1.2, V.kx)); V.ky = Math.max(this.compE / total / 4, Math.min(Math.max(60, this.compE / total), V.ky));
     V.t0 = Math.max(vir - 600, Math.min(vir + 26 * 3600 - larg / V.kx, V.t0)); V.y0 = Math.max(0, Math.min(total * V.ky - this.compE, V.y0));
   }
   amplia(fx, fy, x = null, y = null) {
@@ -133,7 +133,7 @@ class VistaGrafico {
     tela.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return; if (this.desenho) { if (e.key === 'Enter') this.acabaDesenho(); else if (e.key === 'Escape') this.acabaDesenho(false); else if (e.key === 'Backspace') { this.desenho.pts.pop(); this.desenha(); } else return; return e.preventDefault(); }
       const s = (this.vert ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: -1, ArrowRight: 1 })[e.key], v = (this.vert ? { ArrowLeft: -60, ArrowRight: 60 } : { ArrowUp: -60, ArrowDown: 60 })[e.key];
-      if (s && this.com) this.desloca(this.com, s * (e.shiftKey ? 600 : 60), 0); else if (s) this.V.t0 += s * 60 / this.V.kx; else if (v) this.V.y0 += v; else if (e.key === '+' || e.key === '=') this.amplia(1.3, 1); else if (e.key === '-') this.amplia(1 / 1.3, 1); else return; e.preventDefault(); this.prende(); this.desenha();
+      if (s && this.com && !this.preso && !this.soVer) this.desloca(this.com, s * (e.shiftKey ? 600 : 60), 0); else if (s) this.V.t0 += s * 60 / this.V.kx; else if (v) this.V.y0 += v; else if (e.key === '+' || e.key === '=') this.amplia(1.3, 1); else if (e.key === '-') this.amplia(1 / 1.3, 1); else return; e.preventDefault(); this.prende(); this.desenha();
     });
     tela.addEventListener('pointerdown', e => {
       if (!this.per) return; tela.setPointerCapture(e.pointerId); if (naHora(e) && !dedos.size) { relogio = true; return poeHora(e); } dedos.set(e.pointerId, [e.offsetX, e.offsetY]); if (dedos.size > 1) { alvo = this.leva = null; return; } andou = 0; if (this.desenho) return;
@@ -145,7 +145,8 @@ class VistaGrafico {
       if (relogio) return poeHora(e); const a = dedos.get(e.pointerId); if (this.desenho && this.per && !a) { this.desenho.rato = this.ponto(e.offsetX, e.offsetY); return this.desenha(); }
       if (!a) { if (e.pointerType === 'mouse' && this.per) tela.style.cursor = naHora(e) || this.marcas?.some(m => Math.hypot(m.x - e.offsetX, m.y - e.offsetY) < 9) ? (this.vert ? 'ns-resize' : 'ew-resize') : this.acha(e.offsetX, e.offsetY, 7) ? 'pointer' : 'grab'; return; }
       const b = [e.offsetX, e.offsetY], outro = [...dedos].find(([id]) => id !== e.pointerId)?.[1]; andou += Math.hypot(b[0] - a[0], b[1] - a[1]); dedos.set(e.pointerId, b);
-      if (alvo && andou > 4 && !this.soVer) { if (this.com !== alvo.c) this.com = alvo.c; const g = this.V.kx > .5 ? 30 : 60; this.leva = { k: alvo.k, seg: Math.round((b[this.vert ? 1 : 0] - alvo.x) / this.V.kx / g) * g }; return this.desenha(); }
+      if (alvo && andou > 4 && (this.soVer || this.preso)) alvo = null; // bloqueado: arrastar move só o gráfico
+      if (alvo && andou > 4) { if (this.com !== alvo.c) this.com = alvo.c; const g = this.V.kx > .5 ? 30 : 60; this.leva = { k: alvo.k, seg: Math.round((b[this.vert ? 1 : 0] - alvo.x) / this.V.kx / g) * g }; return this.desenha(); }
       if (alvo) return; const q = outro ? .5 : 1, dt = this.vert ? 1 : 0; this.V.t0 -= (b[dt] - a[dt]) * q / this.V.kx; this.V.y0 -= (b[1 - dt] - a[1 - dt]) * q; this.prende();
       if (outro) { const f = (i, m) => { const d0 = Math.abs(a[i] - outro[i]), d1 = Math.abs(b[i] - outro[i]); return d0 < m ? 1 : Math.max(.5, Math.min(2, d1 / d0)); }; this.amplia(f(dt, 40), f(1 - dt, 40), (b[0] + outro[0]) / 2, (b[1] + outro[1]) / 2); } else this.desenha();
     });

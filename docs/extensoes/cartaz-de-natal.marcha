@@ -1,0 +1,16 @@
+{
+ "marcha": 1,
+ "tipo": "modelo",
+ "nome": "Cartaz de Natal",
+ "autor": "Marcha",
+ "nota": "Verde e vermelho, para dezembro.",
+ "en": {
+  "nome": "Christmas poster",
+  "nota": "Green and red, for December."
+ },
+ "dados": {
+  "doc": "cartaz",
+  "base": "horas",
+  "css": "h1{color:#8B1A1A;font-size:28pt}header{border-bottom:2pt solid #12703D}.horas th{background:#12703D}h2{color:#8B1A1A}"
+ }
+}

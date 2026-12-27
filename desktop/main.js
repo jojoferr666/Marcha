@@ -1,6 +1,6 @@
 // Marcha para computador: a página do editor numa janela própria, a abrir e guardar ficheiros .fpl do disco.
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell } = require('electron');
-const { mkdtemp, readdir, readFile, rename, stat, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url'), { createHash } = require('node:crypto'), { spawn } = require('node:child_process');
+const { mkdir, mkdtemp, readdir, readFile, rename, stat, unlink, writeFile } = require('node:fs/promises'), path = require('node:path'), { pathToFileURL } = require('node:url'), { createHash } = require('node:crypto'), { spawn } = require('node:child_process');
 
 const DOCS = path.join(__dirname, '../docs'), FILTRO = [{ name: 'Projetos de horários (.fpl)', extensions: ['fpl'] }, { name: 'Todos os ficheiros', extensions: ['*'] }];
 let menuP = null, htmlPdf = ''; // menu mandado pela página; documento a passar para PDF
@@ -18,13 +18,31 @@ async function abreCaminho(caminho) {
 }
 const dosArgumentos = argv => argv.slice(1).find(a => /\.fpl$/i.test(a));
 
-ipcMain.handle('abre', async () => { const r = await dialog.showOpenDialog(janela, { filters: FILTRO, properties: ['openFile'] }); return r.canceled ? null : leFicheiro(r.filePaths[0]); });
+// A pasta do Marcha, nos Documentos: Projetos/<nome>/<nome>.fpl com as Cópias ao lado, e Extensões/Do Marcha e Extensões/Minhas.
+// Não fica na pasta do programa: o instalador apaga-a a cada atualização.
+const limpo = t => String(t).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').replace(/[. ]+$/, '').trim().slice(0, 80) || 'Sem nome', existe = c => stat(c).then(() => true, () => false), LOCAL = path.join(app.getPath('userData'), 'pasta.json'); let raizM = null;
+const raiz = async (...p) => { raizM ??= JSON.parse(await readFile(LOCAL, 'utf8').catch(() => '{}')).raiz || path.join(app.getPath('documents'), 'Marcha'); return path.join(raizM, ...p); }, dentro = (c, r) => path.resolve(c).startsWith(path.resolve(r) + path.sep);
+async function grava(caminho, dados) { await mkdir(path.dirname(caminho), { recursive: true }); const novo = caminho + '.novo'; await writeFile(novo, dados, 'utf8'); await rename(novo, caminho); } // se faltar a luz a meio, o ficheiro antigo fica inteiro
+ipcMain.handle('pastaM', async (_, o) => {
+  if (o?.muda) { const r = await dialog.showOpenDialog(janela, { defaultPath: await raiz(), properties: ['openDirectory', 'createDirectory'] }); if (r.canceled) return null; raizM = path.basename(r.filePaths[0]) === 'Marcha' ? r.filePaths[0] : path.join(r.filePaths[0], 'Marcha'); await grava(LOCAL, JSON.stringify({ raiz: raizM })); }
+  if (o?.abre) { await mkdir(await raiz('Projetos'), { recursive: true }); await shell.openPath(await raiz()); } return raiz();
+});
+ipcMain.handle('projetosM', async () => { const p = await raiz('Projetos'), r = []; for (const d of await readdir(p, { withFileTypes: true }).catch(() => [])) if (d.isDirectory()) for (const f of await readdir(path.join(p, d.name)).catch(() => [])) if (/\.fpl$/i.test(f)) { const c = path.join(p, d.name, f); r.push({ nome: f.replace(/\.fpl$/i, ''), caminho: c, t: (await stat(c)).mtimeMs }); } return r.sort((a, b) => b.t - a.t); });
+ipcMain.handle('abreM', async (_, c) => { if (!dentro(c, await raiz('Projetos')) || !/\.fpl$/i.test(c)) return null; return leFicheiro(c); });
+// extensões: um ficheiro por título. Devolve as que a pessoa pôs em «Minhas» à mão, para o Marcha as conhecer
+ipcMain.handle('extensoesM', async (_, o) => {
+  const novas = [], poe = async (pasta, l, tira) => { const p = await raiz('Extensões', pasta), quer = new Map(); await mkdir(p, { recursive: true }); for (const e of l) { let n = limpo(e.nome), i = 2; while (quer.has(`${n}.marcha`.toLowerCase())) n = `${limpo(e.nome)} (${i++})`; quer.set(`${n}.marcha`.toLowerCase(), [`${n}.marcha`, e.texto]); }
+    for (const [f, t] of quer.values()) if (await readFile(path.join(p, f), 'utf8').catch(() => null) !== t) await grava(path.join(p, f), t);
+    for (const f of await readdir(p)) if (/\.marcha$/i.test(f) && !quer.has(f.toLowerCase())) { if (tira || (o.tiradas ?? []).some(n => `${limpo(n)}.marcha`.toLowerCase() === f.toLowerCase())) await unlink(path.join(p, f)); else novas.push({ nome: f, bytes: await readFile(path.join(p, f)) }); } };
+  try { await poe('Do Marcha', o.dadas, true); await poe('Minhas', o.minhas, false); } catch (e) { return { erro: e.message }; } return { novas };
+});
+ipcMain.handle('abre', async () => { const p = await raiz('Projetos'), r = await dialog.showOpenDialog(janela, { ...(await existe(p) ? { defaultPath: p } : {}), filters: FILTRO, properties: ['openFile'] }); return r.canceled ? null : leFicheiro(r.filePaths[0]); });
 ipcMain.handle('guarda', async (_, o) => {
   let caminho = o.caminho;
+  if (!caminho && !o.como) { const n = limpo(o.nome.replace(/\.fpl$/i, '')); let k = n, i = 2; while (await existe(await raiz('Projetos', k))) k = `${n} (${i++})`; caminho = await raiz('Projetos', k, `${k}.fpl`); } // cada projeto na sua pasta
   if (!caminho) { const r = await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), o.nome), filters: FILTRO }); if (r.canceled) { podeFechar = false; return null; } caminho = r.filePath; }
   if (!/\.fpl$/i.test(caminho)) caminho += '.fpl';
-  const novo = caminho + '.novo'; await writeFile(novo, o.texto, 'utf8'); await rename(novo, caminho); // se faltar a luz a meio, o ficheiro antigo fica inteiro
-  return { caminho, nome: path.basename(caminho) };
+  await grava(caminho, o.texto); return { caminho, nome: path.basename(caminho) };
 });
 // ficheiro ligado: só se lê e escreve nos que a pessoa escolheu numa caixa do sistema (nesta sessão ou noutra: a lista fica guardada)
 const LIGADOS = path.join(app.getPath('userData'), 'ligados.json'); let ligados = null;
@@ -40,7 +58,7 @@ ipcMain.handle('pasta', async () => { const r = await dialog.showOpenDialog(jane
 // cópias de segurança: um ficheiro por cópia, e apagam-se as mais antigas deste projeto
 ipcMain.handle('copia', async (_, o) => {
   const base = String(o.nome).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').slice(0, 80) + ' - cópia ', d = new Date(), z = n => String(n).padStart(2, '0'), nome = `${base}${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}h${z(d.getMinutes())}.fpl`;
-  try { await writeFile(path.join(o.pasta, nome), o.texto, 'utf8'); const l = (await readdir(o.pasta)).filter(f => f.startsWith(base) && f.endsWith('.fpl')).sort(); for (const f of l.slice(0, Math.max(0, l.length - o.quantas))) await unlink(path.join(o.pasta, f)); return true; } catch { return false; }
+  try { if (!o.pasta) { if (!o.caminho || !dentro(o.caminho, await raiz('Projetos'))) return false; o.pasta = path.join(path.dirname(o.caminho), 'Cópias'); await mkdir(o.pasta, { recursive: true }); } await writeFile(path.join(o.pasta, nome), o.texto, 'utf8'); const l = (await readdir(o.pasta)).filter(f => f.startsWith(base) && f.endsWith('.fpl')).sort(); for (const f of l.slice(0, Math.max(0, l.length - o.quantas))) await unlink(path.join(o.pasta, f)); return true; } catch { return false; }
 });
 ipcMain.handle('pdf', async (_, o) => {
   const r = await dialog.showSaveDialog(janela, { defaultPath: path.join(app.getPath('documents'), path.basename(o.nome)), filters: [{ name: 'PDF', extensions: ['pdf'] }] }); if (r.canceled) return null;

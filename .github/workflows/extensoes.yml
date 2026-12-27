@@ -1,0 +1,16 @@
+# Quando alguém propõe uma extensão para o site, confere se o ficheiro está bem feito. Não corre nada do que lá vem.
+name: Conferir extensões
+on:
+  pull_request:
+    paths: ['docs/extensoes/**']
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node testes/extensoes.cjs --ver

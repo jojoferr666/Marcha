@@ -2,7 +2,7 @@
 
 Editor for railway networks, timetables and train graphs. The same editor in the browser, on the computer and on Android, and the same project file (`.fpl`), which also opens in FPLedit.
 
-**[Open the editor](https://jojoferr666.github.io/Marcha/editor/index.html?idioma=en)** · [Site](https://jojoferr666.github.io/Marcha/en/) · [Manual](https://jojoferr666.github.io/Marcha/en/documentacao.html) · [Tutorials](https://jojoferr666.github.io/Marcha/en/tutoriais.html) · [Examples](https://jojoferr666.github.io/Marcha/en/exemplos.html) · [Download](https://github.com/jojoferr666/Marcha/releases) · [Manual as PDF](docs/manuais/marcha-manual-en.pdf)
+**[Open the editor](https://jojoferr666.github.io/Marcha/editor/index.html?idioma=en)** · [Site](https://jojoferr666.github.io/Marcha/en/) · [Manual](https://jojoferr666.github.io/Marcha/en/documentacao.html) · [Tutorials](https://jojoferr666.github.io/Marcha/en/tutoriais.html) · [Examples](https://jojoferr666.github.io/Marcha/en/exemplos.html) · [Extensions](https://jojoferr666.github.io/Marcha/en/extensoes.html) · [Download](https://github.com/jojoferr666/Marcha/releases) · [Manual as PDF](docs/manuais/marcha-manual-en.pdf)
 
 [Ler em português](README.md)
 
@@ -14,20 +14,21 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 | --- | --- |
 | **Network** | Write or paste several stations in a row. Map and diagram, like a metro map. Tracks with a name, platform, length and direction. |
 | **Trains** | Services with a frequency and a return trip, rebuilt when you change the frequency. Drag on the graph, type in the timetable, paste from Excel. |
-| **Board** | The whole network track by track, with trains moving along the strokes and each line always on the same side. Change tracks, platforms and crossovers, and divert trains. Shows signals, reserved paths and standing stock. |
+| **Requests** | You say from where to where, how often and which connections you want. Marcha picks the minutes and shows three timetables to compare. For getting started, on simple networks. |
+| **Board** | The whole network track by track, with trains moving along the strokes and each line always on the same side. Change tracks, platforms and crossovers, and divert trains. Shows signals, reserved paths and standing stock. Large networks come in strips. |
 | **Rolling stock** | Locomotives, multiple units, coaches, trainsets and rosters. Each trainset can have a different roster each day; if it ends far away, there are proposals to bring it back. |
 | **Yard and shunting** | Rolling stock is always on some track: it leaves from where it arrived, shunts, and sleeps in the yard, the workshop or a bottomless depot. |
 | **Staff** | Shifts for drivers, conductors and catering, each with their own rules for driving, breaks and rest. |
 | **Conflicts** | Single track, stations, switches, block sections, margins, rolling stock, shifts and connections. Compare several solutions and what each one causes next: waiting, another track, route or day, or a bus. As a last resort, cancel a train. |
-| **Delays** | Who waits for whom, where trains overtake and which connections are missed. Five rules for who goes first. How many arrive on time over hundreds of simulated days, and where to put slack. Run a day: the clock runs and you decide. |
+| **Delays** | Who waits for whom, where trains overtake and which connections are missed. Five rules for who goes first. How many arrive on time over hundreds of simulated days, and where to put slack. Run a day: the clock runs, you decide who goes, turns back, goes another way or is cancelled, and at the end you get a score. |
 | **Times and capacity** | Times calculated from forces, gradients and curves. Capacity with the UIC Code 406 method. Planning figures, not certified ones. |
 | **Minutes at nodes** | The network with the minutes of each service at each node, and the waits when changing. |
 | **Calendar** | Days of the week, holidays, exceptions and variants for works, with their own times, routes, days and buses. |
 | **Compare** | Two timetables side by side: punctuality, conflicts, speed, trainsets and journey times. |
 | **Documents** | Station timetable, graph, working timetable, line timetable, trainset timetable, shift sheets, diversions, running time report, arrivals, pocket timetable, works notice, line map, yard sheet and trainset sheet. |
-| **Extensions** | `.marcha` files with data only, in five folders: print templates, rolling stock, staff, graph look and networks. 26 are included. |
-| **Data** | Reads `.fpl`, CSV, Excel, GTFS, OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG and PNG. |
-| **Learning** | 53 tutorials, 51 of them guided inside the editor, with the percentage you have done, and 10 short videos. The examples have English names too. |
+| **Extensions** | `.marcha` files with data only, in seven folders: print templates, rolling stock, staff, graph look, networks, scenarios and defaults. 58 are included, and there are more on the site. |
+| **Data** | Reads `.fpl`, CSV, Excel, GTFS (with tracks, line shapes and more than one in the same project), OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG and PNG. |
+| **Learning** | 59 tutorials, 57 of them guided inside the editor, with the percentage you have done, and 10 short videos. The examples have English names too. |
 | **Two devices** | The same file in a shared folder, with changes from both sides merged. |
 
 What is missing is under [What it does not do](https://jojoferr666.github.io/Marcha/en/documentacao.html#falta).
@@ -52,6 +53,14 @@ In Windows PowerShell write `npm.cmd` instead of `npm` if you see “running scr
 
 There is no build step and there are no libraries: plain JavaScript files, loaded in order by `docs/editor/index.html`. Names and comments are in Portuguese; `idioma.js` translates the screen. The [Portuguese README](README.md) lists what each file holds and how to release a version.
 
+## The Marcha folder
+
+On a computer, projects live in `Documents/Marcha/Projetos/<name>/`, each with its backups in `Cópias`, and extensions in `Documents/Marcha/Extensões/`, one file per title: the included ones in `Do Marcha` and yours in `Minhas`. They are not in the program folder because the installer wipes it at every update. You can move it under Settings › Files.
+
+## Sharing an extension
+
+Press the share button in the editor, or add a `.marcha` file to `docs/extensoes/` in a pull request. A test checks the file, and a person reads it before it is accepted.
+
 ## Tests
 
 ```
@@ -64,7 +73,7 @@ They open the editor in Chrome. They do not cover a real Android phone, the Wind
 
 ## Privacy
 
-Projects stay on your device. Marcha has no accounts and no server. It uses the internet only for the map, the OpenStreetMap search and the European line register, when you ask for them, and to ask GitHub which version is the latest. In the apps you can turn that off under Settings › Look. A new version is only downloaded when you press “Install now”.
+Projects stay on your device. Marcha has no accounts and no server. It uses the internet only for the map, the OpenStreetMap search, the European line register and the extensions on the site, when you ask for them, and to ask GitHub which version is the latest. In the apps you can turn that off under Settings › Look. A new version is only downloaded when you press “Install now”.
 
 ## Licence
 

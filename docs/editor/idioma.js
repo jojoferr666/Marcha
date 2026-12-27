@@ -2029,7 +2029,7 @@ const EN = {
 "Velocidade comercial (km/h)": "Commercial speed (km/h)",
 "Em circulação ao mesmo tempo": "Running at the same time",
 "Outros problemas nas Verificações": "Other problems in Checks",
-"Chegam a horas num dia com atrasos": "On time on a day with delays",
+"Chegam a horas num dia com atrasos": "Arrive on time on a day with delays",
 "Atraso médio à chegada (min)": "Average delay on arrival (min)",
 "Composições precisas": "Trainsets needed",
 "Ligações com tempo": "Connections with enough time",
@@ -2586,6 +2586,284 @@ const EN = {
 "quartas": "Wednesdays",
 "quintas": "Thursdays",
 "sextas": "Fridays",
+"Do Marcha": "From Marcha",
+"Minhas": "Mine",
+"projeto guardado": "project saved",
+"projetos guardados": "projects saved",
+"Não guardar": "Don’t save",
+"Todos os tipos": "All types",
+"Elétrico": "Tram",
+"linha escolhida": "line chosen",
+"linhas escolhidas": "lines chosen",
+"Com mais de 5000 comboios o Marcha fica lento: escolhe menos linhas ou só uma semana.": "With more than 5000 trains Marcha becomes slow: choose fewer lines or only one week.",
+"Ainda não escolheste nenhuma linha.": "You have not chosen any line yet.",
+"Podes juntá-las ao projeto aberto: as estações com o mesmo nome e no mesmo sítio ligam-se.": "You can add them to the open project: stations with the same name in the same place are joined.",
+"Criar um projeto novo, em vez de juntar ao que está aberto": "Create a new project instead of adding to the open one",
+"Semana de": "Week of",
+"Que dias": "Which days",
+"Todo o período do ficheiro": "The whole period of the file",
+"Só uma semana": "Only one week",
+"Somar às horas (min)": "Add to the times (min)",
+"É um ficheiro grande. Uma semana chega para fazer o horário e deixa de fora as variantes do resto do ano.": "It is a big file. One week is enough to build the timetable, and leaves out the variants of the rest of the year.",
+"Escreve os minutos a somar, por exemplo -60.": "Write the minutes to add, for example -60.",
+"A importar": "Importing",
+"Essas linhas não têm comboios nessa semana.": "Those lines have no trains that week.",
+"Trago as estações, as vias, o traçado e as datas que o ficheiro tiver. Onde o horário cruza comboios fora das estações ponho via dupla, e no fim mostro-te a lista para confirmares.": "I bring in the stations, tracks, line shapes and dates that the file has. Where the timetable has trains meeting outside stations I set double track, and at the end I show you the list to confirm.",
+"Pasta do Marcha": "Marcha folder",
+"Tem uma pasta por projeto, e as extensões à parte. Fica nos teus Documentos e não na pasta do programa, porque essa é apagada a cada atualização.": "It has one folder per project, with extensions kept apart. It lives in your Documents and not in the program folder, because that one is wiped at every update.",
+"na pasta de cada projeto": "in each project’s folder",
+"Cenários": "Scenarios",
+"Uma rede e os pedidos do que lá deve andar. Falta fazer o horário.": "A network and requests for what should run on it. The timetable is still to be made.",
+"Valores do projeto": "Project defaults",
+"Velocidade, paragens, inversões e margens de origem.": "Default speed, stops, turnarounds and margins.",
+"pelo menos um valor": "at least one value",
+"pelo menos um pedido": "at least one request",
+"Ver as do site": "See those on the site",
+"Partilhar no site": "Share on the site",
+"Este projeto ainda não tem pedidos: fá-los primeiro no separador Pedidos.": "This project has no requests yet: make them first in the Requests tab.",
+"Leva a velocidade, os tempos e as margens das Definições deste projeto.": "It takes the speed, times and margins from this project’s Settings.",
+"Este projeto ainda não tem pedidos.": "This project has no requests yet.",
+"O nome da extensão não é válido.": "The extension name is not valid.",
+"Essa extensão já não está no site.": "That extension is no longer on the site.",
+"Não consegui chegar ao site. Confirma que tens internet.": "I could not reach the site. Check that you have internet.",
+"Extensões do site": "Extensions on the site",
+"Feitas por quem usa o Marcha. São só dados: não correm nada no teu aparelho.": "Made by people who use Marcha. They are only data: they run nothing on your device.",
+"Guardada": "Saved",
+"guardada": "saved",
+"Ainda não há nenhuma nesta pasta.": "There is none in this folder yet.",
+"Fica nas tuas extensões, neste aparelho. Só traz dados: não corre nada.": "It stays in your extensions, on this device. It only brings data: it runs nothing.",
+"Começar já um projeto com ela": "Start a project with it now",
+"Usar já no projeto aberto": "Use it now in the open project",
+"Precisas de uma conta no GitHub.": "You need a GitHub account.",
+"O botão abre lá uma página com o ficheiro já escrito.": "The button opens a page there with the file already written.",
+"O ficheiro é grande: copio-o, e colas-o na página que abre (Ctrl+V).": "The file is big: I copy it, and you paste it into the page that opens (Ctrl+V).",
+"Em baixo, carrega em «Propose new file» e depois em «Create pull request».": "At the bottom, press “Propose new file” and then “Create pull request”.",
+"Quando for aceite, aparece no site e em «Ver as do site».": "Once accepted, it appears on the site and in “See those on the site”.",
+"Não tem autor. Se quiseres que se saiba que é tua, cria-a outra vez com o teu nome.": "It has no author. If you want people to know it is yours, create it again with your name.",
+"Fica pública, com licença livre. Não ponhas dados de pessoas nem o que não for teu.": "It becomes public, with a free licence. Do not include people’s data or anything that is not yours.",
+"Abrir o GitHub": "Open GitHub",
+"Extensão copiada. Cola-a na página do GitHub.": "Extension copied. Paste it into the GitHub page.",
+"Ecrã da estação": "Station screen",
+"Muito grande e amarelo sobre preto, para um monitor.": "Very large, yellow on black, for a monitor.",
+"Escola primária": "Primary school",
+"Letras grandes e cores alegres, para aprender a ler horas.": "Large letters and cheerful colours, for learning to tell the time.",
+"Bolso a azul": "Blue pocket timetable",
+"Folheto de três dobras com faixas azuis.": "Three-fold leaflet with blue bands.",
+"Turno no bolso": "Shift in your pocket",
+"A folha de cada turno em A5.": "The sheet for each shift, in A5.",
+"Tabela para anotar": "Table for notes",
+"Linhas largas, com espaço para escrever à mão.": "Tall rows, with room to write by hand.",
+"Mapa para a parede": "Wall map",
+"O mapa de linhas em A3, com pouca margem.": "The line map in A3, with small margins.",
+"Oito caixas, 300 km/h. Valores de exemplo.": "Eight cars, 300 km/h. Example values.",
+"Automotora a baterias": "Battery multiple unit",
+"Duas caixas, para ramais sem catenária. Valores de exemplo.": "Two cars, for branches without overhead wires. Example values.",
+"Baterias": "Batteries",
+"Suburbano de dois pisos": "Double-deck suburban",
+"Quatro caixas para a hora de ponta. Valores de exemplo.": "Four cars for the rush hour. Example values.",
+"Comboio noturno": "Night train",
+"Locomotiva, camas, beliches, bar e lugares sentados. Valores de exemplo.": "Locomotive, sleepers, couchettes, bar and seats. Example values.",
+"Camas": "Sleeper",
+"Beliches": "Couchette",
+"Noturno": "Night train",
+"Comboio histórico a vapor": "Heritage steam train",
+"Locomotiva a vapor e quatro carruagens de madeira. Valores de exemplo.": "Steam locomotive and four wooden coaches. Example values.",
+"V 14 e quatro": "V 14 and four",
+"Cereais a granel": "Bulk grain",
+"Duas locomotivas e vinte vagões-tremonha. Valores de exemplo.": "Two locomotives and twenty hopper wagons. Example values.",
+"Cereais": "Grain",
+"Cereais 4011": "Grain 4011",
+"Voluntários ao fim de semana": "Weekend volunteers",
+"Turnos curtos e muita preparação, para um museu ou uma associação.": "Short shifts and plenty of preparation, for a museum or a society.",
+"Mercadorias de noite": "Night freight",
+"Dois maquinistas, para viagens longas sem troca.": "Two drivers, for long journeys without a change.",
+"Um tom por tipo de dia": "One colour per kind of day",
+"Azul nos dias úteis, laranja ao fim de semana.": "Blue on weekdays, orange at the weekend.",
+"Só traços, sem cor": "Lines only, no colour",
+"Para fotocopiar: o tipo de traço distingue os serviços.": "For photocopying: the line style tells services apart.",
+"Estrela de cinco pontas": "Five-pointed star",
+"Uma estação central e cinco linhas, para treinar ligações.": "One central station and five lines, to practise connections.",
+"Metro com duas linhas": "Metro with two lines",
+"Cruzam-se no centro, com estações a cada quilómetro.": "They cross in the centre, with a station every kilometre.",
+"Corredor de alta velocidade": "High-speed corridor",
+"Quatro cidades, e uma linha antiga ao lado.": "Four cities, with an old line alongside.",
+"Linha de montanha": "Mountain line",
+"Cruzamentos afastados e um fim de linha com uma só via.": "Crossing places far apart, and a terminus with a single track.",
+"O teu primeiro horário": "Your first timetable",
+"Uma linha e um só pedido. Começa por aqui.": "One line and a single request. Start here.",
+"Ramal com ligação": "Branch with a connection",
+"O comboio do ramal tem de esperar pelo da linha principal.": "The branch train has to wait for the main line one.",
+"Expresso e regional em via única": "Express and regional on single track",
+"O expresso tem de passar à frente sem parar toda a gente.": "The express has to get past without holding everybody up.",
+"Suburbana com expressos": "Suburban line with expresses",
+"Via dupla cheia: um comboio que pára em todas e outro que salta.": "A busy double track: one train that stops everywhere and one that skips.",
+"Mercadorias entre passageiros": "Freight among passengers",
+"Um comboio pesado por dia numa linha com regionais.": "A few heavy trains a day on a line with regionals.",
+"Metro em hora de ponta": "Metro at rush hour",
+"Duas linhas que se cruzam, com comboios de cinco em cinco minutos.": "Two lines that cross, with trains every five minutes.",
+"Verão na montanha": "Summer in the mountains",
+"Um regional o ano todo e um panorâmico ao fim de semana.": "A regional all year round and a scenic train at the weekend.",
+"Linha A": "Line A",
+"Linha B": "Line B",
+"Paragens de 25 s, inversões de 3 min e comboios muito seguidos.": "25 s stops, 3 min turnarounds and trains close together.",
+"Via única rural": "Rural single track",
+"Agulhas mudadas à mão e cruzamentos com folga.": "Switches thrown by hand and unhurried crossings.",
+"Paragens de 2 min e quatro minutos entre comboios.": "2 min stops and four minutes between trains.",
+"Comboios lentos a arrancar, com manobras de meia hora.": "Trains that are slow to start, with half-hour shunts.",
+"Comboios em miniatura": "Model trains",
+"Para uma maqueta: tudo depressa e perto.": "For a layout: everything quick and close.",
+"A ler o horário": "Reading the timetable",
+"A ler os comboios": "Reading the trains",
+"A ler o calendário": "Reading the calendar",
+"A juntar os comboios iguais": "Merging identical trains",
+"sem passageiros": "no passengers",
+"só saída": "alighting only",
+"só entrada": "boarding only",
+"A ler o traçado das linhas": "Reading the line shapes",
+"Este ficheiro é de uma só linha (JTrainGraph). Importa para um projeto novo.": "This file has a single line (JTrainGraph). Import into a new project.",
+"Um horário a partir de pedidos": "A timetable from requests",
+"Duas empresas no mesmo projeto": "Two companies in one project",
+"Vias sem saída": "Dead-end tracks",
+"Uma rede grande em faixas": "A large network in strips",
+"Encurtar, desviar ou suprimir": "Shorten, divert or cancel",
+"Um cenário do site": "A scenario from the site",
+"O tutorial abre um exemplo no lugar do teu projeto.": "The tutorial opens an example in place of your project.",
+"O tutorial começa num projeto novo, no lugar do teu.": "The tutorial starts in a new project, in place of yours.",
+"Abre os Pedidos": "Open Requests",
+"No +, Pedidos. Já lá estão três: um Regional de hora a hora, um Intercidades e um ramal.": "In +, Requests. Three are already there: an hourly Regional, an Intercity and a branch.",
+"Muda um pedido": "Change a request",
+"Carrega no Intercidades. Podes mudar o intervalo, as horas e onde pára. «Faz por mim» põe o primeiro às 8:00.": "Click the Intercity. You can change the interval, the hours and where it stops. “Do it for me” sets the first one at 8:00.",
+"Pedidos": "Requests",
+"Faz o horário": "Make the timetable",
+"Carrega em «Fazer o horário». Demora meio minuto. Vês três maneiras, com o gráfico e as medidas de cada uma.": "Press “Make the timetable”. It takes half a minute. You see three ways, each with its graph and measures.",
+"Carrega em «Usar este». Os comboios entram no horário como serviços normais: podes mudá-los à mão, ou voltar aqui e pedir outra coisa.": "Press “Use this one”. The trains go into the timetable as normal services: you can change them by hand, or come back here and ask for something else.",
+"Duas empresas": "Two companies",
+"Importa o primeiro": "Import the first one",
+"Ficheiro, Importar, GTFS. Escolhe o «gtfs-com-tracado.zip» dos Exemplos e carrega em Todas e em Importar. «Faz por mim» vai buscá-lo.": "File, Import, GTFS. Choose “gtfs-com-tracado.zip” from the Examples and press All and Import. “Do it for me” fetches it.",
+"Vê o traçado": "See the line shape",
+"Na Rede, a linha tem curvas: o ficheiro trazia o desenho dela. No menu ⋯ podes desligá-lo.": "In Network, the line has curves: the file came with its shape. You can switch it off in the ⋯ menu.",
+"Importa o vizinho": "Import the neighbour",
+"Outra vez GTFS, com o «gtfs-do-vizinho.zip». Tira o visto de «Criar um projeto novo». A hora do outro país vem acertada.": "GTFS again, with “gtfs-do-vizinho.zip”. Untick “Create a new project”. The other country’s time is adjusted for you.",
+"Confirma a fronteira": "Check the border",
+"As duas redes ficaram ligadas na estação com o mesmo nome. Carrega nela: vês comboios das duas empresas.": "The two networks are joined at the station with the same name. Click it: you see trains from both companies.",
+"O 409 tem marcada a via 3 de Mercado, que não tem saída para Lagoa. As Verificações dão por isso.": "Train 409 is booked on track 3 at Market, which has no way out to Lagoon. Checks notices it.",
+"Vê as vias da estação": "See the station tracks",
+"Na ficha de Mercado, a marca vermelha diz de que lado a via acaba. A 3 acaba para um lado e a 4 para o outro.": "In the details of Market, the red mark tells you on which side the track ends. Track 3 ends on one side and track 4 on the other.",
+"Muda uma saída": "Change a way out",
+"Carrega na via 5 e, em Saídas, diz que não tem saída para um dos lados.": "Click track 5 and, under Ways out, say that it has no way out on one side.",
+"Tira o 409 dali": "Move 409 away",
+"No Horário ou na ficha do 409, dá-lhe a via 1. O aviso desaparece.": "In the Timetable or in the details of 409, give it track 1. The warning goes away.",
+"No +, Quadro. A rede tem centenas de estações: cada linha vem numa faixa, e as muito compridas em várias.": "In +, Board. The network has hundreds of stations: each line comes in a strip, and very long ones in several.",
+"Vê tudo": "See everything",
+"Carrega no botão de ver tudo, em baixo à direita. Cada faixa tem o nome das pontas.": "Press the see-all button, at the bottom right. Each strip shows the names of its ends.",
+"Segue uma seta": "Follow an arrow",
+"Onde a linha continua noutra faixa há uma seta amarela com o nome da estação seguinte. Carrega nela e o Quadro vai até lá.": "Where the line continues in another strip there is a yellow arrow with the name of the next station. Click it and the Board goes there.",
+"Compara com o desenho corrido": "Compare with the continuous drawing",
+"Em cima, «Corrido» põe tudo numa só tira, como numa rede pequena.": "At the top, “Continuous” puts everything on one long strip, as in a small network.",
+"Menu Editar, Regular um dia. Com muitos atrasos aparecem mais escolhas.": "Edit menu, Run a day. With many delays, more choices come up.",
+"Escolhe um comboio": "Choose a train",
+"Carrega num comboio no Quadro e depois em Intervir. O relógio para.": "Click a train on the Board and then Step in. The clock stops.",
+"Decide": "Decide",
+"Pode seguir, voltar para trás a meio, ir por outro caminho ou ficar suprimido. A dica diz quanto custa cada uma no dia todo.": "It can carry on, turn back midway, go another way or be cancelled. The hint tells you what each one costs over the whole day.",
+"Vê a nota": "See the score",
+"No fim do dia tens uma nota de 0 a 100: comboios a horas, ligações feitas e paragens servidas. Ao lado está a do Marcha.": "At the end of the day you get a score from 0 to 100: trains on time, connections made and stops served. Marcha’s score is next to it.",
+"Cenário do site": "Scenario from the site",
+"No +, Extensões. As que já vêm com o Marcha estão em pastas.": "In +, Extensions. The ones that come with Marcha are in folders.",
+"Vê as do site": "See those on the site",
+"Carrega em «Ver as do site» e guarda «Vale das minas». Fica no teu aparelho, para usares quando quiseres.": "Press “See those on the site” and save “Valley of the mines”. It stays on your device, to use whenever you like.",
+"Começa um projeto com ele": "Start a project with it",
+"Na pasta Cenários, carrega em «Começar projeto». Traz a rede e os pedidos: falta fazer o horário.": "In the Scenarios folder, press “Start project”. It brings the network and the requests: the timetable is still to be made.",
+"Partilha a tua": "Share yours",
+"Numa extensão tua, o botão de partilhar abre o GitHub com o ficheiro já escrito. Quando for aceite, aparece no site.": "On an extension of yours, the share button opens GitHub with the file already written. Once accepted, it appears on the site.",
+"Não se sabe": "Not known",
+"Tem acesso": "Accessible",
+"Não tem acesso": "Not accessible",
+"Horário a pedido": "Timetable on request",
+"Uma rede e três pedidos, à espera de horário": "A network and three requests, waiting for a timetable",
+"Terminal com topos": "Terminal with dead ends",
+"Vias sem saída de um lado e do outro, e um comboio que lá não devia passar": "Dead-end tracks on either side, and a train that should not pass there",
+"Dois GTFS no mesmo projeto, com o traçado da linha": "Two GTFS files in one project, with the line shape",
+"Abrir a pasta do Marcha": "Open the Marcha folder",
+"Guardar tudo num .zip": "Save everything in a .zip",
+"Na pasta do Marcha": "In the Marcha folder",
+"Cada projeto tem a sua pasta, com as cópias ao lado. São ficheiros .fpl normais.": "Each project has its own folder, with its backups alongside. They are ordinary .fpl files.",
+"Esse ficheiro já não está lá.": "That file is no longer there.",
+"Ligações mais curtas": "Shorter connections",
+"Viagens mais curtas": "Shorter journeys",
+"Menos composições": "Fewer trainsets",
+"Horário a partir dos pedidos": "Timetable from the requests",
+"Novo pedido": "New request",
+"Um comboio a cada (min)": "One train every (min)",
+"O primeiro por volta das": "The first around",
+"O último por volta das": "The last around",
+"Também faz o regresso": "It also runs back",
+"Dá um nome ao pedido.": "Give the request a name.",
+"Escreve de quantos em quantos minutos.": "Write how many minutes apart.",
+"São mais de 200 comboios. Aumenta o intervalo.": "That is more than 200 trains. Increase the interval.",
+"Ligação que queres": "Connection you want",
+"Quem chega num comboio e muda para outro. O Marcha tenta que a espera seja curta, e faz o mesmo no regresso.": "People who arrive on one train and change to another. Marcha tries to keep the wait short, and does the same on the way back.",
+"Quem vem no": "People on the",
+"muda para o": "change to the",
+"Em": "At",
+"Precisa de (min)": "Needs (min)",
+"Escolhe dois pedidos diferentes.": "Choose two different requests.",
+"Estes dois pedidos não passam por nenhuma estação em comum.": "These two requests have no station in common.",
+"Ligação pedida": "Requested connection",
+"Pedir uma ligação": "Ask for a connection",
+"Fazer o horário": "Make the timetable",
+", com regresso": ", and back",
+". Não pára em todas": ". Does not stop everywhere",
+"Diz o que queres, o Marcha escolhe os minutos": "Say what you want, Marcha picks the minutes",
+"Acrescenta um pedido por serviço: de onde a onde, de quanto em quanto tempo e a que horas começa e acaba. É a maneira mais rápida de fazer um primeiro horário numa rede simples.": "Add one request per service: from where to where, how often, and when it starts and ends. It is the fastest way to make a first timetable on a simple network.",
+"O que pediste": "What you asked for",
+"Apagar pedido": "Delete request",
+"Pedido apagado, com os comboios que dele nasceram.": "Request deleted, with the trains that came from it.",
+"Três maneiras de o fazer": "Three ways to do it",
+"não há vias que cheguem": "there are not enough tracks",
+"Nem ao dobro do intervalo coube: falta uma estação para cruzar, ou uma via.": "It did not fit even at twice the interval: a crossing station or a track is missing.",
+"Usar este": "Use this one",
+"Espera média nas ligações (min)": "Average wait at connections (min)",
+"Minutos parado a mais, para cruzar": "Extra minutes standing, to cross",
+"Os comboios que já cá estavam ficam como estão.": "The trains that were already here stay as they are.",
+"Quando os pedidos estiverem certos, carrega em «Fazer o horário». Demora uns segundos e podes parar a meio. O Marcha experimenta muitos minutos à sorte e fica com os melhores: não garante que seja o melhor de todos.": "When the requests are right, press “Make the timetable”. It takes some seconds and you can stop halfway. Marcha tries many random minutes and keeps the best ones: it does not guarantee the best of all.",
+"Intervir": "Step in",
+"Em faixas": "In strips",
+"Corrido": "Continuous",
+"Desenho": "Drawing",
+"Traçado:": "Line shape:",
+"Fica como está.": "It stays as it is.",
+"paragem fica": "stop is left",
+"paragens ficam": "stops are left",
+"Vai por outro caminho": "Go another way",
+"Serve as mesmas estações.": "It serves the same stations.",
+"Escolheste intervir.": "You chose to step in.",
+"em 100": "out of 100",
+"Nota do dia": "Score of the day",
+"Paragens servidas": "Stops served",
+"O relógio para quando houver uma escolha. Para suprimir, encurtar ou desviar um comboio quando quiseres, carrega nele no Quadro e depois em Intervir.": "The clock stops when there is a choice. To cancel, shorten or divert a train whenever you want, click it on the Board and then Step in.",
+"O relógio anda no Quadro e alguns comboios atrasam-se à sorte. Quando for preciso escolher quem segue, quem espera ou para que via vai, o Marcha para e pergunta. No fim dá-te uma nota e compara contigo. O horário não muda.": "The clock runs on the Board and some trains are delayed at random. When someone has to choose who goes, who waits or which track to use, Marcha stops and asks. At the end it gives you a score and compares itself with you. The timetable does not change.",
+"Perguntar se um comboio acaba, volta para trás ou é desviado, a partir de (min)": "Ask whether a train ends, turns back or is diverted, from (min)",
+"Escreve a partir de quantos minutos: 2 ou mais.": "Write from how many minutes: 2 or more.",
+"Saídas": "Ways out",
+"Tem saída dos dois lados": "Way out on both sides",
+"Sem saída no fim da linha": "No way out at the end of the line",
+"Sem saída no princípio da linha": "No way out at the start of the line",
+"Só dizer o que quero": "Just say what I want",
+"Encolher as distâncias": "Shrink the distances",
+"Traçado real das linhas": "Real shape of the lines",
+"Horas bloqueadas: arrastar um comboio não o muda. Carrega para desbloquear": "Times locked: dragging a train does not change it. Click to unlock",
+"Bloquear as horas, para não mudares um comboio sem querer": "Lock the times, so you do not change a train by accident",
+"Horas bloqueadas. Arrastar passa a mover só o gráfico.": "Times locked. Dragging now only moves the graph.",
+"Já podes arrastar os comboios para lhes mudar as horas.": "You can drag trains again to change their times.",
+"Outra possibilidade": "Another option",
+"Pedidos: dizes os serviços que queres e o Marcha escolhe os minutos": "Requests: you say which services you want and Marcha picks the minutes",
+"GTFS grandes, com vias, traçado real e barra de progresso, e dois no mesmo projeto": "Large GTFS files, with tracks, real line shapes and a progress bar, and two in one project",
+"Quadro em faixas nas redes grandes": "Board in strips for large networks",
+"Regular um dia: encurtar, desviar ou suprimir, e uma nota no fim": "Run a day: shorten, divert or cancel, and a score at the end",
+"Cadeado no gráfico, para não mudares horas sem querer, e botão de encolher": "Padlock on the graph, so you do not change times by accident, and a shrink button",
+"Vias sem saída para um lado ou para o outro": "Tracks with no way out on one side or the other",
+"Mais 32 extensões, cenários para resolver e uma página para as partilhar": "32 more extensions, scenarios to solve and a page to share them",
+"Pasta do Marcha nos Documentos, com um lugar para cada projeto e cada extensão": "Marcha folder in Documents, with a place for each project and each extension",
 "Mostrar a lista": "Show the list",
 "NIMBY Rails…": "NIMBY Rails…",
 "Importar do NIMBY Rails": "Import from NIMBY Rails",
@@ -2671,7 +2949,6 @@ const EN = {
 "De": "From",
 "A": "To",
 "Por": "Via",
-"Em": "In",
 "Em pé": "Standing",
 "Às": "At",
 "Autor": "Author",
@@ -2743,6 +3020,10 @@ const EN_COM = [
 "It pushes the trains of each stretch together as far as safety allows and measures the time taken. Recommended limit ({}): {}% at peak and {}% over the day. Rules in each country may differ: this shows whether you are on the right track, it is not a certification."
 ],
 [
+"Tomaste {}. A nota junta os comboios a horas (até 5 min), as ligações feitas e as paragens servidas. «Marcha» usa a regra «{}»; «Pela ordem» nunca troca ninguém.",
+"You took {}. The score combines trains on time (up to 5 min), connections made and stops served. “Marcha” uses the rule “{}”; “In order” never swaps anyone."
+],
+[
 "{}, {}. Em mais {}, os comboios ficaram à espera uns dos outros e não contam. Cada minuto de atraso à sorte dá {} min à chegada, somando todos.",
 "{}, {}. In {} more, trains ended up waiting for each other and are not counted. Each minute of random delay causes {} min on arrival, adding up all trains."
 ],
@@ -2773,6 +3054,10 @@ const EN_COM = [
 [
 "{} km em {} min, sem passageiros. Chega a {} às {} do dia seguinte, {} h antes de sair. Não cria conflitos.",
 "{} km in {} min, without passengers. It reaches {} at {} the next day, {} h before it leaves. It creates no conflicts."
+],
+[
+"Só entra no horário quando escolheres um.{} Se sobrar algum conflito, usa depois «Propor solução».",
+"It only goes into the timetable when you choose one.{} If a conflict is left over, use “Propose a solution” afterwards."
 ],
 [
 "{} já dorme em {}. A partir do dia seguinte cada uma faz a rotação da outra, até ao fim do ciclo.",
@@ -2873,6 +3158,10 @@ const EN_COM = [
 [
 "O {} sai da via {} e o {} sai da via {} de {} ao mesmo tempo, às {}, do lado de {}.",
 "{} leaves track {} and {} leaves track {} at {} at the same time, at {}, on the {} side."
+],
+[
+"O ficheiro tem a hora de {} e o projeto a de {}: acerto as horas em {} min.",
+"The file uses {} time and the project {} time: I adjust the times by {} min."
 ],
 [
 "suprimido, de {} às {} até {}. A composição faz falta ao {}, que sai de {} às {}",
@@ -3027,6 +3316,10 @@ const EN_COM = [
 "At {}, {} {}, and {} {}. Set the tracks to be sure."
 ],
 [
+"Valores «{}» no projeto. Valem para os comboios novos.",
+"“{}” defaults are in the project. They apply to new trains."
+],
+[
 "Entre {} e {} faz {} km/h de média e a composição só dá {}.",
 "Between {} and {} it averages {} km/h and the trainset only reaches {}."
 ],
@@ -3103,6 +3396,10 @@ const EN_COM = [
 "{} trainsets and vehicles are nowhere"
 ],
 [
+"Cenário «{}» aberto. Carrega em «Fazer o horário».",
+"Scenario “{}” opened. Press “Make the timetable”."
+],
+[
 "Com esta semana repetida conduz {} e o máximo é {}.",
 "If this week repeats it drives {} and the maximum is {}."
 ],
@@ -3113,6 +3410,10 @@ const EN_COM = [
 [
 "Causa {} conflitos novos, e um fica por resolver.",
 "Causes {} new conflicts, and one stays unsolved."
+],
+[
+"O {} não cabe. A procurar um intervalo que caiba…",
+"{} does not fit. Looking for an interval that does…"
 ],
 [
 "Acaba em {} às {} e o dia seguinte começa em {} às {}.",
@@ -3153,6 +3454,10 @@ const EN_COM = [
 [
 "{} comboios atrasados, {} min à chegada, somados.",
 "{} trains late, {} min on arrival in total."
+],
+[
+"O {} também não se faz: era a mesma composição.",
+"{} does not run either: it was the same trainset."
 ],
 [
 "O GitHub não respondeu ({}). Tenta mais tarde.",
@@ -3199,6 +3504,10 @@ const EN_COM = [
 "{} train late, {} min on arrival in total."
 ],
 [
+"O cenário fala da estação {}, que não existe.",
+"The scenario mentions the station {}, which does not exist."
+],
+[
 "{} hora marcada; é calculada pela distância.",
 "{} time set; it is worked out from the distance."
 ],
@@ -3213,6 +3522,10 @@ const EN_COM = [
 [
 "{} dormem lá e precisam de {} m. A via tem {} m.",
 "{} stay there overnight and need {} m. The track has {} m."
+],
+[
+"Não consegui escrever na pasta do Marcha. {}",
+"I could not write to the Marcha folder. {}"
 ],
 [
 "{}: vai por outro percurso, por {}. Chega às {}",
@@ -3295,6 +3608,10 @@ const EN_COM = [
 "takes another route, via {}. Arrives at {}"
 ],
 [
+"{}{} tem {}. Escolhe as que queres, ou todas.{}",
+"{}{} has {}. Choose the ones you want, or all of them.{}"
+],
+[
 "Acaba em {} e o dia seguinte começa em {}.",
 "It ends in {} and the next day starts in {}."
 ],
@@ -3331,6 +3648,14 @@ const EN_COM = [
 "Over the whole day: {} min of delay, the best."
 ],
 [
+"Acaba aqui e faz já o {}, às {}. {} sem ele.",
+"It ends here and runs as {} at {}. {} without it."
+],
+[
+"As tuas últimas notas neste projeto: {}.",
+"Your latest scores in this project: {}."
+],
+[
 "entra na via {} (escolhida pelo Marcha)",
 "enters track {} (chosen by Marcha)"
 ],
@@ -3355,6 +3680,10 @@ const EN_COM = [
 "no crossover to leave towards {}"
 ],
 [
+"Leva a rede e {}. Os comboios não vão.",
+"It takes the network and {}. The trains do not go."
+],
+[
 "{} noutros percursos ou noutros dias.",
 "{} on other routes or other days."
 ],
@@ -3377,6 +3706,10 @@ const EN_COM = [
 [
 "sai da via {} (escolhida pelo Marcha)",
 "leaves track {} (chosen by Marcha)"
+],
+[
+"Queres guardar o que mudaste em «{}»?",
+"Do you want to save what you changed in “{}”?"
 ],
 [
 "Há dois comboios {} nos mesmos dias.",
@@ -3409,6 +3742,10 @@ const EN_COM = [
 [
 "O {} ainda lá está. Espera {} min em {}.",
 "{} is still there. It waits {} min at {}."
+],
+[
+"faltam uns {} min no pior cruzamento",
+"it is about {} min short at the worst crossing"
 ],
 [
 "Falta o ficheiro {} dentro do GTFS.",
@@ -3447,6 +3784,10 @@ const EN_COM = [
 "No stock stays at {} that day."
 ],
 [
+"De {} a {}, a cada {} min, das {} às {}, {}{}{}.",
+"From {} to {}, every {} min, from {} to {}, {}{}{}."
+],
+[
 "Não há caminho para o comboio {}.",
 "There is no path for train {}."
 ],
@@ -3477,6 +3818,14 @@ const EN_COM = [
 [
 "Quem vem no {} espera pelo {}, às {}.",
 "Passengers on {} wait for {}, at {}."
+],
+[
+"«{}» veio da pasta das extensões.",
+"“{}” came from the extensions folder."
+],
+[
+"{} no .zip, cada um na sua pasta.",
+"{} in the .zip, each in its own folder."
 ],
 [
 "Falta a distância até {}, em km.",
@@ -3513,6 +3862,14 @@ const EN_COM = [
 [
 "{}: é feito de autocarro, de {} a {}",
 "{}: runs as a bus, from {} to {}"
+],
+[
+"{} não é uma extensão do Marcha.",
+"{} is not a Marcha extension."
+],
+[
+"Não há caminho para o pedido {}.",
+"There is no route for the request {}."
 ],
 [
 "Entre {} e {} faz {} km/h de média.",
@@ -3575,6 +3932,10 @@ const EN_COM = [
 "{}: now runs on {}, instead of {}"
 ],
 [
+"O {} já não tem mais paragens.",
+"{} has no more stops."
+],
+[
 "Tem {} min em {} e precisa de {}.",
 "It has {} min in {} and needs {}."
 ],
@@ -3619,6 +3980,18 @@ const EN_COM = [
 "{} waits for the passengers"
 ],
 [
+"O {} não cabe a cada {} min: {}. {}",
+"{} does not fit every {} min: {}. {}"
+],
+[
+"Fica suprimido a partir de {}",
+"Cancel it from {} on"
+],
+[
+"não tem entrada do lado de {}",
+"it has no way in from {}"
+],
+[
 "{} está duas vezes na lista.",
 "{} is in the list twice."
 ],
@@ -3652,7 +4025,7 @@ const EN_COM = [
 ],
 [
 "«{}» guardada nas extensões.",
-"\"{}\" saved in Extensions."
+"“{}” saved in your extensions."
 ],
 [
 "{}, como no resto do projeto",
@@ -3665,6 +4038,14 @@ const EN_COM = [
 [
 "passa a andar {}, em vez de {}",
 "now runs on {}, instead of {}"
+],
+[
+"{}: a melhor até agora tem {}.",
+"{}: the best so far has {}."
+],
+[
+"Do {} para o {}, em {}, com {} min",
+"From {} to {}, at {}, with {} min"
 ],
 [
 "{}: {} parte de outra estação",
@@ -3765,6 +4146,10 @@ const EN_COM = [
 [
 "{} não está em lado nenhum",
 "{} is nowhere"
+],
+[
+"O Marcha sozinho tinha {}.",
+"Marcha on its own had {}."
 ],
 [
 "{} comboios sem rotação à {}",
@@ -4011,6 +4396,10 @@ const EN_COM = [
 "It now leaves from track {}."
 ],
 [
+"A desenhar a rede e {}…",
+"Drawing the network and {}…"
+],
+[
 "{} comboio sem turno à {}",
 "{} train without a shift on {}"
 ],
@@ -4103,6 +4492,18 @@ const EN_COM = [
 "{}: {} goes first."
 ],
 [
+"Gráfico da proposta {}",
+"Graph of the proposal {}"
+],
+[
+"A cada {} min já cabe.",
+"Every {} min it fits."
+],
+[
+"Leva {} min de atraso.",
+"It is {} min late."
+],
+[
 "{} não demora a andar",
 "{} takes no time to run"
 ],
@@ -4169,6 +4570,14 @@ const EN_COM = [
 [
 "{}: espera pela via {}.",
 "{}: wait for track {}."
+],
+[
+"Volta para trás em {}",
+"Turn back at {}"
+],
+[
+"não tem saída para {}",
+"it has no way out to {}"
 ],
 [
 "{} minutos mais cedo",
@@ -4300,7 +4709,7 @@ const EN_COM = [
 ],
 [
 "Deixa de servir {}.",
-"No longer serves {}."
+"It no longer serves {}."
 ],
 [
 "Via de parque em {}",
@@ -4399,6 +4808,14 @@ const EN_COM = [
 "Which track for {}?"
 ],
 [
+"Chega com mais {}.",
+"It arrives {} later."
+],
+[
+"O que fazer ao {}?",
+"What to do with {}?"
+],
+[
 "{} salta estações",
 "{} skips stations"
 ],
@@ -4469,6 +4886,10 @@ const EN_COM = [
 [
 "Vai para a via {}",
 "Go to track {}"
+],
+[
+"Sem saída para {}",
+"No way out to {}"
 ],
 [
 "aberto agora · {}",
@@ -4623,6 +5044,10 @@ const EN_COM = [
 "It is free, {}."
 ],
 [
+"O {} segue até {}",
+"{} carries on to {}"
+],
+[
 "antes de {} ({})",
 "before {} ({})"
 ],
@@ -4709,6 +5134,14 @@ const EN_COM = [
 [
 "Sair da via {}",
 "Leave from track {}"
+],
+[
+"Partilhar «{}»",
+"Share “{}”"
+],
+[
+"{} no horário.",
+"{} in the timetable."
 ],
 [
 "chamava-se {}",
@@ -4811,6 +5244,10 @@ const EN_COM = [
 "leaves track {}"
 ],
 [
+"Guardar «{}»?",
+"Save “{}”?"
+],
+[
 "Partidas, {}.",
 "Departures, {}."
 ],
@@ -4899,6 +5336,14 @@ const EN_COM = [
 "Does {} wait?"
 ],
 [
+"Suprime o {}",
+"Cancel {}"
+],
+[
+"Às {}, em {}. {}",
+"At {}, at {}. {}"
+],
+[
 "Chegada a {}",
 "Arrival at {}"
 ],
@@ -4975,6 +5420,10 @@ const EN_COM = [
 "Closed: {}"
 ],
 [
+"{} sem ele.{}",
+"{} without it.{}"
+],
+[
 "Veículo {}",
 "Vehicle {}"
 ],
@@ -5043,6 +5492,14 @@ const EN_COM = [
 "Open {}"
 ],
 [
+"A abrir {}",
+"Opening {}"
+],
+[
+"Vai por {}",
+"Go via {}"
+],
+[
 "{} e mais {}",
 "{} and {} more"
 ],
@@ -5101,6 +5558,10 @@ const EN_COM = [
 [
 "Via {} · {}",
 "Track {} · {}"
+],
+[
+"Pedido {}",
+"Request {}"
 ],
 [
 "desce {}‰",
@@ -5173,6 +5634,10 @@ const EN_COM = [
 [
 "{}, via {}",
 "{}, track {}"
+],
+[
+"Bloco {}",
+"Block {}"
 ],
 [
 "sobe {}‰",

@@ -1,0 +1,44 @@
+{
+ "marcha": 1,
+ "tipo": "material",
+ "nome": "Tram-train",
+ "autor": "Marcha",
+ "nota": "Anda na rua e na linha: 100 km/h e duas tensões. Valores de exemplo.",
+ "en": {
+  "nome": "Tram-train",
+  "nota": "Runs on the street and on the main line: 100 km/h and two voltages. Example values."
+ },
+ "dados": {
+  "veics": [
+   {
+    "tipo": "auto",
+    "serie": "TT 70",
+    "num": "71",
+    "tracao": "Elétrica",
+    "tensao": "750 V CC / 25 kV",
+    "caixas": 3,
+    "sent": 90,
+    "pe": 150,
+    "acopla": 3,
+    "cadeira": true,
+    "pot": 580,
+    "esforco": 95,
+    "vmax": 100,
+    "comp": 37,
+    "massa": 64,
+    "freno": 92,
+    "bitola": 1435
+   }
+  ],
+  "comps": [
+   {
+    "nome": "TT 71",
+    "veics": [
+     0
+    ],
+    "inv": 4,
+    "pontas": true
+   }
+  ]
+ }
+}

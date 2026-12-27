@@ -34,6 +34,16 @@ class VistaRede {
   liga() { // traço de cada linha: g = ponto no mapa, s = ponto no esquema
     const { rede } = this, m = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; this.sitio = new Map(); const dv = rede.m.esq ?? {}, zero = [0, 0], soma2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
     this.pts = new Map(rede.linhas.map(l => [l.id, this.esquema ? this.esquema.get(l.id).map(q => { const e = rede.porId.get(q.est), s = soma2(q.s, e ? dv[e.id] ?? zero : m(dv[q.de] ?? zero, dv[q.ate] ?? zero, q.f)); if (e) this.sitio.set(e.id, s); return { s, est: e, g: e ? e.pos : m(rede.porId.get(q.de).pos, rede.porId.get(q.ate).pos, q.f) }; }) : l.est.map(e => ({ g: e.pos, s: [0, 0], est: e }))]));
+    if (rede.m.trac && this.trac !== false) for (const [l, pts] of this.pts) this.pts.set(l, this.comTracado(pts, rede.m.trac));
+  }
+  // junta os pontos do traçado real entre cada duas estações. Encaixa-os nas posições em que elas estão, mesmo que se tenham arrastado
+  comTracado(pts, T) {
+    const r = []; for (let i = 0; i < pts.length;) {
+      const A = pts[i]; r.push(A); let j = i + 1; while (j < pts.length && !pts[j].est) j++; const B = pts[j], meio = pts.slice(i + 1, j); i = j; if (!B || !A.est) { r.push(...meio); continue; } const inv = !T[`${A.est.id}|${B.est.id}`], v = T[`${A.est.id}|${B.est.id}`] ?? T[`${B.est.id}|${A.est.id}`]; if (!v) { r.push(...meio); continue; }
+      let y = 0, x = 0, q = []; for (let k = 0; k < v.length; k += 2) q.push([x += v[k + 1], -(y += v[k])]); const cs = Math.cos(y / 1e5 * Math.PI / 180); q = q.map(p => [p[0] * cs, p[1]]); if (inv) q.reverse(); const d = [q.at(-1)[0] - q[0][0], q.at(-1)[1] - q[0][1]], n = d[0] ** 2 + d[1] ** 2, D = [B.g[0] - A.g[0], B.g[1] - A.g[1]]; if (!n) { r.push(...meio); continue; }
+      const re = (D[0] * d[0] + D[1] * d[1]) / n, im = (D[1] * d[0] - D[0] * d[1]) / n, G = q.map(p => { const a = p[0] - q[0][0], b = p[1] - q[0][1]; return [A.g[0] + a * re - b * im, A.g[1] + a * im + b * re]; }), ao = (l, k) => { const c = [0]; l.slice(1).forEach((p, m) => c.push(c[m] + Math.hypot(p[0] - l[m][0], p[1] - l[m][1]))); return k ? c.map(v => v / (c.at(-1) || 1)) : c; }, em = (l, c, f) => { const m = Math.max(1, c.findIndex(v => v >= f)), u = (f - c[m - 1]) / (c[m] - c[m - 1] || 1); return [lerp(l[m - 1][0], l[m][0], u), lerp(l[m - 1][1], l[m][1], u)]; };
+      const s = [A, ...meio, B].map(p => p.s), fs = ao(s, 1), fg = ao(G, 1); r.push(...[...G.slice(1, -1).map((g, k) => ({ f: fg[k + 1], g, s: em(s, fs, fg[k + 1]) })), ...meio.map((p, k) => ({ f: fs[k + 1], g: em(G, fg, fs[k + 1]), s: p.s }))].sort((a, b) => a.f - b.f));
+    } return r;
   }
   calcula() { // aos bocados, para a página continuar a responder
     const r = this.rede, { forma } = this; this.pronto = (async () => {
@@ -104,7 +114,7 @@ class VistaRede {
     if (this.mistura < 1) { c.globalAlpha = 1 - this.mistura; this.pintaFundo(); c.globalAlpha = 1; }
     const w = this.grossura, parado = this.mistura === 0 || this.mistura === 1, raio = this.mistura * Math.min(w * 1.6, this.V.esq.k * .8); c.lineJoin = 'round'; c.lineCap = 'butt';
     for (const l of lin ? [...rede.linhas.filter(l => l !== lin), lin] : rede.linhas) {
-      const pts = this.pts.get(l.id), p = pts.map(q => this.ec(q)); c.beginPath(); c.moveTo(...p[0]);
+      const pts = this.pts.get(l.id); if (!pts) continue; const p = pts.map(q => this.ec(q)); c.beginPath(); c.moveTo(...p[0]);
       for (let i = 1; i < p.length; i++) { // canto arredondado, sem nunca passar do meio dos pedaços vizinhos
         const [x, y] = p[i], [x0, y0] = p[i - 1], [x1, y1] = p[i + 1] ?? p[i], m = Math.hypot(x - x0, y - y0), n = Math.hypot(x1 - x, y1 - y), t = Math.min(pts[i].est ? raio * .4 : raio, m / 2, n / 2);
         if (t < .5) c.lineTo(x, y); else { c.lineTo(x - (x - x0) / m * t, y - (y - y0) / m * t); c.quadraticCurveTo(x, y, x + (x1 - x) / n * t, y + (y1 - y) / n * t); }
@@ -147,6 +157,7 @@ class VistaRede {
       const px = v.k / g.k, z = Math.max(0, Math.min(18, Math.round(Math.log2(px / 256)))), n = 2 ** z, L = px / n, X = x => (x - g.x) / g.k * v.k + v.x, Y = y => (y - g.y) / g.k * v.k + v.y, ix = Math.floor((-X(0)) / L), iy = Math.floor((-Y(0)) / L); c.globalAlpha = a0 * (this.escuro ? .35 : .6); this.ladrilhos ??= new Map();
       for (let i = Math.max(0, ix); i < n && X(i / n) < W; i++) for (let j = Math.max(0, iy); j < n && Y(j / n) < H; j++) { const ch = `${z}/${i}/${j}`; let t = this.ladrilhos.get(ch); if (!t) { t = new Image(); t.crossOrigin = 'anonymous'; t.referrerPolicy = 'strict-origin-when-cross-origin'; t.onload = () => this.desenha(); t.onerror = () => { t.mal = true; if (!this.avisouMapa) { this.avisouMapa = true; this.semMapa?.(); } }; t.src = `https://tile.openstreetmap.org/${ch}.png`; this.ladrilhos.set(ch, t); if (this.ladrilhos.size > 400) this.ladrilhos.delete(this.ladrilhos.keys().next().value); } if (t.complete && !t.mal && t.naturalWidth) c.drawImage(t, X(i / n), Y(j / n), L + .5, L + .5); }
       c.globalAlpha = a0; c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText('© contribuidores do OpenStreetMap', W - 72, H - 3); } }
+    const cred = rede.m.trac && this.trac !== false && !this.mapa ? [...new Set((rede.m.fontes ?? []).flatMap(o => (o.atrib ?? []).map(a => a.n)))].join(', ') : ''; if (cred) { c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText(`${typeof trad === 'function' ? trad('Traçado:') : 'Traçado:'} ${cred}`, W - 72, H - 3); }
     if (f?.img) { if (this.imagem?.dataset.de !== f.img.slice(-60)) { this.imagem = new Image(); this.imagem.dataset.de = f.img.slice(-60); this.imagem.onload = () => this.desenha(); this.imagem.src = f.img; } const m = this.imagem; if (m.complete && m.naturalWidth) { c.globalAlpha = a0 * (f.op ?? .5); c.drawImage(m, f.x * v.k + v.x, f.y * v.k + v.y, f.w * v.k, f.w * m.naturalHeight / m.naturalWidth * v.k); } } c.globalAlpha = a0;
   }
   pintaFantasma(w) { // estações que ainda se estão a escrever

@@ -1,0 +1,51 @@
+{
+ "marcha": 1,
+ "tipo": "rede",
+ "nome": "Circuito de maqueta",
+ "autor": "Marcha",
+ "nota": "Quatro estações em anel, para ensaiar o horário de uma maqueta.",
+ "en": {
+  "nome": "Model railway loop",
+  "nota": "Four stations in a loop, to rehearse the timetable of a model railway."
+ },
+ "dados": {
+  "linhas": [
+   {
+    "est": [
+     [
+      "Vila Nova",
+      0,
+      3
+     ],
+     [
+      "Lagoa",
+      0.3,
+      2
+     ],
+     [
+      "Castelo",
+      0.3,
+      3
+     ],
+     [
+      "Moinhos",
+      0.3,
+      2
+     ]
+    ],
+    "vias": 1
+   },
+   {
+    "de": "Moinhos",
+    "est": [
+     [
+      "Vila Nova",
+      0.3,
+      3
+     ]
+    ],
+    "vias": 1
+   }
+  ]
+ }
+}

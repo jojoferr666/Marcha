@@ -16,9 +16,11 @@ alarga({
     const pontos = s.est.map(i => this.porId.get(i)); if (pontos.some(e => !e)) throw Error('Uma estação deste serviço já não existe.'); const est = this.caminho(pontos); if (!est || est.length < 2) throw Error('Não há caminho entre essas estações.');
     if (!(s.vel > 0) && !s.marcha) throw Error('A velocidade tem de ser maior do que zero.'); if (!s.dias.includes('1')) throw Error('Escolhe pelo menos um dia.');
     const param = s.param && new Set(s.param), fim = s.fim < s.partida ? s.fim + DIA : s.fim, n = s.cada > 0 ? Math.floor((fim - s.partida) / s.cada) + 1 : s.partida === null ? 0 : 1; if (n > 500) throw Error('São mais de 500 comboios. Aumenta o intervalo.');
-    const r = [], poe = (ch, t, nome) => { const par = this.horas(est, t, s.vel, s.espera, param, s.marcha); r.push({ ch, nome, par }); if (s.volta !== null && s.volta !== undefined) r.push({ ch: ch.replace(/^i/, 'v').replace(/^m/, 'w'), nome: outroNome(nome, 1), par: this.horas([...est].reverse(), par.at(-1).a + s.volta, s.velVolta || s.vel, s.espera, param, s.marcha) }); };
+    const r = [], poe = (ch, t, nome) => { const par = this.comEsperas(this.horas(est, t, s.vel, s.espera, param, s.marcha), s.extra?.i); r.push({ ch, nome, par }); if (s.volta !== null && s.volta !== undefined) r.push({ ch: ch.replace(/^i/, 'v').replace(/^m/, 'w'), nome: outroNome(nome, 1), par: this.comEsperas(this.horas([...est].reverse(), par.at(-1).a + s.volta, s.velVolta || s.vel, s.espera, param, s.marcha), s.extra?.v) }); };
     for (let k = 0; k < n; k++) poe('i' + k, s.partida + k * s.cada, k ? outroNome(s.num, k * s.passo) : s.num); (s.manuais ?? []).forEach((t, k) => poe('m' + k, t, outroNome(s.num, (n + k) * s.passo))); return r;
   },
+  // esperas a mais em estações do caminho: { id da estação: segundos }
+  comEsperas(par, x) { if (!x) return par; let m = 0; return par.map((p, k) => { const s = k && k < par.length - 1 ? x[p.e.id] || 0 : 0, a = p.a === null ? s ? p.d + m : null : p.a + m; m += s; return { ...p, a, d: p.d === null ? null : p.d + m }; }); },
   geraServico(id, tudo = false) {
     const s = this.servico(id), quer = this.receita(s), ha = new Map(this.comboiosDe(id).map(c => [c.x.getAttribute('marcha-n'), c]));
     for (const { ch, nome, par } of quer) {

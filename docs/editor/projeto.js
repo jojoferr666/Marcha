@@ -53,8 +53,8 @@ class Projeto {
       const a = n => x.getAttribute(n), linhas = linear ? ['0'] : [...new Set((a('fpl-rt') ?? '').split(',').filter(Boolean))];
       const km = linear ? { 0: parseFloat(a('kml') ?? a('km') ?? '0') } : Object.fromEntries((a('km') ?? '').split(';').filter(Boolean).map(p => p.split(':')).map(([l, v]) => [l, parseFloat(v)]));
       const pos = (a('fpl-pos') ?? '').split(';').map(Number), temPos = !!a('fpl-pos') && pos.length === 2 && pos.every(isFinite);
-      const tr = [...x.children].filter(t => t.nodeName === 'track').map(t => ({ x: t, nome: t.getAttribute('name') ?? '', comp: +t.getAttribute('marcha-comp') || null, plat: t.getAttribute('marcha-plat') ?? '', sent: +t.getAttribute('marcha-sent') || 0, topo: t.getAttribute('marcha-topo') === '1', uso: t.getAttribute('marcha-uso') ?? '' })); // sent: 1 só ida, -1 só volta, 0 os dois; topo: via sem saída; uso: '' , 'parque', 'oficina' ou 'fora' (depósito sem fundo)
-      return { x, i, id: linear ? String(i) : a('fpl-id'), nome: a('name') ?? '', linhas, km, pos: temPos ? pos : [0, 0], vias: tr.length || null, viasC: tr.filter(t => !t.uso).length || tr.length || null, tr, cod: a('fpl-cd') ?? '', tipo: a('fpl-tp') ?? '', nota: a('marcha-nota') ?? '', lado: a('marcha-lado') ?? '', facultativa: a('fpl-rq') === '1' || a('fpl-rq') === 'true', estilo: leEstilo(x) };
+      const tr = [...x.children].filter(t => t.nodeName === 'track').map(t => ({ x: t, nome: t.getAttribute('name') ?? '', comp: +t.getAttribute('marcha-comp') || null, plat: t.getAttribute('marcha-plat') ?? '', sent: +t.getAttribute('marcha-sent') || 0, topo: Math.sign(+t.getAttribute('marcha-topo')) || 0, uso: t.getAttribute('marcha-uso') ?? '' })); // sent: 1 só ida, -1 só volta, 0 os dois; topo: 1 sem saída do lado do fim da linha, -1 do lado do princípio, 0 com saída dos dois; uso: '' , 'parque', 'oficina' ou 'fora' (depósito sem fundo)
+      return { x, i, id: linear ? String(i) : a('fpl-id'), nome: a('name') ?? '', linhas, km, pos: temPos ? pos : [0, 0], vias: tr.length || null, viasC: tr.filter(t => !t.uso).length || tr.length || null, tr, cod: a('fpl-cd') ?? '', tipo: a('fpl-tp') ?? '', nota: a('marcha-nota') ?? '', lado: a('marcha-lado') ?? '', acess: a('marcha-acess') ?? '', facultativa: a('fpl-rq') === '1' || a('fpl-rq') === 'true', estilo: leEstilo(x) };
     });
     const mal = estacoes.find(e => !e.linhas.length || e.linhas.some(l => isNaN(e.km[l])));
     if (mal) throw Error(`A estação ${mal.nome} não tem linha ou quilómetro.`);
@@ -270,13 +270,13 @@ class Projeto {
     }, 'Pôr estação a meio');
   }
 
-  mudaEstacao(e, { nome, vias, cod, tipo, nota, lado, facultativa, estilo }) {
+  mudaEstacao(e, { nome, vias, cod, tipo, nota, lado, acess, facultativa, estilo }) {
     if (nome !== undefined && !nome.trim()) throw Error('A estação precisa de um nome.');
     this.edita(() => {
       if (nome !== undefined) e.x.setAttribute('name', nome.trim());
       if (vias !== undefined) { const usados = new Set(e.tr.map(t => t.nome)); let n = 1; for (let k = e.tr.length; k < vias; k++) { while (usados.has(String(n))) n++; usados.add(String(n)); this.novo('track', e.x, { name: String(n) }); } for (const t of e.tr.slice(vias)) { this.trocaVia(e, t.nome, ''); t.x.remove(); } }
       if (cod !== undefined) this.poeAtr(e.x, { 'fpl-cd': cod.trim() }); if (tipo !== undefined) this.poeAtr(e.x, { 'fpl-tp': tipo }); if (nota !== undefined) this.poeAtr(e.x, { 'marcha-nota': nota.trim() });
-      if (lado !== undefined) this.poeAtr(e.x, { 'marcha-lado': lado });
+      if (lado !== undefined) this.poeAtr(e.x, { 'marcha-lado': lado }); if (acess !== undefined) this.poeAtr(e.x, { 'marcha-acess': acess });
       if (facultativa !== undefined) this.poeAtr(e.x, { 'fpl-rq': facultativa ? '1' : null }); if (estilo) poeEstilo(this, e.x, estilo);
     }, 'Mudar estação');
   }
@@ -286,7 +286,7 @@ class Projeto {
     this.edita(() => {
       const fica = new Set(lista.map(v => v.antigo).filter(Boolean)); for (const t of e.tr) if (!fica.has(t.nome)) this.trocaVia(e, t.nome, '');
       for (const v of lista) if (v.antigo && v.antigo !== v.nome) this.trocaVia(e, v.antigo, '\u0001' + v.nome); for (const v of lista) this.trocaVia(e, '\u0001' + v.nome, v.nome); // em dois passos, para se poder trocar duas vias uma pela outra
-      e.tr.forEach(t => t.x.remove()); const antes = e.x.firstElementChild; for (const v of lista) this.novo('track', e.x, { name: v.nome, ...(v.comp > 0 ? { 'marcha-comp': String(v.comp) } : {}), ...(v.plat?.trim() ? { 'marcha-plat': v.plat.trim() } : {}), ...(v.sent ? { 'marcha-sent': String(v.sent) } : {}), ...(v.topo ? { 'marcha-topo': '1' } : {}), ...(v.uso ? { 'marcha-uso': v.uso } : {}) }, antes);
+      e.tr.forEach(t => t.x.remove()); const antes = e.x.firstElementChild; for (const v of lista) this.novo('track', e.x, { name: v.nome, ...(v.comp > 0 ? { 'marcha-comp': String(v.comp) } : {}), ...(v.plat?.trim() ? { 'marcha-plat': v.plat.trim() } : {}), ...(v.sent ? { 'marcha-sent': String(v.sent) } : {}), ...(v.topo ? { 'marcha-topo': String(+v.topo) } : {}), ...(v.uso ? { 'marcha-uso': v.uso } : {}) }, antes);
     }, 'Mudar vias');
   }
   trocaVia(e, de, para) {
@@ -399,7 +399,7 @@ class Projeto {
   poeComboio(nome, dias, cor, par, nota = '', extra = {}) {
     const id = this.proximoId = Math.max(this.proximoId ?? 1, ...this.comboios.map(c => +c.id + 1 || 1)), desce = this.linear && par[0].e.i < par.at(-1).e.i; this.proximoId++;
     const x = this.novo(this.linear ? desce ? 'ti' : 'ta' : 'tr', this.xComboios, { name: nome, 'fpl-tfz': '', 'fpl-mbr': '', 'fpl-last': '', cm: nota, d: dias, id: String(id), ...extra }); if (cor) x.setAttribute('cl', cor); this.ultimoId = String(id);
-    const t = p => ({ a: horaFicheiro(p.a), d: horaFicheiro(p.d), ...(p.via ? { at: p.via, dt: p.via } : {}) });
+    const t = p => ({ a: horaFicheiro(p.a), d: horaFicheiro(p.d), ...(p.via ? { at: p.via, dt: p.via } : {}), ...(p.fac ? { 'fpl-rq': '1' } : {}), ...(p.marca ? { 'fpl-zlm': p.marca } : {}) });
     if (this.linear) this.estacoes.forEach(e => { const p = par.find(p => p.e === e); this.novo('t', x, p ? t(p) : { a: '', d: '' }); });
     else for (const p of par) this.novo('t', x, { 'fpl-id': p.e.id, ...t(p) });
   }

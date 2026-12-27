@@ -1,0 +1,26 @@
+{
+ "marcha": 1,
+ "tipo": "aspeto",
+ "nome": "Papel antigo",
+ "autor": "Marcha",
+ "nota": "Sépia e castanhos, como um gráfico de 1930.",
+ "en": {
+  "nome": "Old paper",
+  "nota": "Sepia and browns, like a graph from 1930."
+ },
+ "dados": {
+  "graf": {
+   "km": true,
+   "numeros": "meio",
+   "linhas": 10
+  },
+  "regras": [],
+  "cores": [
+   "#5B3A1E",
+   "#8A5A2B",
+   "#3F2A14",
+   "#7A2E1D",
+   "#4A4A2A"
+  ]
+ }
+}

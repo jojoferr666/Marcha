@@ -1,0 +1,75 @@
+{
+ "marcha": 1,
+ "tipo": "cenario",
+ "nome": "Ilha com dois portos",
+ "autor": "Marcha",
+ "nota": "Os comboios têm de bater com os barcos: partidas de duas em duas horas.",
+ "en": {
+  "nome": "Island with two harbours",
+  "nota": "Trains have to match the ferries: departures every two hours."
+ },
+ "dados": {
+  "linhas": [
+   {
+    "est": [
+     [
+      "Porto Velho",
+      0,
+      3
+     ],
+     [
+      "Farol",
+      4,
+      1
+     ],
+     [
+      "Dunas",
+      5,
+      2
+     ],
+     [
+      "Vila Verde",
+      6,
+      2
+     ],
+     [
+      "Miradouro",
+      5,
+      1
+     ],
+     [
+      "Porto Novo",
+      7,
+      3
+     ]
+    ],
+    "vias": 1
+   }
+  ],
+  "pedidos": [
+   {
+    "nome": "Regional",
+    "est": [
+     "Porto Velho",
+     "Porto Novo"
+    ],
+    "cada": 120,
+    "das": "06:30",
+    "ate": "20:30",
+    "vel": 40
+   },
+   {
+    "nome": "Regional da praia",
+    "est": [
+     "Porto Velho",
+     "Vila Verde"
+    ],
+    "cada": 60,
+    "das": "09:00",
+    "ate": "18:00",
+    "vel": 35,
+    "cor": "#D9660A"
+   }
+  ]
+ }
+}

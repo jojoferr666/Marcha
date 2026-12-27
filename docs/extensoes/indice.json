@@ -1,0 +1,112 @@
+[
+ {
+  "f": "balastro",
+  "tipo": "material",
+  "nome": "Comboio de obras",
+  "autor": "Marcha",
+  "nota": "Locomotiva, dez vagões de balastro e uma atacadeira. Valores de exemplo.",
+  "en": {
+   "nome": "Works train",
+   "nota": "Locomotive, ten ballast wagons and a tamper. Example values."
+  }
+ },
+ {
+  "f": "cartaz-de-natal",
+  "tipo": "modelo",
+  "nome": "Cartaz de Natal",
+  "autor": "Marcha",
+  "nota": "Verde e vermelho, para dezembro.",
+  "en": {
+   "nome": "Christmas poster",
+   "nota": "Green and red, for December."
+  }
+ },
+ {
+  "f": "circuito-de-maqueta",
+  "tipo": "rede",
+  "nome": "Circuito de maqueta",
+  "autor": "Marcha",
+  "nota": "Quatro estações em anel, para ensaiar o horário de uma maqueta.",
+  "en": {
+   "nome": "Model railway loop",
+   "nota": "Four stations in a loop, to rehearse the timetable of a model railway."
+  }
+ },
+ {
+  "f": "duas-cidades",
+  "tipo": "cenario",
+  "nome": "Duas cidades e um aeroporto",
+  "autor": "Marcha",
+  "nota": "Ligação ao aeroporto de meia em meia hora, com intercidades pelo meio.",
+  "en": {
+   "nome": "Two cities and an airport",
+   "nota": "An airport link every half hour, with intercity trains in between."
+  }
+ },
+ {
+  "f": "ilha-com-dois-portos",
+  "tipo": "cenario",
+  "nome": "Ilha com dois portos",
+  "autor": "Marcha",
+  "nota": "Os comboios têm de bater com os barcos: partidas de duas em duas horas.",
+  "en": {
+   "nome": "Island with two harbours",
+   "nota": "Trains have to match the ferries: departures every two hours."
+  }
+ },
+ {
+  "f": "linha-de-fronteira",
+  "tipo": "rede",
+  "nome": "Linha de fronteira",
+  "autor": "Marcha",
+  "nota": "Duas estações de troca de locomotiva, com muitas vias.",
+  "en": {
+   "nome": "Border line",
+   "nota": "Two stations where locomotives are changed, with many tracks."
+  }
+ },
+ {
+  "f": "papel-antigo",
+  "tipo": "aspeto",
+  "nome": "Papel antigo",
+  "autor": "Marcha",
+  "nota": "Sépia e castanhos, como um gráfico de 1930.",
+  "en": {
+   "nome": "Old paper",
+   "nota": "Sepia and browns, like a graph from 1930."
+  }
+ },
+ {
+  "f": "servico-de-bordo",
+  "tipo": "pessoal",
+  "nome": "Serviço noturno",
+  "autor": "Marcha",
+  "nota": "Chefe de carruagem-cama e bar, com descanso a bordo.",
+  "en": {
+   "nome": "Overnight service",
+   "nota": "Sleeping-car attendant and catering, with rest on board."
+  }
+ },
+ {
+  "f": "tram-train",
+  "tipo": "material",
+  "nome": "Tram-train",
+  "autor": "Marcha",
+  "nota": "Anda na rua e na linha: 100 km/h e duas tensões. Valores de exemplo.",
+  "en": {
+   "nome": "Tram-train",
+   "nota": "Runs on the street and on the main line: 100 km/h and two voltages. Example values."
+  }
+ },
+ {
+  "f": "vale-das-minas",
+  "tipo": "cenario",
+  "nome": "Vale das minas",
+  "autor": "Marcha",
+  "nota": "Minério a descer de três em três horas e dois regionais que o têm de contornar.",
+  "en": {
+   "nome": "Valley of the mines",
+   "nota": "Ore going down every three hours, and two regionals that must get around it."
+  }
+ }
+]

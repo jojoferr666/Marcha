@@ -1,0 +1,99 @@
+{
+ "marcha": 1,
+ "tipo": "cenario",
+ "nome": "Duas cidades e um aeroporto",
+ "autor": "Marcha",
+ "nota": "Ligação ao aeroporto de meia em meia hora, com intercidades pelo meio.",
+ "en": {
+  "nome": "Two cities and an airport",
+  "nota": "An airport link every half hour, with intercity trains in between."
+ },
+ "dados": {
+  "linhas": [
+   {
+    "est": [
+     [
+      "Cidade",
+      0,
+      6
+     ],
+     [
+      "Universidade",
+      4,
+      2
+     ],
+     [
+      "Jardins",
+      4,
+      3
+     ],
+     [
+      "Campos",
+      12,
+      2
+     ],
+     [
+      "Capital",
+      20,
+      6
+     ]
+    ],
+    "vias": 2
+   },
+   {
+    "de": "Jardins",
+    "est": [
+     [
+      "Zona Industrial",
+      4,
+      2
+     ],
+     [
+      "Aeroporto",
+      5,
+      3
+     ]
+    ],
+    "vias": 1
+   }
+  ],
+  "pedidos": [
+   {
+    "nome": "Intercidades",
+    "est": [
+     "Cidade",
+     "Capital"
+    ],
+    "cada": 60,
+    "das": "06:00",
+    "ate": "22:00",
+    "vel": 110,
+    "para": [
+     "Cidade",
+     "Jardins",
+     "Capital"
+    ],
+    "cor": "#C6201F"
+   },
+   {
+    "nome": "Urbano",
+    "est": [
+     "Cidade",
+     "Aeroporto"
+    ],
+    "cada": 30,
+    "das": "05:00",
+    "ate": "23:30",
+    "vel": 50
+   }
+  ],
+  "ligs": [
+   {
+    "a": 0,
+    "b": 1,
+    "est": "Jardins",
+    "min": 4
+   }
+  ]
+ }
+}

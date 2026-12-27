@@ -2,7 +2,7 @@
 
 Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no browser, no computador e no Android, e o mesmo ficheiro de projeto (`.fpl`), que também abre no FPLedit.
 
-**[Abrir o editor](https://jojoferr666.github.io/Marcha/editor/index.html)** · [Site](https://jojoferr666.github.io/Marcha/) · [Documentação](https://jojoferr666.github.io/Marcha/documentacao.html) · [Tutoriais](https://jojoferr666.github.io/Marcha/tutoriais.html) · [Exemplos](https://jojoferr666.github.io/Marcha/exemplos.html) · [Descarregar](https://github.com/jojoferr666/Marcha/releases) · [Manual em PDF](docs/manuais/marcha-manual-pt.pdf)
+**[Abrir o editor](https://jojoferr666.github.io/Marcha/editor/index.html)** · [Site](https://jojoferr666.github.io/Marcha/) · [Documentação](https://jojoferr666.github.io/Marcha/documentacao.html) · [Tutoriais](https://jojoferr666.github.io/Marcha/tutoriais.html) · [Exemplos](https://jojoferr666.github.io/Marcha/exemplos.html) · [Extensões](https://jojoferr666.github.io/Marcha/extensoes.html) · [Descarregar](https://github.com/jojoferr666/Marcha/releases) · [Manual em PDF](docs/manuais/marcha-manual-pt.pdf)
 
 [Read this in English](README.en.md)
 
@@ -14,20 +14,21 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | --- | --- |
 | **Rede** | Escreve ou cola várias estações de seguida. Mapa e esquema, como um mapa de metro. Vias com nome, plataforma, comprimento e sentido. |
 | **Comboios** | Serviços com cadência e regresso, que se refazem quando mudas a cadência. Arrastar no gráfico, escrever no horário, colar do Excel. |
-| **Quadro** | A rede toda via a via, com os comboios a andar pelos traços e cada linha sempre do mesmo lado. Muda vias, plataformas e mudanças de linha, e desvia comboios. Mostra sinais, caminhos reservados e o material parado. |
+| **Pedidos** | Dizes de onde a onde, de quanto em quanto tempo e que ligações queres. O Marcha escolhe os minutos e mostra três horários para comparares. Para começar, em redes simples. |
+| **Quadro** | A rede toda via a via, com os comboios a andar pelos traços e cada linha sempre do mesmo lado. Muda vias, plataformas e mudanças de linha, e desvia comboios. Mostra sinais, caminhos reservados e o material parado. As redes grandes vêm em faixas. |
 | **Material** | Locomotivas, automotoras, carruagens, composições e rotações. Cada composição pode ter outra rotação em cada dia; se acabar longe, há propostas para a trazer. |
 | **Parque e manobras** | O material está sempre numa via: sai de onde chegou, faz manobras e dorme no parque, na oficina ou num depósito sem fundo. |
 | **Pessoal** | Turnos de maquinista, revisor e bar, cada um com as suas regras de condução, pausas e descanso. |
 | **Conflitos** | Via única, estações, agulhas, cantões, margens, material, turnos e ligações. Compara várias soluções e o que cada uma causa a seguir: esperar, mudar de via, de percurso ou de dia, ou passar a autocarro. Em último caso propõe suprimir um comboio. |
-| **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. Cinco regras para quem passa primeiro. Quantos chegam a horas em centenas de dias simulados, e onde pôr folgas. Regular um dia: o relógio anda e és tu a decidir. |
+| **Atrasos** | Quem espera por quem, onde se ultrapassa e que ligações se perdem. Cinco regras para quem passa primeiro. Quantos chegam a horas em centenas de dias simulados, e onde pôr folgas. Regular um dia: o relógio anda, és tu a decidir quem segue, volta para trás, vai por outro lado ou é suprimido, e no fim tens uma nota. |
 | **Tempos e capacidade** | Tempos calculados com forças, rampas e curvas. Capacidade pelo método do Código 406 da UIC. São contas para planear, não certificados. |
 | **Minutos nos nós** | A rede com os minutos de cada serviço em cada nó e as esperas ao mudar. |
 | **Calendário** | Dias da semana, feriados, exceções e variantes para obras, com horas, percursos, dias e autocarros próprios. |
 | **Comparar** | Dois horários lado a lado: pontualidade, conflitos, velocidade, composições e tempos de viagem. |
 | **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios, relatório de tempos, chegadas, horário de bolso, aviso de obras, mapa de linhas, folha do parque e folha da composição. |
-| **Extensões** | Ficheiros `.marcha`, só com dados, em cinco pastas: modelos para imprimir, material, pessoal, aspeto do gráfico e redes. 26 já vêm feitas. |
-| **Dados** | Lê `.fpl`, CSV, Excel, GTFS, OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
-| **Aprender** | 53 tutoriais, 51 deles guiados dentro do editor, com a percentagem do que já fizeste, e 10 vídeos curtos. |
+| **Extensões** | Ficheiros `.marcha`, só com dados, em sete pastas: modelos para imprimir, material, pessoal, aspeto do gráfico, redes, cenários e valores. 58 já vêm feitas, e há mais no site. |
+| **Dados** | Lê `.fpl`, CSV, Excel, GTFS (com vias, traçado e mais do que um no mesmo projeto), OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS, PDF, HTML, SVG e PNG. |
+| **Aprender** | 59 tutoriais, 57 deles guiados dentro do editor, com a percentagem do que já fizeste, e 10 vídeos curtos. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
 O programa, os manuais, os tutoriais e os exemplos estão em português e em inglês. O que falta está em [O que não faz](https://jojoferr666.github.io/Marcha/documentacao.html#falta).
@@ -54,17 +55,19 @@ No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro �
 docs/                 o site (é esta pasta que o GitHub Pages publica)
   index.html          página inicial
   documentacao.html   o manual
-  tutoriais.html      53 tutoriais
+  tutoriais.html      59 tutoriais
   exemplos.html       página dos exemplos
-  en/                 as mesmas quatro páginas em inglês
+  extensoes.html      página das extensões; os ficheiros estão em extensoes/
+  en/                 as mesmas cinco páginas em inglês
   manuais/            o manual em PDF, em português e inglês
-  exemplos/           26 projetos .fpl e 7 ficheiros para importar; en/ tem-nos em inglês
+  exemplos/           29 projetos .fpl e 9 ficheiros para importar; en/ tem-nos em inglês
   videos/             10 vídeos curtos, em português e inglês
   editor/             o editor, igual nas três aplicações
   sw.js               deixa o site abrir sem internet
 desktop/              janela, menus, ficheiros e PDF no computador (Electron)
 android/              janela, ficheiros e impressão no Android (Kotlin)
 testes/testa.cjs      os testes do editor
+testes/extensoes.cjs  confere as extensões do site e faz a lista delas
 .github/workflows/    os testes e a compilação de cada versão, no GitHub
 ```
 
@@ -79,7 +82,9 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `projeto.js` | O projeto: ler e escrever o `.fpl`, estações, comboios, conflitos, anular |
 | `material.js` | Serviços, veículos, composições, rotações, calendário, variantes, tempos de marcha |
 | `regras.js` | Regras de aspeto, verificações, atrasos, números da oferta |
-| `importa.js` | CSV, Excel, GTFS, NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
+| `importa.js` | CSV, Excel, NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
+| `gtfs.js` | Ler um GTFS aos pedaços e juntá-lo ao projeto: estações, traçado, vias, calendário |
+| `pedidos.js` | O horário feito a partir de pedidos |
 | `vias.js` | Vias, sentidos e mudanças de linha, via por serviço, desvios, noites na estação |
 | `parque.js` | Onde está o material: via herdada, manobras, parque, oficina e depósito sem fundo |
 | `desvios.js` | Outro percurso, outros dias e autocarros numa variante |
@@ -103,7 +108,13 @@ Para um separador novo, junta uma entrada a `TIPOS`. Para um comando novo, junta
 
 ## Extensões
 
-Um ficheiro `.marcha` é JSON: `{ "marcha": 1, "tipo": …, "nome": …, "nota": …, "dados": … }`. O tipo é `modelo`, `material`, `pessoal`, `aspeto` ou `rede`. Um `.zip` pode ter vários, em pastas. Para veres o formato, abre `docs/exemplos/extensoes.zip`. Só levam dados: `leExt`, em `extensoes.js`, confirma cada campo e tira do CSS tudo o que vá à internet.
+Um ficheiro `.marcha` é JSON: `{ "marcha": 1, "tipo": …, "nome": …, "nota": …, "dados": … }`. O tipo é `modelo`, `material`, `pessoal`, `aspeto`, `rede`, `cenario` ou `valores`. Um `.zip` pode ter vários, em pastas. Para veres o formato, abre `docs/exemplos/extensoes.zip`. Só levam dados: `leExt`, em `extensoes.js`, confirma cada campo e tira do CSS tudo o que vá à internet.
+
+As que as pessoas partilham estão em `docs/extensoes/`, uma por ficheiro. Alguém propõe uma com um pull request, e `.github/workflows/extensoes.yml` confere-a. Lê sempre o ficheiro antes de aceitar: o teste vê se está bem feito, não se é apropriado. Depois de aceites, aparecem logo no site e no editor. Para as pores também na lista que funciona sem internet, corre `node testes/extensoes.cjs`.
+
+## A pasta do Marcha
+
+No computador, os projetos ficam em `Documentos/Marcha/Projetos/<nome>/`, cada um com as suas `Cópias`, e as extensões em `Documentos/Marcha/Extensões/`, um ficheiro por título: as que já vêm em `Do Marcha` e as tuas em `Minhas`. Não estão na pasta do programa porque o instalador apaga-a em cada atualização. O sítio muda-se em Definições › Ficheiros.
 
 O ficheiro `.fpl` é o único sítio com os dados do projeto. O que o Marcha acrescenta vai num elemento `<marcha>` e em atributos `marcha-…`; o resto fica como o FPLedit o escreveu.
 
@@ -126,7 +137,7 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.3.0` e `git push origin v3.3.0`.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.4.0` e `git push origin v3.4.0`.
 
 A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
 
@@ -145,7 +156,7 @@ A página inicial do site e as aplicações encontram a última versão por esta
 
 ## Privacidade
 
-Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa e a procura do OpenStreetMap e para o registo europeu das linhas, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto. Uma versão nova só se descarrega quando carregas em «Instalar agora».
+Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa e a procura do OpenStreetMap e para o registo europeu das linhas, e para as extensões do site, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto. Uma versão nova só se descarrega quando carregas em «Instalar agora».
 
 ## Licença
 

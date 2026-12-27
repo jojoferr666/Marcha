@@ -1,0 +1,61 @@
+{
+ "marcha": 1,
+ "tipo": "material",
+ "nome": "Comboio de obras",
+ "autor": "Marcha",
+ "nota": "Locomotiva, dez vagões de balastro e uma atacadeira. Valores de exemplo.",
+ "en": {
+  "nome": "Works train",
+  "nota": "Locomotive, ten ballast wagons and a tamper. Example values."
+ },
+ "dados": {
+  "veics": [
+   {
+    "tipo": "loco",
+    "serie": "D 14",
+    "num": "1410",
+    "tracao": "Diesel",
+    "pot": 1000,
+    "esforco": 220,
+    "cargaMax": 900,
+    "vmax": 80,
+    "comp": 14,
+    "massa": 80,
+    "freno": 60
+   },
+   {
+    "tipo": "carr",
+    "serie": "Fccpps",
+    "num": "grupo A",
+    "classe": "Balastro",
+    "qt": 10,
+    "carga": 55,
+    "vmax": 80,
+    "comp": 14,
+    "massa": 25,
+    "freno": 40
+   },
+   {
+    "tipo": "carr",
+    "serie": "ATC",
+    "num": "09",
+    "classe": "Atacadeira",
+    "vmax": 80,
+    "comp": 33,
+    "massa": 120,
+    "freno": 90
+   }
+  ],
+  "comps": [
+   {
+    "nome": "Obras 1410",
+    "veics": [
+     0,
+     1,
+     2
+    ],
+    "inv": 60
+   }
+  ]
+ }
+}

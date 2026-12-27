@@ -10,7 +10,7 @@ const PC = window.marchaPC ?? null, DROID = window.marchaAndroid ?? null; // apl
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform), hojeIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ---- definições do aparelho ----
-const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true };
+const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true, preso: false };
 const APP = { ...APP0, ...(() => { try { return JSON.parse(localStorage.getItem('marcha-app')) ?? {}; } catch { return {}; } })() };
 function poeApp(d) { Object.assign(APP, d); try { localStorage.setItem('marcha-app', JSON.stringify(APP)); } catch { /* sem espaço ou sem permissão: vale só até fechar */ } vesteApp(); }
 function vesteApp() { const r = document.documentElement; APP.tema === 'sistema' ? delete r.dataset.theme : r.dataset.theme = APP.tema === 'claro' ? 'light' : 'dark'; r.style.setProperty('--zoom', APP.letra / 100); window.aoVestir?.(); }
@@ -52,6 +52,14 @@ function caixa(titulo, corpo, sim, faz, { larga = false, extra = null } = {}) {
   const c = abreCaixa(f); c.classList.toggle('larga', larga); f.querySelector('input:not([type=radio],[type=checkbox],[type=hidden],[disabled]),select,textarea')?.focus(); return f;
 }
 function pergunta(titulo, texto, sim) { return new Promise(ok => { const d = abreCaixa(el('form', { onsubmit: e => { e.preventDefault(); ok(true); d.close(); } }, el('h2', { textContent: titulo }), el('p', { textContent: texto, style: 'margin:0' }), fim(sim))); d.onclose = () => { d.onclose = null; ok(false); }; }); }
+
+// trabalho demorado: uma barra que anda. Devolve f(0 a 1 ou null se não se sabe, texto); fechar a caixa cancela
+const CANCELADO = 'Cancelado.';
+function progresso(titulo) {
+  let fora = false; const b = el('progress', { max: 1, value: 0, 'aria-label': titulo }), t = el('p', { className: 'nota', role: 'status' }), n = el('b', { className: 'num' }); const c = abreCaixa(el('form', { onsubmit: e => e.preventDefault() }, el('h2', { textContent: titulo }), el('div', { className: 'progr' }, b, n), t, fim(null))); c.querySelector('.fim .btn').textContent = 'Cancelar'; c.onclose = () => { fora = true; };
+  const f = (u, texto) => { if (fora) throw Error(CANCELADO); if (u === null) b.removeAttribute('value'); else { b.value = u; n.textContent = `${Math.floor(u * 100)}%`; } if (u === null) n.textContent = ''; if (texto) t.textContent = texto; };
+  f.pinta = () => new Promise(ok => requestAnimationFrame(() => setTimeout(ok))); f.fim = () => { c.onclose = null; if (!fora) c.close(); }; return f;
+}
 
 // ---- menus ----
 // itens: { t, k, f, off, marca } ou '-' ; `ancora` é um botão ou [x, y]

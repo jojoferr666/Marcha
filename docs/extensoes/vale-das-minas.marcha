@@ -1,0 +1,91 @@
+{
+ "marcha": 1,
+ "tipo": "cenario",
+ "nome": "Vale das minas",
+ "autor": "Marcha",
+ "nota": "Minério a descer de três em três horas e dois regionais que o têm de contornar.",
+ "en": {
+  "nome": "Valley of the mines",
+  "nota": "Ore going down every three hours, and two regionals that must get around it."
+ },
+ "dados": {
+  "linhas": [
+   {
+    "est": [
+     [
+      "Porto Seco",
+      0,
+      6
+     ],
+     [
+      "Ponte Velha",
+      9,
+      3
+     ],
+     [
+      "Entroncamento do Vale",
+      8,
+      4
+     ],
+     [
+      "Pedreira",
+      9,
+      2
+     ],
+     [
+      "Mina Grande",
+      12,
+      5
+     ]
+    ],
+    "vias": 1
+   },
+   {
+    "de": "Entroncamento do Vale",
+    "est": [
+     [
+      "Azenha",
+      6,
+      2
+     ],
+     [
+      "Fonte Fria",
+      8,
+      2
+     ]
+    ],
+    "vias": 1
+   }
+  ],
+  "pedidos": [
+   {
+    "nome": "Regional",
+    "est": [
+     "Porto Seco",
+     "Fonte Fria"
+    ],
+    "cada": 90,
+    "das": "06:00",
+    "ate": "21:00",
+    "vel": 55
+   },
+   {
+    "nome": "Mercadorias",
+    "est": [
+     "Mina Grande",
+     "Porto Seco"
+    ],
+    "cada": 180,
+    "das": "06:00",
+    "ate": "21:00",
+    "vel": 35,
+    "para": [
+     "Mina Grande",
+     "Porto Seco"
+    ],
+    "cor": "#7A4B12"
+   }
+  ],
+  "ligs": []
+ }
+}
