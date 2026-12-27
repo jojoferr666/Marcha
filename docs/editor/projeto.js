@@ -360,7 +360,8 @@ class Projeto {
     this.edita(() => this.poeKm(e, linha, km), 'Mudar quilómetro');
   }
   mudaPosicao(e, x, y) { this.edita(() => e.x.setAttribute('fpl-pos', `${Math.round(x)};${Math.round(y)}`), 'Mover estação'); }
-  mudaTroco(linha, i, vias) { const { est } = this.linhas.find(l => l.id === linha); this.edita(() => est.slice(0, -1).forEach((e, k) => { if (i === null || k === i) { this.poeValor(e, 'tr', linha, vias === 1 ? null : String(vias)); if (this.m.vtr) delete this.m.vtr[`${e.id}|${est[k + 1].id}`]; } }), 'Mudar vias do troço'); }
+  mudaTroco(linha, i, vias, registo = false) { // registo: veio do registo europeu, não foi escolhido à mão
+    const { est } = this.linhas.find(l => l.id === linha); this.edita(() => est.slice(0, -1).forEach((e, k) => { if (i === null || k === i) { this.poeValor(e, 'tr', linha, vias === 1 ? null : String(vias)); const ch = `${e.id}|${est[k + 1].id}`; if (this.m.vtr) delete this.m.vtr[ch]; if (!registo) (this.m.vm ??= {})[ch] = 1; else if (this.m.vm) delete this.m.vm[ch]; } }), 'Mudar vias do troço'); }
 
   // vmax, rampa, cantões e catenária de um troço, ou da linha toda com i = null
   mudaDadosTroco(linha, i, d) {

@@ -61,7 +61,7 @@ alarga({
 
 // ---- a caixa ----
 async function caixaAtualiza(dado = null) {
-  const { P } = S, fs = P.m.fontes ?? []; if (!fs.length) throw Error('Este projeto ainda não tem nenhum GTFS importado. Usa Ficheiro › Importar › GTFS.'); const f0 = dado ?? await pedeFicheiro('.zip'); if (!f0) return;
+  const { P } = S, fs = P.m.fontes ?? []; if (!fs.length) throw Error('Este projeto ainda não tem nenhum GTFS importado. Usa Dados › Importar › GTFS.'); const f0 = dado ?? await pedeFicheiro('.zip'); if (!f0) return;
   let g; const pr = progresso(`A abrir ${f0.name}`); try { g = await abreGtfs(f0 instanceof Blob ? await lebytes(f0) : f0.bytes, pr); pr.fim(); } catch (e) { pr.fim(); if (e.message === CANCELADO) return; throw e; }
   let f = Math.max(0, fs.findIndex(o => o.quem && g.agencias.some(a => o.quem.includes(a)))); const servs = new Set((P.m.servs ?? []).filter(s => s.solto).map(s => s.nome)), esc = new Set(g.rotas.filter(r => fs[f].rotas ? fs[f].rotas.includes(r.id) || servs.has(r.g) : servs.has(r.g)).map(r => r.id)), hoje = hojeIso(), dia0 = g.de && hoje < g.de ? g.de : g.ate && hoje > g.ate ? g.ate : hoje, sem = campo('Semana de', { id: 'gt-sem', type: 'date', value: dia0, min: g.de ?? '', max: g.ate ?? '' }), so = !!fs[f].semana; sem.hidden = !so;
   caixaRotas('Atualizar o GTFS', `${f0.name}${g.de ? `, válido de ${dataPt(g.de)} a ${dataPt(g.ate)}` : ''}. Já estão escolhidas as linhas que o projeto tem; as outras ficam como estão.`, g.rotas.map(r => ({ id: r.id, n: r.n, g: '', texto: `${r.nome}${r.od ? ` · ${r.od}` : ''} · ${conta(r.n, 'viagem', 'viagens')}` })), esc, async ids => {

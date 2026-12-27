@@ -1,0 +1,10 @@
+% A line from scratch, with the command panel.
+% Start in a new project and write runFile() to choose this file.
+newLine(Old Harbour, 0, Beach, 8.5, Lighthouse, 6)
+setTracks(Beach, 2)
+newTrain(101, Old Harbour, Lighthouse, 7:00)
+repeatTrain(101, 60, 20:00)
+returnTrain(101, 102, 7:40)
+repeatTrain(102, 60, 20:40)
+conflicts()
+dock(graph, right)

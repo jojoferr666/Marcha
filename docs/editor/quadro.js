@@ -106,7 +106,7 @@ class VistaQuadro {
   }
 }
 
-TIPOS.quadro = { n: 'Quadro', ic: 'rede', g: 'Vistas', doc: 'quadro', varios: true, cria(a, no) {
+TIPOS.quadro = { n: 'Quadro', ic: 'vias', g: 'Vistas', doc: 'quadro', varios: true, cria(a, no) {
   const barra = el('div', { className: 'barra' }), tela = el('canvas', { tabIndex: 0, role: 'img', 'aria-label': 'Quadro com as vias e os comboios' }), rola = el('div', { className: 'quadroR' }, tela, zoomDe({ amplia: f => V.amplia(f), ajusta: () => V.ajusta() })), lado = el('aside', { className: 'quadroL', 'aria-label': 'Comboios e desvios' }), rel = el('div', { className: 'relogio fixo' }), vaz = el('div'), meio = el('div', { className: 'quadroM' }, rola, lado); no.classList.add('quadroT'); no.append(barra, meio, rel, vaz); let sel = null, edito = null; // edito: { est } ou { tro: [de, para] }, o que se está a mudar
   const V = new VistaQuadro(tela, { escolhe: (o, larga, zona, via) => { sel = o ? { com: o.c.id || 'n' + o.c.i, est: (o.parado ? o.e : proxima(o))?.id, dia: o.dia } : null; if (o) edito = null; else if (larga) { edito = zona ? zona.est ? { est: zona.est } : { tro: [zona.tro.a.e.id, zona.tro.b.e.id] } : null; viaSel = zona?.est && via ? `${zona.est}|${via}` : null; } poeSel(); pintaLado(); V.desenha(); }, via: v => desvia(v) });
   const proxima = o => { const c = o.c, i = c.par.findIndex((p, k) => k > o.k && V.nos.has(p.e.id) && p.a !== null); return c.par[i]?.e ?? c.par.at(-1).e; }; // a via a mudar é a da próxima paragem

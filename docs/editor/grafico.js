@@ -65,18 +65,20 @@ class VistaGrafico {
     c.restore();
     // estações
     this.corta2('e');
-    per.est.forEach((e, i) => { const y = Math.round(this.E(i)) + .5; if (y < cab - 80 || y > ME + 2 || !ve(i)) return; const s = e.estilo; c.strokeStyle = s.cor ? this.legivel(s.cor) : ha(i) ? cor.borda : cor.linha; c.lineWidth = s.esp ?? 1; c.setLineDash(TRACOS[s.traco][1]); linha(ini, y, MT, y); c.lineWidth = 1; if (op.vias) for (let v = 1; v < e.tr.length; v++) linha(ini, y + v * 9, MT, y + v * 9); c.setLineDash([]); });
+    const leva = new Set(), postos = [], junto = i => Math.min(i ? this.E(i) - this.E(i - 1) : 99, i < n - 1 ? this.E(i + 1) - this.E(i) : 99) < 8, apagada = i => !leva.has(i) && junto(i); // os nomes mais importantes primeiro; numa rede densa, as estações sem nome ficam mais leves
+    for (const i of per.est.map((_, i) => i).filter(ve).sort((a, b) => ha(b) - ha(a))) { const y = this.E(i); if (y < cab - 2 || y > ME + 8 || postos.some(o => Math.abs(o - y) < (vert ? 18 : 14))) continue; postos.push(y); leva.add(i); }
+    per.est.forEach((e, i) => { const y = Math.round(this.E(i)) + .5; if (y < cab - 80 || y > ME + 2 || !ve(i)) return; const s = e.estilo; c.strokeStyle = s.cor ? this.legivel(s.cor) : ha(i) && !apagada(i) ? cor.borda : cor.linha; c.lineWidth = s.esp ?? (apagada(i) ? .5 : 1); c.setLineDash(TRACOS[s.traco][1]); linha(ini, y, MT, y); c.lineWidth = 1; if (op.vias) for (let v = 1; v < e.tr.length; v++) linha(ini, y + v * 9, MT, y + v * 9); c.setLineDash([]); });
     c.fillStyle = cor.papel; vert ? c.fillRect(cab, this.tit, W, ini - this.tit) : c.fillRect(0, cab, ini, H - cab); c.strokeStyle = cor.tinta; c.lineWidth = 2; const xv = ini - 14; linha(xv, Math.max(cab, this.E(0)), xv, Math.min(ME, this.E(n - 1) + this.bandas[n] - this.bandas[n - 1]));
-    const livre = []; for (const i of per.est.map((_, i) => i).filter(ve).sort((a, b) => ha(b) - ha(a))) { // os nomes mais importantes primeiro; os que não cabem só levam o traço
+    for (const i of per.est.map((_, i) => i).filter(ve).sort((a, b) => leva.has(a) - leva.has(b))) {
       const e = per.est[i], y = this.E(i); if (y < cab - 2 || y > ME + 8) continue; c.strokeStyle = cor.tinta; c.lineWidth = 2;
-      if (ha(i)) { c.beginPath(); c.arc(...this.xy(xv, y), 4.5, 0, 7); c.fillStyle = cor.papel; c.fill(); c.stroke(); } else linha(xv - 4, y, xv + 4, y);
-      if (livre.some(o => Math.abs(o - y) < (vert ? 18 : 14))) continue; livre.push(y); c.font = `${ha(i) ? 600 : 500} 13px ${LETRA}`; c.fillStyle = ha(i) ? cor.tinta : cor.tinta2; const km = op.km && (vert || ini > 100) ? this.numero(per.km[i]) : '';
+      if (ha(i) && !apagada(i)) { c.beginPath(); c.arc(...this.xy(xv, y), 4.5, 0, 7); c.fillStyle = cor.papel; c.fill(); c.stroke(); } else { c.lineWidth = apagada(i) ? .8 : 2; linha(xv - 4, y, xv + 4, y); }
+      if (!leva.has(i)) continue; c.font = `${ha(i) ? 600 : 500} 13px ${LETRA}`; c.fillStyle = ha(i) ? cor.tinta : cor.tinta2; const km = op.km && (vert || ini > 100) ? this.numero(per.km[i]) : '';
       if (vert) { c.save(); c.translate(y, xv - 10); c.rotate(-Math.PI / 3.2); c.textAlign = 'left'; const lk = km ? c.measureText(km).width + 8 : 0; c.fillText(this.corta(e.nome, 104 - lk), 0, 0); if (km) { const lg = c.measureText(this.corta(e.nome, 104 - lk)).width; c.fillStyle = cor.tinta2; c.fillText(km, lg + 7, 0); } c.restore(); }
       else { const lk = km ? c.measureText(km).width + 10 : 0; c.textAlign = 'left'; c.fillText(this.corta(e.nome, xv - 22 - lk), 12, y + .5); if (km) { c.textAlign = 'right'; c.fillStyle = cor.tinta2; c.fillText(km, xv - 10, y + .5); } if (op.vias && e.tr.length > 1) { c.font = `500 9px ${LETRA}`; c.textAlign = 'left'; c.fillStyle = cor.tinta2; e.tr.forEach((t, v) => c.fillText(t.nome, xv + 6, y + v * 9)); } }
     }
     c.restore(); c.strokeStyle = cor.tinta; c.lineWidth = 1; vert ? linha(0, cab + .5, H, cab + .5) : linha(0, cab + .5, W, cab + .5);
 
-    this.corta2(''); c.lineJoin = 'round'; this.marcas = []; const desl = this.leva?.seg ?? 0, vir = P.def.virada;
+    this.corta2(''); c.lineJoin = 'round'; this.marcas = []; const ditas = [], desl = this.leva?.seg ?? 0, vir = P.def.virada;
     // zonas de conflito por baixo dos comboios
     const conf = this.semConflitos ? [] : P.conflitos.filter(f => P.anda(f.x.c, this.dia) && P.anda(f.y.c, this.dia) && per.pos.has(f.e0.id) && per.pos.has(f.e1.id) && Math.abs(per.pos.get(f.e0.id) - per.pos.get(f.e1.id)) <= 1).map(f => { const s = f.de < vir ? DIA : 0; return { f, de: f.de + s, a: f.a + s }; });
     const ret = (t0, e0, t1, e1) => vert ? c.fillRect(e0, t0, e1 - e0, t1 - t0) : c.fillRect(t0, e0, t1 - t0, e1 - e0);
@@ -95,7 +97,7 @@ class VistaGrafico {
       for (const t of tr) {
         if (sel && this.leva) { c.setLineDash([5, 4]); c.lineWidth = 1.6; risca(t, 0, 0); c.stroke(); c.lineWidth = esp + 1.6; }
         c.setLineDash(tc); risca(t, sel ? desl : 0, sel && this.leva ? this.leva.k : 0); c.stroke(); c.setLineDash([]); this.etiqueta(k, t, sel ? desl : 0, sel, a);
-        if (op.foraPercurso && !sel) { const u = t.at(-1), seg = k.par[u.k + 1]; if (seg) { const y = this.E(u.i), x = this.T(u.t1); if (x > ini && x < MT - 20 && !vert) { c.font = `500 11px ${LETRA}`; c.textAlign = 'left'; c.fillStyle = cs; c.fillText('› ' + k.par.at(-1).e.nome, x + 4, y + (u.i === 0 ? -7 : 9)); } } }
+        if (op.foraPercurso && !sel) { const u = t.at(-1), seg = k.par[u.k + 1]; if (seg) { const y = this.E(u.i), x = this.T(u.t1); if (x > ini && x < MT - 20 && !vert) { c.font = `500 11px ${LETRA}`; c.textAlign = 'left'; c.fillStyle = cs; const s = '› ' + k.par.at(-1).e.nome, b = [x + 2, y + (u.i === 0 ? -7 : 9), c.measureText(s).width + 6]; if (!ditas.some(o => Math.abs(o[1] - b[1]) < 11 && b[0] < o[0] + o[2] && o[0] < b[0] + b[2])) { ditas.push(b); c.fillText(s, x + 4, b[1]); } } } }
       }
     }
     c.globalAlpha = 1;

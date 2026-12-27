@@ -1,0 +1,10 @@
+% Uma linha do zero, com o painel de comandos.
+% Começa num projeto novo e escreve runFile() para escolher este ficheiro.
+newLine(Porto Velho, 0, Praia, 8.5, Farol, 6)
+setTracks(Praia, 2)
+newTrain(101, Porto Velho, Farol, 7:00)
+repeatTrain(101, 60, 20:00)
+returnTrain(101, 102, 7:40)
+repeatTrain(102, 60, 20:40)
+conflicts()
+dock(graph, right)

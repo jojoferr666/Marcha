@@ -11,31 +11,31 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header class="carris">
+<header>
   <a class="marca" id="marca" href="../index.html" title="Página inicial"><svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Marcha"><rect width="28" height="28" rx="6" fill="var(--tinta)"/><path d="M4 7.5H24M4 20.5H24" stroke="var(--papel)" opacity=".55"/><path d="M5 20.5L9.5 7.5L14 20.5L18.5 7.5L23 20.5" fill="none" stroke="var(--papel)" stroke-width="2.3" stroke-linejoin="bevel"/></svg><span>Marcha</span></a>
+  <div id="abasF" role="tablist" aria-label="Faixa de ferramentas"></div>
+  <span class="esp"></span>
   <button class="btn so" id="abreLista" aria-label="Mostrar a lista" title="Mostrar ou esconder a lista" data-ic="lista"></button>
-  <nav class="menus" id="menus" aria-label="Menus"></nav>
-  <input id="nome" aria-label="Nome do projeto" autocomplete="off" translate="no">
-  <button class="btn so" id="fechaP" aria-label="Fechar projeto" title="Guardar e fechar o projeto" data-ic="fecha"></button>
-  <span id="estado"></span>
   <button class="btn so" id="procurarB" aria-label="Procurar tudo" title="Procurar tudo (Ctrl+K)" data-ic="procura"></button>
   <button class="btn so" id="desfaz" aria-label="Anular" data-ic="desfaz"></button>
   <button class="btn so" id="refaz" aria-label="Refazer" title="Refazer (Ctrl+Y)" data-ic="refaz"></button>
   <button class="btn pri" id="guardar" data-ic="guarda" title="Exportar o projeto (Ctrl+S)"><span class="longo">Exportar</span></button>
-  <button class="btn so" id="menuT" aria-label="Menu" aria-haspopup="menu" data-ic="menu"></button>
+  <button class="btn so" id="menuT" aria-label="Todos os comandos" title="Todos os comandos, por menus" aria-haspopup="menu" data-ic="menu"></button>
 </header>
+<div id="faixa" class="carris"><button id="faixaE" class="setaF vira" tabindex="-1" aria-label="Ver mais ferramentas à esquerda" data-ic="direita"></button><div id="faixaC" role="tabpanel" aria-label="Ferramentas"></div><button id="faixaD" class="setaF" tabindex="-1" aria-label="Ver mais ferramentas à direita" data-ic="direita"></button><button id="encolheF" class="btn so fino" data-ic="baixo"></button></div>
+<div id="caminho"><button type="button" id="caminhoP" title="Projetos guardados"><span>Projetos</span></button><span aria-hidden="true" class="seta">›</span><input id="nome" aria-label="Nome do projeto" autocomplete="off" translate="no"><button class="btn so fino" id="fechaP" aria-label="Fechar projeto" title="Guardar e fechar o projeto" data-ic="fecha"></button></div>
 <section id="casa" aria-label="Projetos"></section>
 <main>
+  <nav class="ladoB" id="ladoE" aria-label="Painéis da esquerda e de baixo"></nav>
+  <div class="colL" id="colE" hidden></div>
+  <section id="meio" aria-label="Janelas"><div id="faixaSim" role="status" hidden></div></section>
+  <div class="colL" id="colD" hidden></div>
+  <nav class="ladoB" id="ladoD" aria-label="Painéis da direita"></nav>
+  <div class="colL" id="colB" hidden></div>
   <aside id="lista" aria-label="Lista"></aside>
-  <section id="meio" aria-label="Separadores">
-    <div class="painel" id="painel0"><div class="abas" role="tablist" aria-label="Separadores"></div><div class="corpo"></div></div>
-    <div id="divisor" role="separator" aria-orientation="vertical" aria-label="Largura dos painéis" tabindex="0"></div>
-    <div class="painel" id="painel1"><div class="abas" role="tablist" aria-label="Separadores do lado direito"></div><div class="corpo"></div></div>
-    <div id="faixaSim" role="status" hidden></div>
-  </section>
   <aside id="ficha" aria-label="Pormenores" hidden></aside>
 </main>
-<nav id="fundo" aria-label="Separadores principais"></nav>
+<footer id="rodape"><span id="estado"></span><span class="esp"></span><button type="button" id="semanaR" hidden></button><button type="button" id="conflitosR" hidden></button></footer>
 <p id="aviso" role="status"><span id="avisoTexto"></span><button id="avisoAnula" hidden>Anular</button></p>
 <div id="larga" hidden>Larga o ficheiro para abrir</div>
 <dialog id="caixa"></dialog>
@@ -55,6 +55,8 @@
 <script src="idioma.js"></script>
 <script src="nomes.js"></script>
 <script src="separadores.js"></script>
+<script src="faixa.js"></script>
+<script src="lados.js"></script>
 <script src="vistas.js"></script>
 <script src="fichas.js"></script>
 <script src="caixas.js"></script>
@@ -82,9 +84,11 @@
 <script src="compara.js"></script>
 <script src="definicoes.js"></script>
 <script src="ligado.js"></script>
+<script src="pasta.js"></script>
 <script src="guia.js"></script>
 <script src="guiados.js"></script>
 <script src="casa.js"></script>
+<script src="comandos.js"></script>
 <script src="app.js"></script>
 <script>arranca();</script>
 </body>

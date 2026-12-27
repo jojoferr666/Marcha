@@ -27,8 +27,11 @@ class MainActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var raiz: FrameLayout
     private lateinit var ficheiros: Ficheiros
+    private lateinit var pasta: Pasta
+    private val fila = java.util.concurrent.Executors.newSingleThreadExecutor() // uma coisa de cada vez na pasta, pela ordem em que se pede
     private var escolha: ValueCallback<Array<Uri>>? = null
     private var porGuardar: ByteArray? = null
+    private var pedidoPasta: String? = null
     private var pedidoLigado: String? = null // número do pedido da página à espera de um ficheiro para ligar
     private var pronta = false
     private var porAbrir: Uri? = null
@@ -39,6 +42,7 @@ class MainActivity : Activity() {
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
         ficheiros = Ficheiros(this)
+        pasta = Pasta(this)
         raiz = FrameLayout(this)
         comMargens(raiz)
         // o editor usa CSS e JavaScript de 2024; num telemóvel sem atualizações da Play Store pode não haver
@@ -110,6 +114,11 @@ class MainActivity : Activity() {
                 }
                 js("marchaGuardado($ok)")
             }
+            PASTA -> {
+                val n = pedidoPasta
+                pedidoPasta = null
+                if (n != null) responde(n, if (uri == null) null else try { pasta.escolhe(uri); JSONObject().put("nome", pasta.nome) } catch (e: Exception) { JSONObject().put("erro", e.message ?: "Sem autorização.") })
+            }
             LIGAR -> {
                 val n = pedidoLigado
                 pedidoLigado = null
@@ -132,6 +141,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         atualiza.larga()
+        fila.shutdown()
         if (::web.isInitialized) { raiz.removeView(web); web.destroy() }
         super.onDestroy()
     }
@@ -194,6 +204,19 @@ class MainActivity : Activity() {
             runOnUiThread { responde(pedido, r) }
         }.start()
 
+        // ---- pasta do Marcha ----
+        @JavascriptInterface fun pastaNome(): String = pasta.nome
+
+        @JavascriptInterface fun pastaEscolhe(pedido: String) = runOnUiThread {
+            pedidoPasta = pedido
+            try { @Suppress("DEPRECATION") startActivityForResult(pasta.pede(), PASTA) } catch (_: ActivityNotFoundException) { pedidoPasta = null; responde(pedido, null) }
+        }
+
+        @JavascriptInterface fun pasta(pedido: String, acao: String, caminho: String, base64: String) = fila.execute {
+            val r = try { pasta.faz(acao, caminho, base64) } catch (e: Exception) { JSONObject().put("erro", e.message ?: "A pasta não responde.") }
+            runOnUiThread { responde(pedido, r) }
+        }
+
         @JavascriptInterface fun partilha(nome: String, texto: String) = runOnUiThread { startActivity(ficheiros.partilha(nome, texto)) }
 
         @JavascriptInterface fun imprime(html: String, nome: String) = runOnUiThread {
@@ -218,5 +241,5 @@ class MainActivity : Activity() {
         @JavascriptInterface fun antigosLidos() = ficheiros.arrumaAntigos()
     }
 
-    private companion object { const val ABRIR = 1; const val GUARDAR = 2; const val LIGAR = 3 }
+    private companion object { const val ABRIR = 1; const val GUARDAR = 2; const val LIGAR = 3; const val PASTA = 4 }
 }

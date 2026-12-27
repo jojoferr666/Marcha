@@ -6,7 +6,7 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 
 [Read this in English](README.en.md)
 
-![Um gráfico de marchas à esquerda e a rede com comboios em circulação à direita](docs/imagens/espaco.webp)
+![O gráfico, a rede e o Quadro encostados, e o horário numa janela a flutuar](docs/imagens/janelas.webp)
 
 ## O que faz
 
@@ -25,11 +25,13 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | **Tempos e capacidade** | Tempos calculados com forças, rampas e curvas. Capacidade pelo método do Código 406 da UIC. São contas para planear, não certificados. |
 | **Minutos nos nós** | A rede com os minutos de cada serviço em cada nó e as esperas ao mudar. |
 | **Calendário** | Uma semana de cada vez nos horários com datas. Dias da semana, feriados, exceções e variantes para obras, com horas, percursos, dias e autocarros próprios. |
-| **Comparar** | Dois horários lado a lado: pontualidade, conflitos, velocidade, composições e tempos de viagem. |
+| **Comparar** | Dois horários, ou duas semanas do mesmo, lado a lado: pontualidade, conflitos, velocidade, composições e tempos de viagem. |
 | **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios, relatório de tempos, chegadas, horário de bolso, aviso de obras, mapa de linhas, folha do parque e folha da composição. |
 | **Extensões** | Ficheiros `.marcha`, só com dados, em sete pastas: modelos para imprimir, material, pessoal, aspeto do gráfico, redes, cenários e valores. 58 já vêm feitas, e há mais no site. |
 | **Dados** | Lê `.fpl`, CSV, Excel, GTFS (de qualquer tamanho, com vias, traçado e mais do que um no mesmo projeto; quando sai um novo, traz só o que mudou), OpenStreetMap, o registo europeu das linhas (RINF) e o horário exportado do NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS (com vias, acessos e traçado), PDF, HTML, SVG e PNG. |
-| **Aprender** | 63 tutoriais, 60 deles guiados dentro do editor, com a percentagem do que já fizeste, e 10 vídeos curtos. |
+| **Janelas** | Quantas quiseres: encostam às bordas e umas às outras, ou flutuam. Faixa de ferramentas completa ou numa linha, e painéis que mudam de lado. |
+| **Comandos** | Um painel onde se escreve `moveTrain(13101, -4)` em vez de carregar, com `\help`, exemplos e o registo de tudo o que se fez, com as horas. |
+| **Aprender** | 64 tutoriais, 61 deles guiados dentro do editor, com a percentagem do que já fizeste, e 12 vídeos curtos. |
 | **Vários projetos** | Abre na página dos projetos. Cada projeto tem a sua janela, e fecha-se sem fechar o Marcha. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
@@ -57,13 +59,15 @@ No PowerShell do Windows escreve `npm.cmd` em vez de `npm`, se aparecer o erro �
 docs/                 o site (é esta pasta que o GitHub Pages publica)
   index.html          página inicial
   documentacao.html   o manual
-  tutoriais.html      63 tutoriais
+  comandos.html       manual do painel de comandos
+  onde-esta.html      onde está cada função da 3.5.0
+  tutoriais.html      64 tutoriais
   exemplos.html       página dos exemplos
   extensoes.html      página das extensões; os ficheiros estão em extensoes/
-  en/                 as mesmas cinco páginas em inglês
-  manuais/            o manual em PDF, em português e inglês
-  exemplos/           33 projetos .fpl e 11 ficheiros para importar; en/ tem-nos em inglês
-  videos/             10 vídeos curtos, em português e inglês
+  en/                 as mesmas páginas em inglês
+  manuais/            o manual e o dos comandos em PDF, em português e inglês
+  exemplos/           33 projetos .fpl, 11 ficheiros para importar e uma lista de comandos; en/ tem-nos em inglês
+  videos/             12 vídeos curtos, em português e inglês
   editor/             o editor, igual nas três aplicações
   sw.js               deixa o site abrir sem internet
 desktop/              janela, menus, ficheiros e PDF no computador (Electron)
@@ -95,20 +99,23 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `planta.js`, `quadro.js` | O desenho da rede via a via, com o lado de cada linha e os caminhos nas agulhas; o Quadro |
 | `atrasos.js`, `resolve.js` | Dependências, atrasos e quem passa primeiro; soluções para um conflito ou para todos |
 | `tempos.js`, `capacidade.js` | Tempos com forças; capacidade UIC 406 |
-| `rinf.js` | Rampas, curvas e velocidades do registo europeu |
+| `rinf.js` | Vias, rampas, curvas e velocidades do registo europeu |
 | `nos.js`, `pontual.js` | Minutos nos nós; pontualidade em muitos dias e folgas |
 | `regular.js`, `compara.js` | Regular um dia; dois horários lado a lado |
 | `impressos.js`, `extensoes.js` | Seis documentos; as extensões e as que já vêm feitas (`EXT0`) |
 | `guia.js`, `guiados.js` | Os tutoriais guiados (`GUIADOS`), a lista de todos com o progresso e os vídeos |
 | `ligado.js` | O mesmo ficheiro em dois aparelhos |
 | `esquema.js`, `rede.js`, `grafico.js` | O desenho do esquema, da rede e do gráfico |
-| `base.js`, `separadores.js` | Botões, caixas, menus, definições do aparelho e separadores |
+| `base.js` | Botões, caixas, menus e definições do aparelho |
+| `separadores.js`, `faixa.js`, `lados.js` | As janelas e os separadores; a faixa de ferramentas; os painéis dos lados |
+| `comandos.js` | As funções do painel de comandos, a ajuda delas e o registo |
+| `pasta.js` | A pasta do Marcha no Android |
 | `vistas.js`, `fichas.js`, `caixas.js`, `listas.js`, `paineis.js`, `documentos.js`, `definicoes.js` | O que aparece em cada separador, ficha e caixa |
 | `idioma.js`, `nomes.js` | A tradução para inglês; os nomes dos exemplos em inglês |
 | `casa.js` | A página dos projetos, fechar um projeto e as várias janelas |
 | `app.js` | Comandos, menus, atalhos e arranque |
 
-Para um separador novo, junta uma entrada a `TIPOS`. Para um comando novo, junta-o a `CMD` e a `MENUS`, em `app.js`. Para um tutorial guiado novo, junta-o a `GUIADOS` e a `TUTORIAIS`, em `guia.js`: cada passo tem o texto, o sítio a mostrar, como se sabe que está feito e como se faz sozinho. O campo `doc` de cada separador é a secção do manual que o botão de ajuda abre.
+Para um separador novo, junta uma entrada a `TIPOS`. Para um comando novo, junta-o a `CMD` e a `MENUS`, em `app.js`, a `FAIXA`, em `faixa.js`, e a `TEXTO_CMD`, em `comandos.js`. Para uma função nova do painel de comandos, junta uma linha a `TEXTO_FN` e a função a `FAZ`; os testes falham se lhe faltar a ajuda, o exemplo ou o lugar no manual. Para um tutorial guiado novo, junta-o a `GUIADOS` e a `TUTORIAIS`, em `guia.js`: cada passo tem o texto, o sítio a mostrar, como se sabe que está feito e como se faz sozinho. O campo `doc` de cada separador é a secção do manual que o botão de ajuda abre.
 
 ## Extensões
 
@@ -118,7 +125,7 @@ As que as pessoas partilham estão em `docs/extensoes/`, uma por ficheiro. Algu�
 
 ## A pasta do Marcha
 
-No computador, os projetos ficam em `Documentos/Marcha/Projetos/<nome>/`, cada um com as suas `Cópias`, e as extensões em `Documentos/Marcha/Extensões/`, um ficheiro por título: as que já vêm em `Do Marcha` e as tuas em `Minhas`. Não estão na pasta do programa porque o instalador apaga-a em cada atualização. O sítio muda-se em Definições › Ficheiros.
+No computador, os projetos ficam em `Documentos/Marcha/Projetos/<nome>/`, cada um com as suas `Cópias`, e as extensões em `Documentos/Marcha/Extensões/`, um ficheiro por título: as que já vêm em `Do Marcha` e as tuas em `Minhas`. Não estão na pasta do programa porque o instalador apaga-a em cada atualização. O sítio muda-se em Definições › Ficheiros. No Android escolhe-se uma pasta do telemóvel no mesmo sítio, e fica igual (`Pasta.kt` e `pasta.js`).
 
 O ficheiro `.fpl` é o único sítio com os dados do projeto. O que o Marcha acrescenta vai num elemento `<marcha>` e em atributos `marcha-…`; o resto fica como o FPLedit o escreveu.
 
@@ -141,9 +148,9 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. Cria a etiqueta com o mesmo número e envia-a: `git tag v3.5.0` e `git push origin v3.5.0`.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v4.0.0` e `git push origin v4.0.0`.
 
-A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
+A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Uma etiqueta acabada em `-teste` (`v4.0.0-teste`) lança uma versão de teste, que as aplicações instaladas não propõem a ninguém. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
 
 O `.apk` só sai assinado se o repositório tiver estes segredos, em **Settings › Secrets and variables › Actions**:
 

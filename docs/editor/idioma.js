@@ -1216,7 +1216,7 @@ const EN = {
 "Resistência B": "Resistance B",
 "Resistência C": "Resistance C",
 "Resistência ao andar": "Running resistance",
-"Função": "Role",
+"Função": "Function",
 "Escala": "Schedule",
 "Regras": "Rules",
 "Outra função": "Another role",
@@ -1302,7 +1302,7 @@ const EN = {
 "Cabem de noite:": "Fit overnight:",
 "Com o comprimento da via e das composições, digo quantas cabem de noite.": "With the length of the track and of the trainsets, I tell you how many fit overnight.",
 "Passar para cima": "Move up",
-"Passar para baixo": "Move down",
+"Passar para baixo": "Move to the bottom",
 "Apagar via": "Delete track",
 "Os dois sentidos": "Both directions",
 "Usar em toda a linha": "Use on the whole line",
@@ -3005,6 +3005,196 @@ const EN = {
 "Abrir noutra janela": "Open in another window",
 "Este projeto está aberto. Fecha-o antes de o apagar.": "This project is open. Close it before deleting it.",
 "Passam em estações sem hora marcada; lá, a hora é calculada pela distância.": "They pass stations with no set time; there, the time is estimated from the distance.",
+"Início": "Home",
+"Ferramentas": "Tools",
+"Para uma folha de cálculo usa Dados › CSV ou Excel.": "For a spreadsheet, use Data › CSV or Excel.",
+"Sem conflitos": "No conflicts",
+"Painel de comandos": "Command panel",
+"Comandos": "Commands",
+"Manual dos comandos": "Command manual",
+"Onde está o que havia na 3.5.0": "Where things from 3.5.0 are",
+"As ferramentas estão aqui, por abas. A última aba muda com a janela em que estás.": "The tools are here, in tabs. The last tab changes with the window you are in.",
+"Arrasta um separador para uma borda e ele encosta, com o tamanho que quiseres.": "Drag a tab to an edge and it docks, at any size you want.",
+"Estes botões abrem e fecham os painéis. Arrasta-os para mudarem de lado.": "These buttons open and close the panels. Drag them to change sides.",
+"Escreve \\help para veres as funções. O que fizeres à mão também aparece aqui.": "Write \\help to see the functions. What you do by hand also shows up here.",
+"Este projeto ainda não tem nenhum GTFS importado. Usa Dados › Importar › GTFS.": "This project has no imported GTFS yet. Use Data › Import › GTFS.",
+"Para os passageiros": "For passengers",
+"Para o serviço": "For staff",
+"Painéis": "Panels",
+"Comboios a andar": "Moving trains",
+"Cores": "Colours",
+"Ajuda": "Help",
+"Aprender": "Learn",
+"Consultar": "Reference",
+"CSV ou Excel": "CSV or Excel",
+"Material de outro": "Another’s stock",
+"Rede de outro": "Another’s network",
+"Só para ver": "View only",
+"A um ficheiro novo": "To a new file",
+"Com outro ficheiro": "With another file",
+"Resolver conflitos": "Solve conflicts",
+"Registo europeu": "European register",
+"Atalhos": "Shortcuts",
+"Andar ou parar": "Start or stop",
+"Quadro no ecrã todo": "Board full screen",
+"Dividir em duas": "Split in two",
+"Filtros": "Filters",
+"Uma janela": "One window",
+"Duas janelas": "Two windows",
+"Quatro vistas": "Four views",
+"Como o sistema": "Same as system",
+"Mostrar a faixa completa": "Show the full strip",
+"Encolher a faixa": "Shrink the strip",
+"Faixa de ferramentas": "Tool strip",
+"Ver mais ferramentas à esquerda": "See more tools to the left",
+"Ver mais ferramentas à direita": "See more tools to the right",
+"Todos os comandos": "All commands",
+"Todos os comandos, por menus": "All commands, by menu",
+"Projetos guardados": "Saved projects",
+"Painéis da esquerda e de baixo": "Left and bottom panels",
+"Painéis da direita": "Right panels",
+"Janelas": "Windows",
+"Esta vista tem as opções na própria página.": "This view has its options on the page itself.",
+"Em Documentos, na faixa de cima, carrega em Cartaz.": "In Documents, in the strip at the top, press Poster.",
+"Em Início, carrega em Simular um atraso. Escolhe o comboio e os minutos.": "In Home, press Simulate a delay. Pick the train and the minutes.",
+"Escrever em vez de carregar": "Writing instead of pressing",
+"Pede ajuda": "Ask for help",
+"Em baixo, no painel Comandos, escreve \\help moveTrain e carrega em Enter. Diz o que faz, os argumentos e um exemplo.": "At the bottom, in the Commands panel, write \\help moveTrain and press Enter. It says what it does, its arguments and an example.",
+"Muda um comboio": "Change a train",
+"Escreve moveTrain(5101, 5). O 5101 passa a sair 5 minutos mais tarde.": "Write moveTrain(5101, 5). Train 5101 now leaves 5 minutes later.",
+"Repete com o rato": "Do it again with the mouse",
+"Arrasta um comboio no gráfico. O painel escreve a função que fez o mesmo, com a hora.": "Drag a train on the graph. The panel writes the function that did the same, with the time.",
+"Resolve o conflito": "Solve the conflict",
+"Escreve conflicts() para o veres e apply(1) para aplicares a melhor solução.": "Write conflicts() to see it and apply(1) to apply the best solution.",
+"Guarda o que fizeste": "Keep what you did",
+"Carrega no segundo botão do painel para copiares o registo. As linhas servem para repetir tudo noutro projeto.": "Press the second button of the panel to copy the log. You can use the lines to do it all again in another project.",
+"Abre o Gráfico. Depois arrasta o separador Rede para a borda direita: encosta sozinho. Também podes usar Ver, Duas janelas.": "Open the Graph. Then drag the Network tab to the right edge: it docks by itself. You can also use View, Two windows.",
+"Solta uma janela": "Let a window float",
+"Arrasta o separador Rede para o meio do gráfico, com a tecla Shift carregada. Fica a flutuar: puxa as bordas para lhe dares o tamanho que quiseres.": "Drag the Network tab to the middle of the graph while holding Shift. It floats: pull its edges to give it the size you want.",
+"Muda um painel de lado": "Move a panel to the other side",
+"Arrasta um dos botões da barra da esquerda para a da direita. O painel vai com ele.": "Drag one of the buttons from the left bar to the right one. The panel goes with it.",
+"Para abrires o teu: Início, Abrir, ou larga o .fpl na janela. Vê as estações na Rede.": "To open yours: Home, Open, or drop the .fpl on the window. See the stations in the Network.",
+"Em Dados, carrega em CSV ou Excel. Se não tiveres nenhum, «Faz por mim» usa o horario.csv dos exemplos.": "In Data, press CSV or Excel. If you have none, «Do it for me» uses horario.csv from the examples.",
+"No jogo: Company and Accounting, Info, Export Timetables. Aqui: Dados, NIMBY Rails. «Faz por mim» abre uma rede inventada.": "In the game: Company and Accounting, Info, Export Timetables. Here: Data, NIMBY Rails. «Do it for me» opens a made-up network.",
+"Em Dados, Importar, GTFS. Escolhe as linhas e carrega em Importar. «Faz por mim» usa o exemplo com verão e inverno.": "In Data, Import, GTFS. Pick the lines and press Import. «Do it for me» uses the example with summer and winter.",
+"Precisas de internet. Em Dados, Registo europeu. País: Portugal. Carrega em Procurar e em Usar no projeto.": "You need the internet. In Data, European register. Country: Portugal. Press Search and then Use in the project.",
+"Em Ferramentas, Regular um dia. Diz quantos comboios se atrasam e carrega em Começar.": "In Tools, Run a day. Say how many trains run late and press Start.",
+"Em Documentos, Aviso de obras: uma folha por estação, com o que muda em cada comboio.": "In Documents, Works notice: one sheet per station, with what changes for each train.",
+"Em Início, Calendário e feriados. Carrega em Outro dia, escreve a data e o nome, «como domingo».": "In Home, Calendar and holidays. Press Another day, write the date and the name, «as Sunday».",
+"Em Documentos, Mapa de linhas: um traço por serviço, com legenda, em A3.": "In Documents, Line map: one line per service, with a legend, on A3.",
+"Em Documentos, Fascículo-horário, e escolhe o 701.": "In Documents, Working timetable, and pick 701.",
+"Em Documentos, Horário de bolso. Imprime e dobra pelos tracejados.": "In Documents, Pocket timetable. Print it and fold along the dashed lines.",
+"Em Dados, Dois horários. Escolhe a situação normal e «Obras, já resolvidas».": "In Data, Two timetables. Pick the normal situation and «Works, already solved».",
+"Em Dados, Importar, GTFS. Escolhe o «gtfs-com-tracado.zip» dos Exemplos e carrega em Todas e em Importar. «Faz por mim» vai buscá-lo.": "In Data, Import, GTFS. Pick «gtfs-com-tracado.zip» from the Examples and press All and Import. «Do it for me» fetches it.",
+"Em Ferramentas, Regular um dia. Com muitos atrasos aparecem mais escolhas.": "In Tools, Run a day. With many delays, more choices show up.",
+"Em Dados, Atualizar um GTFS. Escolhe o «gtfs-do-ano-novo.zip» dos Exemplos. «Faz por mim» vai buscá-lo.": "In Data, Update a GTFS. Pick «gtfs-do-ano-novo.zip» from the Examples. «Do it for me» fetches it.",
+"Pormenores": "Details",
+"Fechar o painel": "Close the panel",
+"Abrir o painel": "Open the panel",
+"Passar para a esquerda": "Move to the left",
+"Passar para a direita": "Move to the right",
+"Passar para separador": "Turn into a tab",
+"Tirar o botão da barra": "Take the button off the bar",
+"Repor os painéis como vieram": "Put the panels back as they came",
+"Outros separadores": "Other tabs",
+"Abrir mais painéis": "Open more panels",
+"Abre noutra janela": "Opens in another window",
+"Abre no lugar deste": "Opens instead of this one",
+"Todos os projetos": "All projects",
+"Nenhum comboio com esse filtro.": "No train matches that filter.",
+"Fica sempre uma janela encostada. Abre primeiro outra.": "One window always stays docked. Open another one first.",
+"Neste ecrã só cabe uma janela.": "Only one window fits on this screen.",
+"Encostar à esquerda": "Dock left",
+"Encostar à direita": "Dock right",
+"Encostar em cima": "Dock top",
+"Encostar em baixo": "Dock bottom",
+"Pôr a flutuar": "Make it float",
+"No ecrã todo": "Full area",
+"Passar para os painéis do lado": "Move to the side panels",
+"Voltar a mostrar as outras janelas": "Show the other windows again",
+"Mostrar só esta janela": "Show only this window",
+"Altura das janelas": "Height of the windows",
+"Largura das janelas": "Width of the windows",
+"Linhas e estações": "Lines and stations",
+"Comboios do percurso": "Trains on the route",
+"Desbloquear as horas": "Unlock the times",
+"Bloquear as horas": "Lock the times",
+"Escrever uma função": "Write a function",
+"Ver todas as funções": "See all functions",
+"Copiar o registo": "Copy the log",
+"Guardar o registo": "Save the log",
+"Mostrar ou esconder o que se faz à mão": "Show or hide what is done by hand",
+"Nº": "No.",
+"Conflito": "Conflict",
+"Solução": "Solution",
+"Conflitos que sobram": "Conflicts left",
+"Resolver todos os conflitos": "Solve all conflicts",
+"Juntar outro": "Merge another",
+"Onde está tudo": "Where it all is",
+"Calendário e feriados": "Calendar and holidays",
+"Atualizar um GTFS": "Update a GTFS",
+"Partilhar ficheiro": "Share file",
+"Guardar como": "Save as",
+"Anterior": "Previous",
+"Ligação só para ver": "View-only link",
+"Material de outro projeto": "Another project’s stock",
+"Projeto novo com a rede de outro": "New project with another’s network",
+"Aspeto dos documentos": "Look of the documents",
+"Comparar com outro ficheiro": "Compare with another file",
+"Percursos virtuais": "Virtual routes",
+"Horário de CSV ou Excel": "Timetable from CSV or Excel",
+"Ligar a um ficheiro novo": "Link to a new file",
+"Ligar a um ficheiro que já existe": "Link to an existing file",
+"Juntar com outro ficheiro": "Merge with another file",
+"Regras de filtragem": "Filter rules",
+"Registo europeu: vias, rampas, curvas e velocidades": "European register: tracks, gradients, curves and speeds",
+"Registo europeu: vias, rampas, curvas e velocidades…": "European register: tracks, gradients, curves and speeds…",
+"Vias, rampas, curvas e velocidades do registo europeu da infraestrutura (RINF), que os gestores da rede preenchem. Portugal tem limites, rampas e curvas na maior parte das linhas.": "Tracks, gradients, curves and speeds from the European Register of Infrastructure (RINF), filled in by the network managers. Portugal has limits, gradients and curves on most lines.",
+"Vias que passam a ser outras": "Tracks that will change",
+" (postas à mão)": " (set by hand)",
+"via única": "single track",
+"via dupla": "double track",
+"As vias já são as do registo.": "The tracks already match the register.",
+"Comparar com outra semana": "Compare with another week",
+"Comboios em cada dia": "Trains on each day",
+"Só na primeira semana": "Only in the first week",
+"Só na segunda semana": "Only in the second week",
+"Com outras horas ou outro percurso": "With other times or another route",
+"Noutros dias": "On other days",
+"muda a meio do percurso": "changes along the way",
+"Nas duas semanas andam os mesmos comboios, às mesmas horas.": "The same trains run in both weeks, at the same times.",
+"Escolhe em cima dois horários diferentes: este projeto e uma variante, duas semanas, outro projeto deste aparelho, ou um ficheiro.": "Pick two different timetables at the top: this project and a variant, two weeks, another project on this device, or a file.",
+"Partilhar": "Share",
+"Partilhar este desafio": "Share this challenge",
+"Vai a rede e o que se pede dela. Os teus comboios e os teus pontos não vão.": "It takes the network and what is asked of it. Your trains and your points do not go.",
+"O que tem de difícil": "What makes it hard",
+"Guardar num ficheiro": "Save to a file",
+"Quem receber o ficheiro abre-o em Início, Abrir.": "Whoever gets the file opens it with Home, Open.",
+"Uma pasta à tua escolha, por exemplo dentro de Documentos. Fica lá um .fpl por projeto, com as cópias ao lado, e as extensões. Podes copiá-la para o computador: é igual.": "A folder of your choice, for example inside Documents. It keeps one .fpl per project, with the backups next to it, and the extensions. You can copy it to the computer: it is the same.",
+"por escolher": "not chosen yet",
+"Escolher a pasta do Marcha": "Choose the Marcha folder",
+"A pasta não responde.": "The folder does not answer.",
+"dia diferente": "different day",
+"dias diferentes": "different days",
+"estação sem nome": "station without a name",
+"estações sem nome": "stations without a name",
+"Registo copiado.": "Log copied.",
+"Abrem no telemóvel": "Open on the phone",
+"Janelas que encostam a qualquer lado, ou a flutuar, com o tamanho que quiseres": "Windows that dock to any side, or float, at any size you want",
+"Faixa de ferramentas em cima, completa ou numa linha só": "Tool strip at the top, full or on a single line",
+"Painéis à volta das janelas: abrem, fecham e mudam de lado": "Panels around the windows: they open, close and change sides",
+"Painel de comandos: escreves o que queres fazer, com ajuda, e ficas com o registo de tudo, com as horas": "Command panel: write what you want to do, with help, and keep a log of everything, with the times",
+"Comparar duas semanas do mesmo horário": "Compare two weeks of the same timetable",
+"Vias do registo europeu, com a lista antes de mudar": "Tracks from the European register, with the list before anything changes",
+"Partilhar um desafio num ficheiro ou no site": "Share a challenge in a file or on the site",
+"Uma pasta do Marcha no Android, igual à do computador": "A Marcha folder on Android, the same as on the computer",
+"Tabelas, mapas e gráficos que cabem no papel em redes grandes": "Tables, maps and graphs that fit the paper on large networks",
+"1 estação acrescentada.": "1 station added.",
+"1 regra": "1 rule",
+"1 cor": "1 colour",
+"1 valor": "1 value",
+"Leva a rede e 1 pedido. Os comboios não vão.": "It takes the network and 1 request. The trains do not go.",
+"1 extensão exportada": "1 extension exported",
 "Mostrar a lista": "Show the list",
 "NIMBY Rails…": "NIMBY Rails…",
 "Importar do NIMBY Rails": "Import from NIMBY Rails",
@@ -3095,7 +3285,6 @@ const EN = {
 "Autor": "Author",
 "comboios-km": "train-km",
 "Ficheiro": "File",
-"Ajuda": "Help",
 "FICHEIRO": "FILE",
 "EDITAR": "EDIT",
 "PRÉ-VISUALIZAR": "PREVIEW",
@@ -3103,7 +3292,6 @@ const EN = {
 "AJUDA": "HELP",
 "Página inicial": "Home page",
 "Lista": "List",
-"Pormenores": "Details",
 "Largura dos painéis": "Pane width",
 "Separadores do lado direito": "Tabs on the right",
 "Separadores principais": "Main tabs",
@@ -3417,6 +3605,10 @@ const EN_COM = [
 "Applies only in the variant \"{}\". Outside it, the train keeps its usual route."
 ],
 [
+"Desafio «{}» aberto. Carrega em «Preparar» e faz o teu horário.",
+"Challenge «{}» open. Press «Prepare» and make your timetable."
+],
+[
 "A composição não consegue subir depois de {}: a rampa é de {} ‰.",
 "The trainset cannot climb after {}: the gradient is {} ‰."
 ],
@@ -3573,6 +3765,10 @@ const EN_COM = [
 "{} stands there from {} to {} and {} uses the same track at {}."
 ],
 [
+"{}, por falta de espaço. Num papel maior cabem mais.",
+"{}, for lack of space. Bigger paper fits more."
+],
+[
 "O segundo começa às {}, antes de o primeiro acabar.",
 "The second starts at {}, before the first one ends."
 ],
@@ -3691,6 +3887,10 @@ const EN_COM = [
 [
 "O {} espera {} min. No dia todo: {} min de atraso.",
 "{} waits {} min. Over the whole day: {} min of delay."
+],
+[
+"Leva a rede e {} pedidos. Os comboios não vão.",
+"It takes the network and {} requests. The trains do not go."
 ],
 [
 "Entre {} e {} faz {} km/h de média e o limite é {}.",
@@ -4081,6 +4281,10 @@ const EN_COM = [
 "{} in the .zip, each in its own folder."
 ],
 [
+"{} entre {} e {}: vê o horário do dia",
+"{} between {} and {}: see the timetable for the day"
+],
+[
 "Falta a distância até {}, em km.",
 "The distance to {} is missing, in km."
 ],
@@ -4195,6 +4399,10 @@ const EN_COM = [
 [
 "O {} já não tem mais paragens.",
 "{} has no more stops."
+],
+[
+"Mais {}. Filtra para os veres.",
+"{} more. Filter to see them."
 ],
 [
 "Tem {} min em {} e precisa de {}.",
@@ -4431,6 +4639,10 @@ const EN_COM = [
 [
 "{} repetido, igual em tudo",
 "{} repeated, identical"
+],
+[
+"{} estações acrescentadas.",
+"{} stations added."
 ],
 [
 "{} comboios sem rotação à {}",
@@ -4707,6 +4919,14 @@ const EN_COM = [
 [
 "Falta 1 comboio para {}",
 "1 train is missing to {}"
+],
+[
+"A pasta do Marcha é {}.",
+"The Marcha folder is {}."
+],
+[
+"{} extensões exportadas",
+"{} extensions exported"
 ],
 [
 "{} comboio sem turno à {}",
@@ -5041,6 +5261,10 @@ const EN_COM = [
 "{} goes first"
 ],
 [
+"Opções do painel {}",
+"Options of the {} panel"
+],
+[
 "Número {} repetido",
 "Number {} used twice"
 ],
@@ -5153,6 +5377,10 @@ const EN_COM = [
 "{} and {} run together"
 ],
 [
+"Fechar o painel {}",
+"Close the {} panel"
+],
+[
 "{} salta estações",
 "{} skips stations"
 ],
@@ -5233,6 +5461,14 @@ const EN_COM = [
 ", valid from {} to {}"
 ],
 [
+"{} regras, {} cores",
+"{} rules, {} colours"
+],
+[
+"1 regra, {} cores",
+"1 rule, {} colours"
+],
+[
 "aberto agora · {}",
 "open now · {}"
 ],
@@ -5299,6 +5535,10 @@ const EN_COM = [
 [
 "{} está pronto. {}",
 "{} is ready. {}"
+],
+[
+"{} regras, 1 cor",
+"{} rules, 1 colour"
 ],
 [
 "{} km/h de média",
@@ -5397,6 +5637,10 @@ const EN_COM = [
 "Minor warnings {}"
 ],
 [
+". Folha {} de {}.",
+". Sheet {} of {}."
+],
+[
 "antes de {} ({})",
 "before {} ({})"
 ],
@@ -5491,6 +5735,10 @@ const EN_COM = [
 [
 "{} no horário.",
 "{} in the timetable."
+],
+[
+"Guardado em {}{}",
+"Saved in {}{}"
 ],
 [
 "chamava-se {}",
@@ -5599,6 +5847,18 @@ const EN_COM = [
 [
 "Ligação em {}",
 "Connection at {}"
+],
+[
+"Juntar a «{}»",
+"Join «{}»"
+],
+[
+"Semana de {} {}",
+"Week of {} {}"
+],
+[
+"Folha {} de {}.",
+"Sheet {} of {}."
 ],
 [
 "Partidas, {}.",
@@ -5889,6 +6149,14 @@ const EN_COM = [
 "Change ({})"
 ],
 [
+"{} – {}: {} → {}{}",
+"{} – {}: {} → {}{}"
+],
+[
+"{} valores",
+"{} values"
+],
+[
 "{} e mais {}",
 "{} and {} more"
 ],
@@ -5965,6 +6233,10 @@ const EN_COM = [
 "{} out of 100"
 ],
 [
+"{} regras",
+"{} rules"
+],
+[
 "desce {}‰",
 "descends {}‰"
 ],
@@ -6039,6 +6311,10 @@ const EN_COM = [
 [
 "Bloco {}",
 "Block {}"
+],
+[
+"{} cores",
+"{} colours"
 ],
 [
 "sobe {}‰",

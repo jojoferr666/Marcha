@@ -6,7 +6,7 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 
 [Ler em português](README.md)
 
-![A train graph on the left and the network with moving trains on the right](docs/en/imagens/espaco.webp)
+![The graph, the network and the Board docked, and the timetable in a floating window](docs/en/imagens/janelas.webp)
 
 ## What it does
 
@@ -25,11 +25,13 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 | **Times and capacity** | Times calculated from forces, gradients and curves. Capacity with the UIC Code 406 method. Planning figures, not certified ones. |
 | **Minutes at nodes** | The network with the minutes of each service at each node, and the waits when changing. |
 | **Calendar** | One week at a time in timetables with dates. Days of the week, holidays, exceptions and variants for works, with their own times, routes, days and buses. |
-| **Compare** | Two timetables side by side: punctuality, conflicts, speed, trainsets and journey times. |
+| **Compare** | Two timetables, or two weeks of the same one, side by side: punctuality, conflicts, speed, trainsets and journey times. |
 | **Documents** | Station timetable, graph, working timetable, line timetable, trainset timetable, shift sheets, diversions, running time report, arrivals, pocket timetable, works notice, line map, yard sheet and trainset sheet. |
 | **Extensions** | `.marcha` files with data only, in seven folders: print templates, rolling stock, staff, graph look, networks, scenarios and defaults. 58 are included, and there are more on the site. |
 | **Data** | Reads `.fpl`, CSV, Excel, GTFS (of any size, with tracks, line shapes and more than one in the same project; when a new one comes out, it brings only what changed), OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS (with tracks, access and line shapes), PDF, HTML, SVG and PNG. |
-| **Learning** | 63 tutorials, 60 of them guided inside the editor, with the percentage you have done, and 10 short videos. The examples have English names too. |
+| **Windows** | As many as you like: they dock to the edges and to each other, or float. Full or one-line tool strip, and panels that change sides. |
+| **Commands** | A panel where you write `moveTrain(13101, -4)` instead of clicking, with `\help`, examples and a log of everything you did, with the times. |
+| **Learning** | 64 tutorials, 61 of them guided inside the editor, with the percentage you have done, and 12 short videos. The examples have English names too. |
 | **Several projects** | Opens on the projects page. Each project has its own window, and closes without closing Marcha. |
 | **Two devices** | The same file in a shared folder, with changes from both sides merged. |
 
@@ -57,7 +59,7 @@ There is no build step and there are no libraries: plain JavaScript files, loade
 
 ## The Marcha folder
 
-On a computer, projects live in `Documents/Marcha/Projetos/<name>/`, each with its backups in `Cópias`, and extensions in `Documents/Marcha/Extensões/`, one file per title: the included ones in `Do Marcha` and yours in `Minhas`. They are not in the program folder because the installer wipes it at every update. You can move it under Settings › Files.
+On a computer, projects live in `Documents/Marcha/Projetos/<name>/`, each with its backups in `Cópias`, and extensions in `Documents/Marcha/Extensões/`, one file per title: the included ones in `Do Marcha` and yours in `Minhas`. They are not in the program folder because the installer wipes it at every update. You can move it under Settings › Files. On Android you choose a folder on the phone in the same place, and it looks the same.
 
 ## Sharing an extension
 
