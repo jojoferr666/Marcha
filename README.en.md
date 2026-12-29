@@ -89,7 +89,7 @@ The code is free under the [MIT licence](LICENSE): you may use it, change it and
 - Lucide icons, ISC licence.
 - Maps © OpenStreetMap contributors, ODbL licence.
 - zstd decompression: [fzstd](https://github.com/101arrowz/fzstd), by Arjun Barrett, MIT licence (`docs/editor/fzstd.js`).
-- Voice of the videos: “Tugão”, European Portuguese, made with [Piper](https://github.com/OHF-Voice/piper1-gpl). The voice recordings are CC0; the model was fine-tuned from the English “lessac” voice. Piper is not part of Marcha.
+- Voice of the videos: M02, an invented European Portuguese voice from [tiny-voca PT-PT](https://github.com/joseruimemory/tiny-voca-pt-pt) by José Rui, under the Apache-2.0 licence. It is built on [tiny-voca](https://github.com/n4ze3m/tiny-voca) by Muhammed Nazeem. The model is not part of Marcha.
 - The format of the NIMBY Rails saved game was studied with the [NIMBY Timetable Toolkit](https://github.com/adaihappyjan/NIMBY-Timetable-Toolkit), by adaihappyjan, MIT licence. Marcha uses its own code.
 - Marcha is not connected to or endorsed by NIMBY Rails, Weird and Wry or Steam. Mods belong to their authors.
 - `.fpl` format from FPLedit and JTrainGraph. Marcha does not use their code and is not part of either.

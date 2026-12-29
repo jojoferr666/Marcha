@@ -181,7 +181,7 @@ O código é livre, com a [licença MIT](LICENSE): podes usá-lo, mudá-lo e dis
 - Ícones Lucide, licença ISC.
 - Mapas © contribuidores do OpenStreetMap, licença ODbL.
 - Descompressão zstd: [fzstd](https://github.com/101arrowz/fzstd), de Arjun Barrett, licença MIT (`docs/editor/fzstd.js`).
-- Voz dos vídeos: «Tugão», em português de Portugal, feita com o [Piper](https://github.com/OHF-Voice/piper1-gpl). As gravações da voz têm licença CC0; o modelo partiu da voz inglesa «lessac». O Piper não vai dentro do Marcha.
+- Voz dos vídeos: M02, uma voz inventada em português de Portugal, do [tiny-voca PT-PT](https://github.com/joseruimemory/tiny-voca-pt-pt) de José Rui, com licença Apache-2.0. É feito sobre o [tiny-voca](https://github.com/n4ze3m/tiny-voca) de Muhammed Nazeem. O modelo não vai dentro do Marcha.
 - O formato do jogo gravado do NIMBY Rails foi estudado com o [NIMBY Timetable Toolkit](https://github.com/adaihappyjan/NIMBY-Timetable-Toolkit), de adaihappyjan, licença MIT. O código do Marcha é próprio.
 - O Marcha não pertence ao NIMBY Rails, à Weird and Wry nem à Steam, e não tem o apoio deles. Os mods são dos autores deles.
 - Formato `.fpl` do FPLedit e do JTrainGraph. O Marcha não usa o código deles nem lhes pertence.
