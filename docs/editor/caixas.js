@@ -123,11 +123,6 @@ async function caixaGtfs(dado = null) {
     } catch (e) { pr.fim(); if (e.message !== CANCELADO) aviso(e.message, { erro: true }); } return false;
   }, 'Trago as estações, as vias, o traçado e as datas que o ficheiro tiver. Onde o horário cruza comboios fora das estações ponho via dupla, e no fim mostro-te a lista para confirmares.', mais);
 }
-// o horário que o NIMBY Rails exporta em .json: também se abre em Ficheiro › Abrir ou a arrastar para a janela
-async function caixaNimby(nome = null, bytes = null) {
-  if (!bytes) { const f = await pedeFicheiro('.json'); if (!f) return; nome = f.name; bytes = await lebytes(f); } const g = abreNimby(new TextDecoder().decode(bytes)), com = g.rotas.filter(r => r.n); if (!g.rotas.length) throw Error('Este horário não tem nenhuma linha com duas estações.');
-  caixaRotas('Importar do NIMBY Rails', `${g.empresa || nome}: ${conta(g.rotas.length, 'linha', 'linhas')}, ${com.length} com comboios. Já estão escolhidas as que têm comboios.`, g.rotas.map(r => ({ id: r.id, texto: `${r.nome} · ${conta(r.est, 'estação', 'estações')} · ${r.n ? conta(r.n, 'viagem por semana', 'viagens por semana') : 'só a rede'}` })), new Set(com.map(r => r.id)), (ids, novo) => { const { seqs, extra } = g.seqs(ids); return poeSequencias(seqs, g.empresa || nome.replace(/\.json$/i, ''), novo, 'Importar do NIMBY Rails', extra); }, 'Via única ou dupla é deduzida das plataformas que cada sentido usa. Confirma-a na ficha da estação, em «Troço até…».');
-}
 async function poeSequencias(s, nome, novo, passo, extra) { if (!S.P.estacoes.length && !S.P.comboios.length) novo = true; // um projeto vazio dá lugar ao novo, já com o nome do ficheiro
   if (novo) { const P = Projeto.novo(nome); const r = P.importaSequencias(s, passo, extra); P.desfaz = []; P.passos = []; const ca = S.casa || !S.P.estacoes.length; await abreP(P); if (ca) aviso(`${conta(P.estacoes.length, 'estação', 'estações')} e ${conta(P.comboios.length, 'comboio', 'comboios')} importados.`); return r; } const r = muda(() => S.P.importaSequencias(s, passo, extra), { msg: r => `${conta(r.n, 'comboio importado', 'comboios importados')}${r.falhou ? `; ${r.falhou} ficaram de fora por não haver caminho` : ''}.` }); if (r) enquadraRede(); return r; }
 // confirmar as vias duplas que se deduziram do horário: um sinal por pedaço seguido de linha

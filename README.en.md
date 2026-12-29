@@ -28,10 +28,10 @@ Editor for railway networks, timetables and train graphs. The same editor in the
 | **Compare** | Two timetables, or two weeks of the same one, side by side: punctuality, conflicts, speed, trainsets and journey times. |
 | **Documents** | Station timetable, graph, working timetable, line timetable, trainset timetable, shift sheets, diversions, running time report, arrivals, pocket timetable, works notice, line map, yard sheet and trainset sheet. |
 | **Extensions** | `.marcha` files with data only, in seven folders: print templates, rolling stock, staff, graph look, networks, scenarios and defaults. 58 are included, and there are more on the site. |
-| **Data** | Reads `.fpl`, CSV, Excel, GTFS (of any size, with tracks, line shapes and more than one in the same project; when a new one comes out, it brings only what changed), OpenStreetMap, the European line register (RINF) and timetables exported from NIMBY Rails. Writes `.fpl`, CSV, Excel, GTFS (with tracks, access and line shapes), PDF, HTML, SVG and PNG. |
-| **Windows** | As many as you like: they dock to the edges and to each other, or float. Full or one-line tool strip, and panels that change sides. |
+| **Data** | Reads `.fpl`, CSV, Excel, GTFS (of any size, with tracks, line shapes and more than one in the same project; when a new one comes out, it brings only what changed), OpenStreetMap, the European line register (RINF) and NIMBY Rails: timetable, map, saved game and train mods. Writes `.fpl`, CSV, Excel, GTFS (with tracks, access and line shapes), GeoJSON, a copy of the NIMBY Rails game with your timetable, PDF, HTML, SVG and PNG. |
+| **Windows** | As many as you like: they dock to the edges and to each other, or float. Full or one-line tool strip, and panels that change sides. Save your own layouts with a name. |
 | **Commands** | A panel where you write `moveTrain(13101, -4)` instead of clicking, with `\help`, examples and a log of everything you did, with the times. |
-| **Learning** | 64 tutorials, 61 of them guided inside the editor, with the percentage you have done, and 12 short videos. The examples have English names too. |
+| **Learning** | 67 tutorials, 64 of them guided inside the editor, with the percentage you have done, 12 short videos and [two narrated videos](https://jojoferr666.github.io/Marcha/en/videos.html) in chapters (voice in Portuguese). The examples have English names too. |
 | **Several projects** | Opens on the projects page. Each project has its own window, and closes without closing Marcha. |
 | **Two devices** | The same file in a shared folder, with changes from both sides merged. |
 
@@ -88,6 +88,10 @@ The code is free under the [MIT licence](LICENSE): you may use it, change it and
 - Barlow typeface, SIL OFL 1.1 licence (`docs/editor/letras/`).
 - Lucide icons, ISC licence.
 - Maps © OpenStreetMap contributors, ODbL licence.
+- zstd decompression: [fzstd](https://github.com/101arrowz/fzstd), by Arjun Barrett, MIT licence (`docs/editor/fzstd.js`).
+- Voice of the videos: “Tugão”, European Portuguese, made with [Piper](https://github.com/OHF-Voice/piper1-gpl). The voice recordings are CC0; the model was fine-tuned from the English “lessac” voice. Piper is not part of Marcha.
+- The format of the NIMBY Rails saved game was studied with the [NIMBY Timetable Toolkit](https://github.com/adaihappyjan/NIMBY-Timetable-Toolkit), by adaihappyjan, MIT licence. Marcha uses its own code.
+- Marcha is not connected to or endorsed by NIMBY Rails, Weird and Wry or Steam. Mods belong to their authors.
 - `.fpl` format from FPLedit and JTrainGraph. Marcha does not use their code and is not part of either.
 
 The stations in some examples are real. The timetables are made up.

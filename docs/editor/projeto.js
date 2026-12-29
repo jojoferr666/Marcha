@@ -43,19 +43,21 @@ class Projeto {
   }
   // o que mudou desde a última leitura: esquece o que se sabia dos comboios mexidos e diz se foi só neles
   mexidos() {
-    const l = [...this.pend, ...this.obs.takeRecords()], tr = this.xComboios; this.pend = []; let so = !!this.estacoes && this.varLida === this.variante;
-    for (const m of l) { let x = m.target; if (x === tr) { if (m.type === 'attributes') so = false; continue; } while (x && x.parentNode !== tr) x = x.parentNode; if (x) { this.deX.delete(x); this.txt.delete(x); } else if (!tr?.contains(m.target) && m.target.isConnected) so = false; else if (m.target.isConnected) so = false; } this.varLida = this.variante; return so;
+    const l = [...this.pend, ...this.obs.takeRecords()], tr = this.xComboios; this.pend = []; let outros = false, so = !!this.estacoes && this.varLida === this.variante;
+    const mov = new Set(); this.soPos = null;
+    for (const m of l) { let x = m.target; if (m.type === 'attributes' && m.attributeName === 'fpl-pos' && x.nodeName === 'sta') { mov.add(x); continue; } if (x === tr) { if (m.type === 'attributes') so = false; continue; } while (x && x.parentNode !== tr) x = x.parentNode; if (x) { this.deX.delete(x); this.txt.delete(x); } else if (!tr?.contains(m.target) && m.target.isConnected) so = false; else if (m.target.isConnected) so = false; else outros = true; if (x) outros = true; } this.varLida = this.variante; if (so && mov.size) { for (const e of this.estacoes) if (mov.has(e.x)) e.pos = this.lePos(e.x) ?? [0, 0]; this.temPosicoes = this.estacoes.some(e => e.pos[0] !== this.estacoes[0].pos[0] || e.pos[1] !== this.estacoes[0].pos[1]); this.soPos = !outros; } return so;
   }
+  lePos(x) { const t = x.getAttribute('fpl-pos') ?? '', p = t.split(';').map(Number); return t && p.length === 2 && p.every(isFinite) ? p : null; }
   // o ficheiro escrito de novo; cada comboio só se escreve outra vez se mudou
   escreve() {
     const S = new XMLSerializer(), abre = x => S.serializeToString(x.cloneNode(false)).replace(/\/>$/, '>'), T = x => { let t = this.txt.get(x); if (t === undefined) this.txt.set(x, t = S.serializeToString(x)); return t; };
     return `<?xml version="1.0" encoding="utf-8"?>\n${abre(this.raiz)}${Array.from(this.raiz.childNodes, n => n === this.xComboios && n.firstChild ? `${abre(n)}${Array.from(n.childNodes, x => x.nodeType === 1 ? T(x) : S.serializeToString(x)).join('')}</${n.nodeName}>` : S.serializeToString(n)).join('')}</${this.raiz.nodeName}>\n`;
   }
   leComboios() { return [...this.xComboios.children].filter(x => /^t[iar]$/.test(x.nodeName) && (!x.hasAttribute('marcha-so') || x.getAttribute('marcha-so') === this.variante)).map((x, i) => { let c = this.deX.get(x); if (c) c.i = i; else this.deX.set(x, c = this.leComboio(x, i)); return c; }); } // os autocarros de uma variante só existem nela
-  limpaContas() { this.conf = this.verif = this.aspetos = this.rotsFpl = this.memoC = this.porCom = this.plantas = this.memoM = this.memoK = this.gem = this.memoPs = this.memoPe = this.idLivre = null; this.temDatas = this.comboios.some(c => c.datas); }
+  limpaContas() { this.conf = this.verif = this.aspetos = this.rotsFpl = this.memoC = this.porCom = this.plantas = this.memoM = this.memoK = this.gem = this.memoPs = this.memoPe = this.idLivre = this.memoA = null; this.temDatas = this.comboios.some(c => c.datas); }
 
   le() {
-    this.memoH = null; this.memoP = undefined; if (this.mexidos()) { this.comboios = this.leComboios(); return this.limpaContas(); } this.deX = new WeakMap();
+    this.memoH = null; this.memoP = undefined; if (this.mexidos()) { if (this.soPos) { this.plantas = null; return; } /* só se mudaram estações de sítio no mapa: os comboios e os conflitos são os mesmos */ this.comboios = this.leComboios(); return this.limpaContas(); } this.deX = new WeakMap();
     const { raiz } = this, seccao = n => [...raiz.children].find(c => c.nodeName === n);
     const linear = this.linear = +raiz.getAttribute('version') < 100, xm = this.xM = seccao('marcha') ?? null;
     try { this.m = xm ? JSON.parse(xm.getAttribute('dados') || '{}') : {}; } catch { this.m = {}; } if (!this.m || typeof this.m !== 'object' || Array.isArray(this.m)) this.m = {};
@@ -65,9 +67,9 @@ class Projeto {
     const estacoes = this.estacoes = [...this.xEstacoes.children].filter(x => x.nodeName === 'sta').map((x, i) => {
       const a = n => x.getAttribute(n), linhas = linear ? ['0'] : [...new Set((a('fpl-rt') ?? '').split(',').filter(Boolean))];
       const km = linear ? { 0: parseFloat(a('kml') ?? a('km') ?? '0') } : Object.fromEntries((a('km') ?? '').split(';').filter(Boolean).map(p => p.split(':')).map(([l, v]) => [l, parseFloat(v)]));
-      const pos = (a('fpl-pos') ?? '').split(';').map(Number), temPos = !!a('fpl-pos') && pos.length === 2 && pos.every(isFinite);
+      const pos = this.lePos(x);
       const tr = [...x.children].filter(t => t.nodeName === 'track').map(t => ({ x: t, nome: t.getAttribute('name') ?? '', comp: +t.getAttribute('marcha-comp') || null, plat: t.getAttribute('marcha-plat') ?? '', sent: +t.getAttribute('marcha-sent') || 0, topo: Math.sign(+t.getAttribute('marcha-topo')) || 0, uso: t.getAttribute('marcha-uso') ?? '' })); // sent: 1 só ida, -1 só volta, 0 os dois; topo: 1 sem saída do lado do fim da linha, -1 do lado do princípio, 0 com saída dos dois; uso: '' , 'parque', 'oficina' ou 'fora' (depósito sem fundo)
-      return { x, i, id: linear ? String(i) : a('fpl-id'), nome: a('name') ?? '', linhas, km, pos: temPos ? pos : [0, 0], vias: tr.length || null, viasC: tr.filter(t => !t.uso).length || tr.length || null, tr, cod: a('fpl-cd') ?? '', tipo: a('fpl-tp') ?? '', nota: a('marcha-nota') ?? '', lado: a('marcha-lado') ?? '', acess: a('marcha-acess') ?? '', facultativa: a('fpl-rq') === '1' || a('fpl-rq') === 'true', estilo: leEstilo(x) };
+      return { x, i, id: linear ? String(i) : a('fpl-id'), nome: a('name') ?? '', linhas, km, pos: pos ?? [0, 0], vias: tr.length || null, viasC: tr.filter(t => !t.uso).length || tr.length || null, tr, cod: a('fpl-cd') ?? '', tipo: a('fpl-tp') ?? '', nota: a('marcha-nota') ?? '', lado: a('marcha-lado') ?? '', acess: a('marcha-acess') ?? '', facultativa: a('fpl-rq') === '1' || a('fpl-rq') === 'true', estilo: leEstilo(x) };
     });
     const mal = estacoes.find(e => !e.linhas.length || e.linhas.some(l => isNaN(e.km[l])));
     if (mal) throw Error(`A estação ${mal.nome} não tem linha ou quilómetro.`);
@@ -172,7 +174,7 @@ class Projeto {
   // o mesmo projeto com outras horas, só para fazer contas: novos = Map de número interno → { par } ou { supr }. Não se pode editar
   comHoras(novos) {
     const Q = Object.create(this), cs = this.comboios.map(c => { const n = novos.get(c.i); return !n ? c : n.supr ? { ...c, dias: '0000000', suprimido: true } : n.perc || n.bus || n.dias ? { ...c, par: n.par, dias: n.dias ?? c.dias, bus: !!n.bus, chD: null, sWk: null } : { ...c, par: n.par.map((p, k) => ({ ...p, a: c.par[k].a === null && p.t1 === p.t0 ? null : p.t0, d: c.par[k].d === null && p.t1 === p.t0 ? null : p.t1 })) }; });
-    Object.assign(Q, { comboios: cs, conf: null, verif: null, gem: null, porCom: null, memoC: null, memoPs: null, memoPe: null, memoT: undefined, memoTx: null, memoO: undefined, memoOx: null, memoP: undefined, memoPx: null, rotsFpl: null }); return Q;
+    Object.assign(Q, { comboios: cs, conf: null, verif: null, gem: null, porCom: null, memoC: null, memoPs: null, memoPe: null, memoT: undefined, memoTx: null, memoO: undefined, memoOx: null, memoP: undefined, memoPx: null, memoA: null, rotsFpl: null }); return Q;
   }
   // ---- semana escolhida ----
   // this.sem: segunda-feira escolhida, '' = todas as semanas, undefined = a de hoje, ou uma normal
@@ -491,6 +493,11 @@ class Projeto {
   }
   sentido(c, p) { const t = this.trajetos(c, p); return t.length ? Math.sign(t[0].at(-1).i - t[0][0].i) : 0; }
 
+  // os comboios que podem ir a caminho à hora t: uma lista por cada dez minutos, feita uma vez por dia, para não os ver a todos a cada imagem
+  aAndar(dia, t) {
+    const m = this.memoA ??= new Map(), k = `${dia}|${this.semana}`; let l = m.get(k); if (!l) { l = Array.from({ length: 144 }, () => []); for (const c of this.comboios) { if (!c.par.length || !this.anda(c, dia)) continue; const a = Math.floor(c.par[0].t0 / 600); for (let h = a, z = Math.min(a + 143, Math.floor(c.par.at(-1).t1 / 600)); h <= z; h++) l[(h % 144 + 144) % 144].push(c); } m.set(k, l); }
+    return l[Math.floor((t % DIA + DIA) % DIA / 600)];
+  }
   // onde vai o comboio ao segundo t: { a, b, u } entre duas estações, ou null
   onde(c, t) {
     for (const s of [t, t + DIA]) for (let k = 0; k < c.par.length; k++) {
@@ -571,7 +578,7 @@ function achaConflitos(P, comboios) {
   }
   // num ficheiro de um operador, sem hora marcada no sítio do conflito a hora é só uma conta, e ninguém disse como são as agulhas
   const calc = (o, k) => { const p = o.c.par[k]; return !p || (p.a === null && p.d === null); }, sabe = new Map(), sabido = e => { let v = sabe.get(e); if (v === undefined) { const Q = P.m.quadro; sabe.set(e, v = !!P.m.agus?.[e.id] || [Q?.lado, Q?.cima].some(o => o && Object.keys(o).some(k => k.startsWith(e.id + '|'))) || e.viz.some(f => P.travessias(e, f)?.lista)); } return v; };
-  const leve = f => { if (f.tipo === 'fechada' || !P.m.fontes?.length) return null; const troco = f.e0 !== f.e1; if ([f.x, f.y].some(o => calc(o, o.k) || (troco && calc(o, o.k + 1)))) return 'hora'; return f.tipo === 'agulha' && !sabido(f.e0) ? 'agulha' : null; };
+  const leve = f => { if (f.tipo === 'fechada' || !P.m.fontes?.length && !P.m.nimby) return null; const troco = f.e0 !== f.e1; if ([f.x, f.y].some(o => calc(o, o.k) || (troco && calc(o, o.k + 1)))) return 'hora'; return f.tipo === 'agulha' && !sabido(f.e0) ? 'agulha' : null; };
   r.sort((a, b) => a.de - b.de || a.x.c.i - b.x.c.i || a.y.c.i - b.y.c.i); const s = [], leves = []; for (const f of r) (f.leve = leve(f)) ? leves.push(f) : s.push(f); s.leves = leves; s.juntos = [...juntos.values()]; return s;
 }
 function textoConflito(f) {

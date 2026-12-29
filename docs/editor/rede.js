@@ -14,7 +14,7 @@ function coresDasLinhas(linhas) {
 
 class VistaRede {
   constructor(tela, { escolhe, move, moveEsq, clica, modoMudou, junta }) {
-    Object.assign(this, { tela, c: tela.getContext('2d'), escolhe, move, moveEsq, clica, modoMudou, junta, rede: null, modo: 'geo', mistura: 0, est: null, lin: null, hora: null, dia: null, aMover: false, muitas: new Set(), fantasma: null, mapa: false, imagem: null, atrasos: null, nomes: [], cor: {}, W: 0, H: 0 });
+    Object.assign(this, { tela, c: tela.getContext('2d'), escolhe, move, moveEsq, clica, modoMudou, junta, rede: null, modo: 'geo', mistura: 0, est: null, lin: null, hora: null, dia: null, larguras: new Map(), aMover: false, muitas: new Set(), fantasma: null, mapa: false, imagem: null, atrasos: null, nomes: [], cor: {}, W: 0, H: 0 });
     this.V = { geo: { k: 1, x: 0, y: 0 }, esq: { k: 1, x: 0, y: 0 } }; // ecrã = ponto * k + (x, y), em cada vista
     this.gestos();
   }
@@ -104,8 +104,14 @@ class VistaRede {
   }
 
   // ---- desenho ----
-  desenha() { cancelAnimationFrame(this.q); this.q = requestAnimationFrame(() => this.pinta()); }
-  pinta() {
+  desenha() { cancelAnimationFrame(this.q); this.q = requestAnimationFrame(() => { const t = performance.now(); this.foto = null; this.pinta(); this.custo = performance.now() - t; }); }
+  // enquanto se arrasta ou se aproxima uma rede que demora a pintar, mexe-se só a imagem dela; volta a ficar nítida ao parar
+  desliza() {
+    if (!(this.custo > 8) || anda.q || !this.pronta || (this.mistura !== 0 && this.mistura !== 1)) return this.desenha(); const { v } = this;
+    if (!this.foto) { const f = document.createElement('canvas'); f.width = this.tela.width; f.height = this.tela.height; f.getContext('2d').drawImage(this.tela, 0, 0); this.foto = { f, ...(this.pintado ?? v) }; } const F = this.foto, z = v.k / F.k, x = v.x - F.x * z, y = v.y - F.y * z; clearTimeout(this.tf); this.tf = setTimeout(() => this.desenha(), 130);
+    if (z < .4 || z > 2.5 || Math.abs(x) > this.W * .6 || Math.abs(y) > this.H * .6) return this.desenha(); cancelAnimationFrame(this.q); this.q = requestAnimationFrame(() => { const { c } = this, r = devicePixelRatio || 1; c.setTransform(r, 0, 0, r, 0, 0); c.globalAlpha = 1; c.fillStyle = this.cor.fundo; c.fillRect(0, 0, this.W, this.H); c.drawImage(F.f, x, y, this.W * z, this.H * z); });
+  }
+  pinta() { this.pintado = { ...this.v };
     const { c, W, H, cor, rede, lin } = this, r = devicePixelRatio || 1; c.setTransform(r, 0, 0, r, 0, 0); c.fillStyle = cor.fundo; c.fillRect(0, 0, W, H); if (!this.pronta || (this.quer === 'esq' && !this.esquema)) { if (rede?.estacoes.length) { c.font = `500 15px ${LETRA}`; c.fillStyle = cor.tinta; c.textAlign = 'center'; c.fillText('A desenhar o esquema…', W / 2, H / 2); } return; }
     if (this.mistura < 1) { c.globalAlpha = 1 - this.mistura; this.pintaFundo(); c.globalAlpha = 1; }
     const w = this.grossura, parado = this.mistura === 0 || this.mistura === 1, raio = this.mistura * Math.min(w * 1.6, this.V.esq.k * .8); c.lineJoin = 'round'; c.lineCap = 'butt';
@@ -166,9 +172,9 @@ class VistaRede {
     // caixas dos nomes das estações: as etiquetas dos comboios não as tapam
     const nomes = this.nomes.flatMap(({ e, ang, ox, oy, s, lg }) => { const [x, y] = this.ponto(e), X = x + ox, Y = y + oy, n = ang ? 4 : 1; return Array.from({ length: n }, (_, i) => { const a = X + Math.cos(ang) * s * lg * i / n, b = X + Math.cos(ang) * s * lg * (i + 1) / n, u = Y + Math.sin(ang) * s * lg * i / n, v = Y + Math.sin(ang) * s * lg * (i + 1) / n; return [Math.min(a, b), Math.min(u, v) - 8, Math.abs(b - a), Math.abs(v - u) + 16]; }); }), sem = [];
     c.font = `600 13px ${LETRA}`; c.textAlign = 'left';
-    for (const k of rede.comboios) {
-      if (!rede.anda(k, this.dia)) continue; const o = rede.onde(k, this.hora); if (!o) continue;
-      const [x, y] = this.entre(o), lg = c.measureText(k.nome).width + 14; this.andam.push({ c: k, x, y }); if (x < -lg || y < -30 || x > W + lg || y > H + 30) continue;
+    for (const k of rede.aAndar(this.dia, this.hora)) {
+      const o = rede.onde(k, this.hora); if (!o) continue;
+      const [x, y] = this.entre(o); let lg = this.larguras.get(k.nome); if (lg === undefined) this.larguras.set(k.nome, lg = c.measureText(k.nome).width + 14); this.andam.push({ c: k, x, y }); if (x < -lg || y < -30 || x > W + lg || y > H + 30) continue;
       const toca = (p, q) => p[0] < q[0] + q[2] + 3 && q[0] < p[0] + p[2] + 3 && p[1] < q[1] + q[3] + 3 && q[1] < p[1] + p[3] + 3, lugar = [[12, -30], [12, 10], [-12 - lg, -30], [-12 - lg, 10], [-lg / 2, -38], [-lg / 2, 18], [22, -52], [22, 32], [-22 - lg, -52], [-22 - lg, 32]].map(([a, b]) => [x + a, y + b, lg, 21]).find(p => !postas.some(q => toca(p, q)) && !nomes.some(q => toca(p, q))); if (!lugar) sem.push([x, y]);
       if (lugar) { postas.push(lugar); c.beginPath(); c.moveTo(x, y); c.lineTo(lugar[0] + (lugar[0] > x ? 0 : lugar[0] + lg < x ? lg : lg / 2), lugar[1] + 10.5); c.lineWidth = 1.5; c.strokeStyle = cor.tinta; c.stroke(); }
       const tom = tomQ(rede.aspetoDe(k).cor ?? k.cor); c.beginPath(); k.bus ? c.roundRect(x - r, y - r, 2 * r, 2 * r, 2) : c.arc(x, y, r, 0, 7); c.fillStyle = tom; c.fill(); c.lineWidth = mal.has(k) ? 3 : 2; c.strokeStyle = mal.has(k) ? cor.vermelho : '#191C16'; c.stroke(); // a cor do serviço; um autocarro é quadrado
@@ -184,8 +190,8 @@ class VistaRede {
     const f = d[k] ? s / d[k] : 0, q = t.vias > 1 && d[k] ? (this.rede.def.esquerda ? -1 : 1) * Math.min(this.grossura * .6, 5) / d[k] : 0; // em via dupla, cada sentido do seu lado
     return [lerp(p[k][0], p[k + 1][0], f) - (p[k + 1][1] - p[k][1]) * q, lerp(p[k][1], p[k + 1][1], f) + (p[k + 1][0] - p[k][0]) * q];
   }
-  refaz() { clearTimeout(this.t); if (this.rede?.estacoes !== this.ligadas) return; if (this.pronta && this.W) this.colocaNomes(); this.desenha(); } // a rede mudou por baixo: poe() vem já a seguir
-  refazJa() { clearTimeout(this.t); this.t = setTimeout(() => this.refaz(), 90); this.desenha(); } // enquanto o zoom mexe só se desenha; os nomes arrumam-se quando pára
+  refaz() { clearTimeout(this.t); this.larguras.clear(); if (this.rede?.estacoes !== this.ligadas) return; if (this.pronta && this.W) this.colocaNomes(); this.desenha(); } // a rede mudou por baixo: poe() vem já a seguir
+  refazJa() { clearTimeout(this.t); this.t = setTimeout(() => this.refaz(), 90); this.desliza(); } // enquanto o zoom mexe só se desenha; os nomes arrumam-se quando pára
 
   // ---- movimento ----
   anima(ms, f, fim) { cancelAnimationFrame(this.an); if (semMovimento()) ms = 0; const t0 = performance.now(), passo = () => { const u = ms ? Math.min(1, (performance.now() - t0) / ms) : 1; f(u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2); if (u < 1) this.an = requestAnimationFrame(passo); else fim?.(); }; passo(); }
@@ -237,7 +243,7 @@ class VistaRede {
       if (leva) { leva.d[0] += (b[0] - a[0]) / v.k; leva.d[1] += (b[1] - a[1]) / v.k; const enc = [0, 0]; if (leva.l.length === 1 && !e.altKey) for (const i of [0, 1]) { const alvo = leva.l[0].de[i] + leva.d[i], m = this.rede.estacoes.reduce((m, o) => { const d = o === leva.l[0].e ? 0 : pos(o)[i] - alvo; return o !== leva.l[0].e && Math.abs(d) < Math.abs(m) ? d : m; }, 7 / v.k); if (Math.abs(m) < 7 / v.k) enc[i] = m; } // encosta à linha das outras estações; com Alt não
         leva.enc = enc; for (const o of leva.l) poe2(o.e, [o.de[0] + leva.d[0] + enc[0], o.de[1] + leva.d[1] + enc[1]]); this.desenha(); return; }
       const q = outro ? .5 : 1; v.x += (b[0] - a[0]) * q; v.y += (b[1] - a[1]) * q;
-      if (outro) this.amplia(Math.hypot(b[0] - outro[0], b[1] - outro[1]) / (Math.hypot(a[0] - outro[0], a[1] - outro[1]) || 1), (b[0] + outro[0]) / 2, (b[1] + outro[1]) / 2); else this.desenha();
+      if (outro) this.amplia(Math.hypot(b[0] - outro[0], b[1] - outro[1]) / (Math.hypot(a[0] - outro[0], a[1] - outro[1]) || 1), (b[0] + outro[0]) / 2, (b[1] + outro[1]) / 2); else this.desliza();
     });
     tela.addEventListener('pointercancel', e => { dedos.delete(e.pointerId); quadro = this.caixote = null; if (leva) { solta(); leva = null; this.liga(); this.desenha(); } });
     tela.addEventListener('pointerup', e => {

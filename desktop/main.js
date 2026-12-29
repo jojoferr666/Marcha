@@ -80,11 +80,14 @@ ipcMain.handle('atualiza', async (ev, o) => {
 });
 // se a pessoa cancelar o fecho, a instalação fica para quando fechar
 app.on('will-quit', () => { if (aInstalar) spawn(aInstalar, ['--updated', '/S', '--force-run'], { detached: true, stdio: 'ignore' }).unref(); });
-ipcMain.on('doc', (_, p) => { if (/^(en\/)?[a-z]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
+ipcMain.on('doc', (_, p) => { if (/^(en\/)?[a-z-]+\.html(#[\w-]*)?$/.test(p)) cria(p); });
 ipcMain.on('menu', (_, m) => { menuP = m; Menu.setApplicationMenu(menu()); });
 ipcMain.on('estado', (ev, e) => { const o = edDe(ev); if (!o) return; Object.assign(o, { sujo: !!e.porGuardar, nome: String(e.nome), casa: !!e.casa, caminho: e.caminho ? String(e.caminho) : null }); o.j.setDocumentEdited(o.sujo); if (o.podeFechar && !o.sujo) o.j.close(); });
 ipcMain.on('pronto', async ev => { const o = edDe(ev); if (!o) return; o.pronta = true; for (const c of o.porAbrir.splice(0)) try { o.casa = false; ev.sender.send('abrir', await leFicheiro(c)); } catch (e) { dialog.showErrorBox('Não consegui abrir o ficheiro', `${c}\n${e.message}`); } });
 ipcMain.on('janelaP', (_, id, tut) => { abreEditor(id ? `?projeto=${encodeURIComponent(id)}` : tut ? `?tutorial=${encodeURIComponent(tut)}` : ''); });
+ipcMain.on('ecra', ev => { const j = doPedido(ev); j?.setFullScreen(!j.isFullScreen()); });
+ipcMain.handle('zstd', (_, b) => { const z = require('node:zlib'); return z.zstdCompressSync(b, { params: { [z.constants.ZSTD_c_compressionLevel]: 6, [z.constants.ZSTD_c_contentSizeFlag]: 1 }, pledgedSrcSize: b.length }); }); // o jogo gravado do NIMBY Rails
+ipcMain.on('sair', () => { for (const j of [...editores.keys()]) j.close(); }); // cada janela pergunta se há alterações por guardar
 ipcMain.on('foca', ev => { const j = doPedido(ev); if (j) mostraJ(j); });
 
 // Os menus vêm da página, para serem os mesmos do site: [{ label, itens: ['-' | { titulo } | { t, k, id }] }]
@@ -92,12 +95,12 @@ function menu() {
   const mac = process.platform === 'darwin', tecla = k => k && k.replace('Ctrl', 'CmdOrCtrl').replace('⌘', 'CmdOrCtrl').replace('⌥', 'Alt').replace('⇧', 'Shift') || undefined, manda = id => () => (BrowserWindow.getFocusedWindow() ?? [...editores.keys()].at(-1))?.webContents.send('menu', id);
   // os atalhos só se mostram: quem os apanha é a página, que sabe quando se está a escrever num campo
   const item = i => i === '-' ? { type: 'separator' } : i.titulo ? { label: i.titulo, enabled: false } : { label: String(i.t), accelerator: tecla(i.k), registerAccelerator: false, click: manda(String(i.id)) };
-  const ms = (menuP ?? []).map((m, k) => ({ label: m.label, submenu: [...m.itens.map(item), ...(k === 0 ? [{ type: 'separator' }, { role: mac ? 'close' : 'quit', label: mac ? 'Fechar' : 'Sair' }] : k === 1 && mac ? [{ type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }] : k === 3 ? [{ type: 'separator' }, { role: 'togglefullscreen', label: 'Janela em ecrã inteiro' }] : [])] }));
+  const ms = (menuP ?? []).map((m, k) => ({ label: m.label, submenu: [...m.itens.map(item), ...(k === 1 && mac ? [{ type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }] : [])] }));
   return Menu.buildFromTemplate([...(mac ? [{ role: 'appMenu' }] : []), ...(ms.length ? ms : [{ role: 'quit', label: 'Sair' }])]);
 }
 
 function cria(pagina) {
-  const j = new BrowserWindow({ width: 1360, height: 860, minWidth: 480, minHeight: 420, backgroundColor: '#11171A', icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
+  const j = new BrowserWindow({ width: 1360, height: 860, minWidth: 480, minHeight: 420, backgroundColor: '#11171A', autoHideMenuBar: true /* está tudo na faixa; Alt mostra os menus */, icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
   j.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('marcha://app/editor/')) return { action: 'allow', overrideBrowserWindowOptions: { width: 1000, height: 700, autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } } }; if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   j.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('marcha://app/')) { e.preventDefault(); if (/^https:/.test(url)) shell.openExternal(url); } });
   j.loadURL('marcha://app/' + pagina); return j;

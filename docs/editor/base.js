@@ -10,7 +10,7 @@ const PC = window.marchaPC ?? null, DROID = window.marchaAndroid ?? null; // apl
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform), hojeIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ---- definições do aparelho ----
-const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true, preso: false, faixa: 'alta', lados: null };
+const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true, preso: false, faixa: 'alta', lados: null, arruma: [] };
 const APP = { ...APP0, ...(() => { try { return JSON.parse(localStorage.getItem('marcha-app')) ?? {}; } catch { return {}; } })() };
 function poeApp(d) { Object.assign(APP, d); try { localStorage.setItem('marcha-app', JSON.stringify(APP)); } catch { /* sem espaço ou sem permissão: vale só até fechar */ } vesteApp(); }
 function vesteApp() { const r = document.documentElement; APP.tema === 'sistema' ? delete r.dataset.theme : r.dataset.theme = APP.tema === 'claro' ? 'light' : 'dark'; r.style.setProperty('--zoom', APP.letra / 100); window.aoVestir?.(); }

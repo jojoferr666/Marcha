@@ -13,8 +13,8 @@ android {
         applicationId = "pt.marcha.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10 // sobe um número em cada versão que partilhares
-        versionName = "4.0.0"
+        versionCode = 11 // sobe um número em cada versão que partilhares
+        versionName = "4.1.0"
     }
     // Assinar sem o Android Studio (no GitHub, por exemplo): a chave e as palavras-passe vêm do ambiente, nunca deste ficheiro
     val chave = System.getenv("MARCHA_CHAVE")
@@ -30,6 +30,8 @@ android {
 
     // o editor, os exemplos e a documentação são os mesmos do site
     sourceSets["main"].assets.srcDirs("../../docs")
+    // os vídeos com voz são grandes: a aplicação vê-os no site
+    androidResources { ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!essencial-*:!avancado-*" }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
