@@ -28,10 +28,11 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | **Comparar** | Dois horários, ou duas semanas do mesmo, lado a lado: pontualidade, conflitos, velocidade, composições e tempos de viagem. |
 | **Documentos** | Horário de estação, gráfico, fascículo do maquinista, tabela da linha, horário de composição, folhas de turno, desvios, relatório de tempos, chegadas, horário de bolso, aviso de obras, mapa de linhas, folha do parque e folha da composição. |
 | **Extensões** | Ficheiros `.marcha`, só com dados, em sete pastas: modelos para imprimir, material, pessoal, aspeto do gráfico, redes, cenários e valores. 58 já vêm feitas, e há mais no site. |
-| **Dados** | Lê `.fpl`, CSV, Excel, GTFS (de qualquer tamanho, com vias, traçado e mais do que um no mesmo projeto; quando sai um novo, traz só o que mudou), OpenStreetMap, o registo europeu das linhas (RINF) e o NIMBY Rails: horário, mapa, jogo gravado e mods de comboios. Escreve `.fpl`, CSV, Excel, GTFS (com vias, acessos e traçado), GeoJSON, uma cópia do jogo do NIMBY Rails com o teu horário, PDF, HTML, SVG e PNG. |
+| **Dados** | Lê `.fpl`, CSV, Excel, GTFS (de qualquer tamanho, com vias, traçado e mais do que um no mesmo projeto; quando sai um novo, traz só o que mudou), OpenStreetMap, o registo europeu das linhas (RINF) e o NIMBY Rails. Escreve `.fpl`, CSV, Excel, GTFS (com vias, acessos e traçado), GeoJSON, PDF, HTML, SVG e PNG. |
+| **NIMBY Rails** | Traz o horário, o mapa, o jogo gravado, os resultados (`.tsv`) e os mods de comboios. Escreve uma cópia do jogo com as tuas horas, turnos, plataformas, nomes e etiquetas. Mostra o que aconteceu em cada dia, diz que comboios vão cheios e quantos faltam, e deixa experimentar outra frequência antes de mudares. A partir de um GTFS, desenha as vias e as estações em blueprint e depois cria as linhas, as listas e os turnos. Juntas ou tiras vias uma a uma ou por zonas, e vês as linhas em construção, planeadas, desativadas e demolidas. Escreve só na versão 1.20.5 do jogo. |
 | **Janelas** | Quantas quiseres: encostam às bordas e umas às outras, ou flutuam. Faixa de ferramentas completa ou numa linha, e painéis que mudam de lado. Guardas as tuas arrumações com um nome. |
-| **Comandos** | Um painel onde se escreve `moveTrain(13101, -4)` em vez de carregar, com `\help`, exemplos e o registo de tudo o que se fez, com as horas. |
-| **Aprender** | 67 tutoriais, 64 deles guiados dentro do editor, com a percentagem do que já fizeste, 12 vídeos curtos e [dois vídeos com voz](https://jojoferr666.github.io/Marcha/videos.html), por capítulos. |
+| **Comandos** | Um painel onde se escreve `moveTrain(13101, -4)` em vez de carregar, com `\help`, exemplos e o registo de tudo o que se fez, com as horas. Os que repetes juntam-se em botões teus. |
+| **Aprender** | 74 tutoriais, 71 deles guiados dentro do editor, com a percentagem do que já fizeste, 12 vídeos curtos e [dois vídeos com voz](https://jojoferr666.github.io/Marcha/videos.html), por capítulos. |
 | **Vários projetos** | Abre na página dos projetos. Cada projeto tem a sua janela, e fecha-se sem fechar o Marcha. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
@@ -61,7 +62,7 @@ docs/                 o site (é esta pasta que o GitHub Pages publica)
   documentacao.html   o manual
   comandos.html       manual do painel de comandos
   onde-esta.html      onde está cada função da 3.5.0
-  tutoriais.html      67 tutoriais
+  tutoriais.html      74 tutoriais
   exemplos.html       página dos exemplos
   extensoes.html      página das extensões; os ficheiros estão em extensoes/
   en/                 as mesmas páginas em inglês
@@ -90,7 +91,11 @@ Não há compilação nem bibliotecas: são ficheiros JavaScript simples, carreg
 | `material.js` | Serviços, veículos, composições, rotações, calendário, variantes, tempos de marcha |
 | `regras.js` | Regras de aspeto, verificações, atrasos, números da oferta |
 | `importa.js` | CSV, Excel, horário do NIMBY Rails, OpenStreetMap, comparação, ligação só para ver |
-| `nimby.js`, `fzstd.js` | NIMBY Rails: mods, mapa e jogo gravado, com a cópia de volta; a descompressão zstd |
+| `nimby.js`, `fzstd.js` | NIMBY Rails: mods, mapa e leitura rápida do jogo gravado; a descompressão zstd |
+| `jogo.js`, `copia.js`, `nojogo.js` | O jogo gravado, registo a registo; a escrita da cópia e a confirmação; o separador «Jogo do NIMBY Rails» |
+| `resultado.js`, `vigia.js`, `agulhas.js` | O `.tsv` com o que aconteceu; a pasta do jogo no Windows; as agulhas verdadeiras no Quadro |
+| `conselhos.js`, `normas.js` | Procura, lotação, frequência, «E se…?» e os botões com comandos; nomes e etiquetas |
+| `obra.js`, `criar.js`, `mlt.js` | Vias tiradas do OpenStreetMap ou do mapa do jogo, blueprints; linhas, listas e turnos; o leitor dos azulejos do mapa |
 | `gtfs.js` | Ler um GTFS aos pedaços e juntá-lo ao projeto: estações, traçado, vias, calendário |
 | `atualiza.js` | Trazer uma versão nova de um GTFS já importado; escrever um GTFS |
 | `pedidos.js`, `desafio.js` | O horário feito a partir de pedidos; os desafios e os pontos |
@@ -150,9 +155,9 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. Cria a etiqueta com o mesmo número e envia-a: `git tag v4.1.0` e `git push origin v4.1.0`.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v5.0.0` e `git push origin v5.0.0`.
 
-A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Uma etiqueta acabada em `-teste` (`v4.1.0-teste`) lança uma versão de teste, que as aplicações instaladas não propõem a ninguém. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
+A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Uma etiqueta acabada em `-teste` (`v5.0.0-teste`) lança uma versão de teste, que as aplicações instaladas não propõem a ninguém. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
 
 O `.apk` só sai assinado se o repositório tiver estes segredos, em **Settings › Secrets and variables › Actions**:
 
@@ -169,7 +174,7 @@ A página inicial do site e as aplicações encontram a última versão por esta
 
 ## Privacidade
 
-Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa e a procura do OpenStreetMap e para o registo europeu das linhas, e para as extensões do site, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto. Uma versão nova só se descarrega quando carregas em «Instalar agora».
+Os projetos ficam no teu aparelho. O Marcha não tem contas nem servidor. Só usa a internet para o mapa, a procura e as vias do OpenStreetMap, para o registo europeu das linhas e para as extensões do site, quando os pedes, e para perguntar ao GitHub qual é a última versão. Nas aplicações, essa pergunta desliga-se em Definições › Aspeto. Uma versão nova só se descarrega quando carregas em «Instalar agora».
 
 ## Licença
 
@@ -177,13 +182,32 @@ O código é livre, com a [licença MIT](LICENSE): podes usá-lo, mudá-lo e dis
 
 ## Créditos
 
-- Letra Barlow, licença SIL OFL 1.1 (`docs/editor/letras/`).
-- Ícones Lucide, licença ISC.
-- Mapas © contribuidores do OpenStreetMap, licença ODbL.
-- Descompressão zstd: [fzstd](https://github.com/101arrowz/fzstd), de Arjun Barrett, licença MIT (`docs/editor/fzstd.js`).
-- Voz dos vídeos: M02, uma voz inventada em português de Portugal, do [tiny-voca PT-PT](https://github.com/joseruimemory/tiny-voca-pt-pt) de José Rui, com licença Apache-2.0. É feito sobre o [tiny-voca](https://github.com/n4ze3m/tiny-voca) de Muhammed Nazeem. O modelo não vai dentro do Marcha.
-- O formato do jogo gravado do NIMBY Rails foi estudado com o [NIMBY Timetable Toolkit](https://github.com/adaihappyjan/NIMBY-Timetable-Toolkit), de adaihappyjan, licença MIT. O código do Marcha é próprio.
-- O Marcha não pertence ao NIMBY Rails, à Weird and Wry nem à Steam, e não tem o apoio deles. Os mods são dos autores deles.
-- Formato `.fpl` do FPLedit e do JTrainGraph. O Marcha não usa o código deles nem lhes pertence.
+O texto completo das licenças do código está em [LICENCAS.txt](docs/editor/LICENCAS.txt). Na aplicação, a mesma lista está em Definições › Sobre › Ver os créditos.
+
+**Código e letra de outros, dentro do Marcha**
+
+- [fzstd](https://github.com/101arrowz/fzstd), de Arjun Barrett, licença MIT: abre os jogos gravados (`docs/editor/fzstd.js`).
+- [@maplibre/mlt](https://github.com/maplibre/maplibre-tile-spec) 1.2.1, do MapLibre, licenças MIT e Apache-2.0: lê o mapa do jogo (`docs/editor/mlt.js`).
+- Ícones [Lucide](https://lucide.dev), licença ISC.
+- Letra [Barlow](https://github.com/jpt/barlow), de Jeremy Tribby, licença SIL OFL 1.1 (`docs/editor/letras/`).
+
+**Dados**
+
+- Mapas e vias © contribuidores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença ODbL. O mapa do jogo segue a organização do [OpenMapTiles](https://openmaptiles.org).
+- O mapa do Marcha é feito em [Marcha-mapas](https://github.com/jojoferr666/Marcha-mapas), com as cópias por país da [Geofabrik](https://download.geofabrik.de) e, para as linhas demolidas, com o [OpenHistoricalMap](https://www.openhistoricalmap.org).
+- Vias, rampas, curvas e velocidades: [RINF](https://rinf.data.era.europa.eu), da Agência Ferroviária da União Europeia e dos gestores das redes.
+
+**Formatos e ideias, sem usar o código deles**
+
+- [FPLedit](https://fahrplan.manuelhu.de) e [JTrainGraph](https://sourceforge.net/projects/jtraingraph/): o ficheiro `.fpl` e o horário em gráfico.
+- [Rail Graph](https://railgraph.app): escrever estações depressa. [StellwerkSim](https://www.stellwerksim.de): o Quadro com a rede toda.
+- [NIMBY Timetable Toolkit](https://github.com/adaihappyjan/NIMBY-Timetable-Toolkit), de adaihappyjan, licença MIT: serviu para estudar o formato do jogo gravado.
+- [Turnout](https://github.com/SuperManifolds/Turnout), de Alex Sørlie, licença MIT: criar vias do jogo a partir do mapa, e o formato dos blueprints.
+- NIMBY Timetable Planner: parte dos resultados e dos conselhos, com autorização do autor para servir de inspiração.
+- [Ferramentas de mheinzerling](https://mheinzerling.de/nimby): comparar o tempo que os passageiros esperam com o do horário.
+
+**Voz dos vídeos**: M02, uma voz inventada em português de Portugal, do [tiny-voca PT-PT](https://github.com/joseruimemory/tiny-voca-pt-pt) de José Rui, com licença Apache-2.0. É feito sobre o [tiny-voca](https://github.com/n4ze3m/tiny-voca) de Muhammed Nazeem. O modelo não vai dentro do Marcha.
+
+O Marcha não pertence a nenhum destes projetos, nem ao NIMBY Rails, à Weird and Wry ou à Steam, e não tem o apoio deles. Os mods são dos autores deles.
 
 As estações de alguns exemplos são reais. Os horários são inventados.

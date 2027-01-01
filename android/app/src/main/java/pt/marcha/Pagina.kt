@@ -51,6 +51,8 @@ fun WebView.prepara(cliente: Cliente): WebView = apply {
     settings.allowFileAccess = false
     settings.allowContentAccess = false
     settings.setSupportMultipleWindows(false)
+    // o OpenStreetMap pede para se saber que programa está a usar os mapas dele
+    settings.userAgentString += " Marcha/${context.packageManager.getPackageInfo(context.packageName, 0).versionName} (+https://github.com/jojoferr666/Marcha)"
     webViewClient = cliente
 }
 

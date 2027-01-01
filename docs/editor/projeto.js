@@ -122,7 +122,7 @@ class Projeto {
     // t0 e t1: chegada e partida, calculadas pela distância onde o ficheiro não tem hora
     let s = 0; par.forEach((p, k) => { p.s = s += k ? this.dist(par[k - 1].e, p.e) : 0; p.t0 = p.a ?? p.d; p.t1 = p.d ?? p.a; });
     for (let k = 1, q = 0; k < par.length; k++) if (par[k].t0 !== null) {
-      for (let j = q + 1; j < k; j++) if (par[q].t1 !== null) par[j].t0 = par[j].t1 = par[q].t1 + (par[k].t0 - par[q].t1) * (par[j].s - par[q].s) / (par[k].s - par[q].s || 1);
+      const w = this.def.passaM && k - q > 1 ? this.pesosPassa(par.slice(q, k + 1).map(p => p.e)) : null; for (let j = q + 1; j < k; j++) if (par[q].t1 !== null) par[j].t0 = par[j].t1 = par[q].t1 + (par[k].t0 - par[q].t1) * (w ? w[j - q] : (par[j].s - par[q].s) / (par[k].s - par[q].s || 1));
       q = k;
     }
     const dv = V?.dias?.[a('id')], busB = a('marcha-bus') === '1', bus = V?.bus?.[a('id')] ?? busB;
@@ -141,7 +141,7 @@ class Projeto {
 
   // ---- alterações: ou ficam completas ou não mexem em nada ----
   edita(f, nome = 'Alteração') {
-    if (this.dentro) { const r = f(); this.guardaPerc(); this.gravaM(); this.le(); return r; } // dentro de um lote: conta como um só passo
+    if (this.dentro) { const r = f(); if (this.adia) return r; this.guardaPerc(); this.gravaM(); this.le(); return r; } // dentro de um lote: conta como um só passo
     const antes = this.texto;
     try {
       // repetições ligadas do FPLedit passam a comboios soltos, senão ele voltava a calculá-las por cima do que aqui se mudar
@@ -152,6 +152,8 @@ class Projeto {
   }
   // várias alterações que se anulam de uma vez. Dentro de f os objetos mudam a cada passo: volta a procurá-los pelo id.
   lote(nome, f) { return this.edita(() => { const era = this.dentro; this.dentro = true; try { return f(); } finally { this.dentro = era; } }, nome); }
+  // muitas escritas seguidas que não dependem umas das outras: lê-se o projeto só no fim, e não a cada uma
+  seguidas(f) { const era = this.adia; this.adia = true; try { return f(); } finally { this.adia = era; } }
   gravaM() {
     const t = JSON.stringify(this.m); if (t === this.mTexto) return;
     if (!this.xM) this.xM = this.novo('marcha', this.raiz, { v: '2' }); this.xM.setAttribute('dados', t);
@@ -594,7 +596,7 @@ function textoConflito(f) {
 }
 
 // definições do projeto e os valores de origem
-const DEF = { arred: 30, cap: { antes: 60, depois: 30, tipo: 'mista' }, segundos: true, virada: 0, vel: 60, espera: 30, inversao: 300, passo: 2, esquerda: false, sep: 0, cruz: 0, vaga: 0, agu: 60, crit: 900, transb: 180, itin: 0, manobra: 300, semRot: 'fica', passa: { regra: 'horario', ord: null, exc: [] },
+const DEF = { arred: 30, cap: { antes: 60, depois: 30, tipo: 'mista' }, segundos: true, virada: 0, vel: 60, espera: 30, inversao: 300, passo: 2, esquerda: false, sep: 0, cruz: 0, vaga: 0, agu: 60, crit: 900, transb: 180, itin: 0, passaM: false, modo: 'real', paradoMax: 120, manobra: 300, semRot: 'fica', passa: { regra: 'horario', ord: null, exc: [] },
   regras: { frente: true, alcanca: true, vias: true, via: true, agulha: true, cantao: true, sep: true, fechada: true, dados: true, material: true, rotacoes: true, transbordos: true },
   graf: { vert: false, igual: false, vias: false, linhas: 0, titulo: '', de: null, ate: null, ligacoes: true, km: true, foraPercurso: true, cantoes: false, numeros: 'meio' },
   doc: { empresa: '', logo: '', letra: 'Barlow', margem: 10, papel: 'A4', deitado: false, css: {}, modelo: {} } };

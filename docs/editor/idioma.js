@@ -871,7 +871,7 @@ const EN = {
 "Estações com mais paragens": "Stations with most stops",
 "Paragens": "Stops",
 "Conflitos": "Conflicts",
-"Dados": "Records",
+"Dados": "Data",
 "Ligações": "Connections",
 "Verificações": "Checks",
 "Regras e margens": "Rules and margins",
@@ -3213,7 +3213,7 @@ const EN = {
 "Mudar o horário e voltar ao jogo": "Change the timetable and go back to the game",
 "Comboios dos mods do NIMBY Rails": "Trains from NIMBY Rails mods",
 "Ver no vídeo": "Watch in the video",
-"No jogo: Company and Accounting, Info, Export Timetables. Aqui: Dados, Horário, mapa e jogo. «Faz por mim» abre uma rede inventada.": "In the game: Company and Accounting, Info, Export Timetables. Here: Data, Timetable, map and game. \"Do it for me\" opens a made-up network.",
+"No jogo: Company and Accounting, Info, Export Timetables. Aqui: NIMBY Rails, Horário, mapa e jogo. «Faz por mim» abre uma rede inventada.": "In the game: Company and Accounting, Info, Export Timetables. Here: NIMBY Rails, Timetable, map and game. \"Do it for me\" opens a made-up network.",
 "Caminhos do Vale": "Vale Railways",
 "Abre os três ficheiros": "Open the three files",
 "O horário, o mapa e o jogo gravado entram juntos: escolhe os três, ou um .zip com eles. «Faz por mim» usa um exemplo inventado.": "The timetable, the map and the saved game come in together: pick all three, or a .zip with them. \"Do it for me\" uses a made-up example.",
@@ -3221,12 +3221,12 @@ const EN = {
 "O traçado é o das vias do jogo: dupla até Ribeira Alta, única daí para cima. Cada comboio trouxe a composição dele.": "The route is that of the tracks in the game: double as far as Ribeira Alta, single beyond. Each train brought its trainset.",
 "Escolhe um comboio e acerta a partida. «Faz por mim» atrasa o primeiro cinco minutos.": "Pick a train and set its departure. \"Do it for me\" makes the first one five minutes later.",
 "Vê o que vai para o jogo": "See what goes to the game",
-"Em Dados, Jogo do NIMBY Rails. Em cima está o que muda na cópia. Em baixo, o que não pode ir, e porquê.": "In Data, NIMBY Rails game. At the top is what changes in the copy. At the bottom, what cannot go, and why.",
+"Em NIMBY Rails, Jogo do NIMBY Rails. Em cima está o que muda na cópia. Em baixo, o que não pode ir, e porquê.": "In NIMBY Rails, NIMBY Rails game. At the top is what changes in the copy. At the bottom, what cannot go, and why.",
 "Grava a cópia": "Save the copy",
 "Sai um ficheiro novo, com « - Marcha» no nome. O teu jogo fica como estava. Põe a cópia ao lado dos outros jogos gravados e abre-a no jogo. A deste exemplo não abre: é inventada.": "You get a new file, with \" - Marcha\" in its name. Your game stays as it was. Put the copy next to your other saved games and open it in the game. This example's copy will not open: it is made up.",
 "Comboios de mods": "Trains from mods",
 "Abre os mods": "Open the mods",
-"Em Dados, Material dos mods. Podes dar um .zip com muitas pastas, ou a pasta dos mods da Steam. «Faz por mim» usa quatro mods inventados.": "In Data, Stock from mods. You can give a .zip with many folders, or the Steam mods folder. \"Do it for me\" uses four made-up mods.",
+"Em NIMBY Rails, Material dos mods. Podes dar um .zip com muitas pastas, ou a pasta dos mods da Steam. «Faz por mim» usa quatro mods inventados.": "In NIMBY Rails, Stock from mods. You can give a .zip with many folders, or the Steam mods folder. \"Do it for me\" uses four made-up mods.",
 "Escolhe": "Choose",
 "O mod das casas ficou de fora, porque não tem comboios. Procura pelo nome e põe o visto nos que queres.": "The houses mod was left out, because it has no trains. Search by name and tick the ones you want.",
 "O trator não diz o que é: escolhe Locomotiva. A potência dele vinha mil vezes maior, e foi corrigida. Carrega em Trazer.": "The shunter does not say what it is: choose Locomotive. Its power was a thousand times too high, and was corrected. Press Bring in.",
@@ -3358,6 +3358,791 @@ const EN = {
 "Vídeo: o essencial": "Video: the essentials",
 "Vídeo: avançado": "Video: advanced",
 "Dois vídeos com voz, do primeiro horário às funções avançadas": "Two narrated videos (in Portuguese), from the first timetable to the advanced functions",
+"Planta da estação no jogo": "Station plan in the game",
+"Agulhas do jogo": "Switches from the game",
+"Abre primeiro o jogo gravado, em Jogo do NIMBY Rails.": "Open the saved game first, in NIMBY Rails game.",
+"ponta de estação": "station end",
+"pontas de estação": "station ends",
+"Ficaram por descrever": "Left undescribed",
+"Não encontrei nenhuma estação com via dupla que desse para descrever.": "I found no station with double track that could be described.",
+"Como é no jogo": "How it is in the game",
+"Ver maior": "See larger",
+"A planta verdadeira, com as plataformas a amarelo. Os riscos finos são as outras vias.": "The real plan, with the platforms in yellow. The thin lines are the other tracks.",
+"Chega à esquerda": "Reaches the left",
+"Chega à direita": "Reaches the right",
+"Usar as agulhas do jogo": "Use the switches from the game",
+"NIMBY Rails: resultados do jogo (.tsv)…": "NIMBY Rails: game results (.tsv)…",
+"NIMBY Rails: pasta do jogo e Steam…": "NIMBY Rails: game folder and Steam…",
+"Agulhas do jogo no Quadro": "Switches from the game on the Board",
+"E se…? Outra frequência": "What if…? Another frequency",
+"Palavras explicadas": "Words explained",
+"Botões com comandos…": "Buttons with commands…",
+"Semana no jogo": "Week in the game",
+"vista: network, graph, timetable, board, trains, stations, checks, nodes, documents, rosters, shifts, yard, requests, challenge, punctuality, occupancy, weeks, settings, results, naming, advice, build…": "view: network, graph, timetable, board, trains, stations, checks, nodes, documents, rosters, shifts, yard, requests, challenge, punctuality, occupancy, weeks, settings, results, naming, advice, build…",
+"primeira partida, por exemplo 06:00": "first departure, for example 06:00",
+"Jogo e conselhos": "Game and advice",
+"Falta o resultado do jogo. Escreve importResults().": "The game results are missing. Write importResults().",
+"Viajam": "Travel",
+"Ficam para trás": "Left behind",
+"Querem ir": "Want to go",
+"Não cabem": "Do not fit",
+"Minutos perdidos por dia": "Minutes lost per day",
+"Nenhum troço é muito mais lento do que o resto.": "No section is much slower than the rest.",
+"O intervalo ou as horas não servem.": "The interval or the times do not work.",
+"Madrugada": "Early morning",
+"Ponta da manhã": "Morning peak",
+"Meio do dia": "Middle of the day",
+"Ponta da tarde": "Evening peak",
+"Noite": "Night",
+"Outra frequência": "Another frequency",
+"Por onde começar": "Where to start",
+"Quem vai para onde": "Who goes where",
+"Comboios cheios": "Full trains",
+"Frequência": "Frequency",
+"Troços lentos": "Slow sections",
+"Preços": "Prices",
+"Compras": "Purchases",
+"Mapa de quem quer ir para onde": "Map of who wants to go where",
+"Conselhos": "Advice",
+"Que conselho": "Which advice",
+"E se…?": "What if…?",
+"Para isto faz falta o resultado do jogo (.tsv).": "This needs the game results (.tsv).",
+"Escolher o .tsv": "Choose the .tsv",
+"Ver onde construir": "See where to build",
+"Há mais rotações do que comboios comprados no jogo.": "There are more rosters than trains bought in the game.",
+"Do que ajuda mais gente para o que ajuda menos. Muda uma coisa de cada vez, joga uns dias e volta a trazer o .tsv.": "From what helps most people to what helps fewest. Change one thing at a time, play a few days and bring the .tsv again.",
+"Sem o resultado do jogo, só olho para o horário. Com o .tsv, conto também com as pessoas.": "Without the game results I only look at the timetable. With the .tsv I count the people too.",
+"Não encontrei nada para melhorar com os dados que tenho.": "I found nothing to improve with the data I have.",
+"Quem quer ir para onde": "Who wants to go where",
+"Quem quer ir para onde, por dia": "Who wants to go where, per day",
+"É uma estimativa: quem fica para trás quer ir, mais ou menos, para onde foram os que entraram na mesma estação.": "This is an estimate: those left behind want to go, more or less, where the ones who boarded at the same station went.",
+"pessoas viajam": "people travel",
+"ficam para trás": "are left behind",
+"jogo gravado a afinar": "saved game refining it",
+"jogos gravados a afinar": "saved games refining it",
+"Linhas mais grossas: mais gente. Círculos maiores: mais gente fica para trás.": "Thicker lines: more people. Larger circles: more people left behind.",
+"Afinar com jogos gravados": "Refine with saved games",
+"A ler quem espera": "Reading who is waiting",
+"pessoa somada": "person added",
+"pessoas somadas": "people added",
+"Esquecer os jogos somados": "Forget the added games",
+"Quem espera no jogo": "Who is waiting in the game",
+"Quilómetros": "Kilometres",
+"Que comboios vão cheios": "Which trains run full",
+"Quantas pessoas queriam ir em cada comboio, troço a troço. O risco é a lotação; a vermelho, quem não cabe.": "How many people wanted to travel on each train, section by section. The line is the capacity; in red, those who do not fit.",
+"Ao longo do caminho": "Along the way",
+"Onde vai mais cheio": "Where it is fullest",
+"A composição certa": "The right trainset",
+"A composição certa para cada serviço": "The right trainset for each service",
+"A mais pequena que leva o troço mais cheio do pior comboio. Só proponho composições que estejam no projeto.": "The smallest one that carries the fullest section of the worst train. I only suggest trainsets that are in the project.",
+"Tem": "Has",
+"Proposta": "Suggestion",
+"Plataformas curtas": "Short platforms",
+"Nenhuma chega: mais comboios": "None is enough: more trains",
+"Está bem": "It is fine",
+"Cabe em todas": "Fits everywhere",
+"Abre o jogo gravado para ver": "Open the saved game to see",
+"Quantos comboios fazem falta": "How many trains are needed",
+"Quantos comboios fazem falta, por parte do dia": "How many trains are needed, by part of the day",
+"Há / eram precisos, com a composição de agora. A última coluna diz se a via aguenta mais, pelo método da UIC.": "There are / were needed, with the current trainset. The last column says whether the track can take more, by the UIC method.",
+"A via": "The track",
+"Diretos que fazem falta, transbordos demorados e serviços que valia a pena adiantar ou atrasar.": "Direct trains that are missing, slow changes, and services worth moving earlier or later.",
+"A ver todas as viagens": "Looking at every trip",
+"Procurar viagens más": "Look for bad trips",
+"A experimentar horários": "Trying timetables",
+"Experimentar deslocar serviços": "Try moving services",
+"Deslocar um serviço": "Move a service",
+"Viagem média antes": "Average trip before",
+"Melhorar ligações": "Improve connections",
+"comboio mudou": "train changed",
+"comboios mudaram": "trains changed",
+"Nenhum dos deslocamentos que experimentei melhora as viagens sem criar conflitos.": "None of the moves I tried improves the trips without creating conflicts.",
+"Diretos que mais gente aproveitava": "Direct trains that would help most people",
+"Diretos que faltam": "Missing direct trains",
+"Pessoas por dia": "People per day",
+"Transbordos": "Changes",
+"Direto": "Direct",
+"não há comboio": "there is no train",
+"Quem mais viaja já tem um bom comboio direto.": "Those who travel most already have a good direct train.",
+"Junta o .tsv para saber que pares têm gente.": "Add the .tsv to know which pairs have people.",
+"Transbordos demorados, só pelo horário": "Slow changes, from the timetable alone",
+"Espera maior": "Longest wait",
+"Onde": "Where",
+"Viagem média": "Average trip",
+"Nenhum transbordo passa de 15 minutos.": "No change takes more than 15 minutes.",
+"Onde se perde tempo": "Where time is lost",
+"Compara cada troço com a velocidade normal do mesmo serviço.": "Compares each section with the normal speed of the same service.",
+"Normal do serviço": "Normal for the service",
+"Passagens por dia": "Trains per day",
+"Nenhum troço é muito mais lento do que o resto do seu serviço.": "No section is much slower than the rest of its service.",
+"Viagens lentas para a distância": "Slow trips for the distance",
+"A referência é um carro: dez minutos, mais uma estrada 20% mais comprida a 80 km/h.": "The reference is a car: ten minutes, plus a road 20% longer at 80 km/h.",
+"Comparar com o carro": "Compare with the car",
+"Melhor comboio": "Best train",
+"Referência": "Reference",
+"Nenhuma viagem é muito mais lenta do que o carro.": "No trip is much slower than the car.",
+"Preço por quilómetro": "Price per kilometre",
+"Fazem falta o resultado do jogo (.tsv) e o jogo gravado, com os preços de cada linha.": "This needs the game results (.tsv) and the saved game, with the prices of each line.",
+"Preço de referência": "Reference price",
+"Preço no jogo": "Price in the game",
+"O preço novo vai na próxima cópia do jogo.": "The new price goes in the next copy of the game.",
+"Primeiro faltam lugares, e só depois se mexe no preço. O mínimo é o que faz cada viagem pagar a circulação. Não há preço ideal sem experimentar: sobe 10% numa linha, joga uma semana e compara.": "Seats come first, and only then the price. The minimum is what makes each trip pay for its running. There is no ideal price without trying: raise it 10% on one line, play a week and compare.",
+"Mínimo": "Minimum",
+"Preço verdadeiro": "Real price",
+"Experimentar": "Try",
+"o fixo já paga": "the fixed part already pays",
+"Pôr +10%": "Set +10%",
+"O preço fixo de cada linha está gravado no jogo, mas a janela dele não o mostra: não lhe toco.": "The fixed price of each line is stored in the game, but its window does not show it: I leave it alone.",
+"Não tem plataformas no jogo": "Has no platforms in the game",
+"Não tem sinais a menos de 1 km": "No signals within 1 km",
+"Onde construir": "Where to build",
+"Dou mais uma via a cada sítio com conflitos, um de cada vez, e conto o que sobra.": "I add one track to each place with conflicts, one at a time, and count what is left.",
+"A experimentar obras": "Trying works",
+"O horário não tem conflitos: não é preciso construir nada por causa dele.": "The timetable has no conflicts: nothing needs building because of it.",
+"Obra": "Works",
+"Conflitos que tira": "Conflicts removed",
+"Ficam": "Left",
+"Pôr no projeto": "Put in the project",
+"Uma via a mais num só sítio não tira nenhum conflito. Vê antes Resolver conflitos.": "One more track at a single place removes no conflict. Try Solve conflicts first.",
+"O que falta no jogo, estação a estação": "What is missing in the game, station by station",
+"O que falta": "What is missing",
+"Os comboios cabem em todas as plataformas onde param, e há sinais à volta das estações com três ou mais plataformas.": "The trains fit every platform where they stop, and there are signals around the stations with three or more platforms.",
+"Abre o jogo gravado para comparar as plataformas com os comboios.": "Open the saved game to compare the platforms with the trains.",
+"Nenhuma estação do jogo tem Depósito, Parque ou Oficina no nome: os comboios parados ficam nas plataformas.": "No station in the game has Depósito, Parque or Oficina in its name: idle trains stay at the platforms.",
+"Comboios que faltam": "Missing trains",
+"Uma composição por rotação. A coluna «Compradas» só conta as que vieram do jogo.": "One trainset per roster. The “Bought” column only counts those that came from the game.",
+"Compradas": "Bought",
+"Paradas": "Idle",
+"Faltam": "Missing",
+"Custam por dia": "Cost per day",
+"O projeto ainda não tem composições. Traz o jogo gravado, os mods ou uma extensão.": "The project has no trainsets yet. Bring the saved game, the mods or an extension.",
+"rotação ainda não diz": "roster does not yet say",
+"rotações ainda não dizem": "rosters do not yet say",
+"Não há rotações. Em Rotações, o Marcha faz a proposta com o mínimo de composições.": "There are no rosters. In Rosters, Marcha makes the proposal with the fewest trainsets.",
+"Escreve de quantos em quantos minutos, por exemplo 30.": "Write how many minutes between trains, for example 30.",
+"Escreve a primeira e a última partida, por exemplo 06:00 e 22:00.": "Write the first and last departure, for example 06:00 and 22:00.",
+"São comboios a mais: escolhe um intervalo maior.": "That is too many trains: choose a longer interval.",
+"Experimenta outra frequência num serviço e vê o que muda. O teu horário só se altera se carregares em Usar.": "Try another frequency on a service and see what changes. Your timetable only changes if you press Use.",
+"De quantos em quantos minutos": "Minutes between trains",
+"Primeira partida": "First departure",
+"Última partida": "Last departure",
+"Composições juntas em cada comboio": "Trainsets coupled on each train",
+"Como agora": "As now",
+"O dobro": "Double",
+"O triplo": "Triple",
+"Ver o que muda": "See what changes",
+"Numa terça-feira": "On a Tuesday",
+"Assim": "This way",
+"Composições a andar ao mesmo tempo": "Trainsets running at the same time",
+"Os comboios novos ficam sem rotação. Em Rotações, o Marcha volta a fazer a proposta.": "The new trains have no roster. In Rosters, Marcha makes the proposal again.",
+"Juntar composições muda os lugares desta conta. No projeto, escolhe a composição maior em Rotações.": "Coupling trainsets changes the seats in this sum. In the project, choose the longer trainset in Rosters.",
+"Horário mudado.": "Timetable changed.",
+"Cadência": "Regular interval",
+"Comboios a horas certas: de 30 em 30 minutos, por exemplo.": "Trains at fixed times: every 30 minutes, for example.",
+"Cantão": "Block section",
+"Um pedaço de via onde só pode estar um comboio de cada vez. Um sinal protege a entrada.": "A piece of track where there can only be one train at a time. A signal protects the entry.",
+"Agulha": "Switch",
+"O sítio onde uma via se divide em duas, ou duas se juntam.": "The place where one track splits in two, or two join.",
+"O andamento de um comboio: a que horas passa em cada sítio. Um gráfico de marchas mostra-as todas.": "The run of a train: what time it passes each place. A train graph shows them all.",
+"Marcha em vazio": "Empty run",
+"Um comboio sem passageiros, para levar o material de um lado para o outro.": "A train without passengers, to take the stock from one place to another.",
+"Minutos a mais no horário, para recuperar atrasos.": "Extra minutes in the timetable, to recover from delays.",
+"O tempo entre um comboio chegar ao fim da linha e a mesma composição voltar a sair.": "The time between a train reaching the end of the line and the same trainset leaving again.",
+"O dia ou a semana de uma composição: que comboios faz e onde dorme.": "The day or week of a trainset: which trains it does and where it sleeps.",
+"O trabalho de uma tripulação num dia. No NIMBY Rails, é o que uma composição faz na semana.": "The work of a crew in a day. In NIMBY Rails, it is what a trainset does in the week.",
+"No NIMBY Rails, as partidas que um turno segue. Nas normas de nomes, uma lista por número de comboio.": "In NIMBY Rails, the departures a shift follows. In the naming rules, one list per train number.",
+"Sublinha": "Subline",
+"No NIMBY Rails, uma parte de uma linha: um sentido, ou menos paragens. Copia as paragens da linha-mãe até a separares.": "In NIMBY Rails, a part of a line: one direction, or fewer stops. It copies the stops of the parent line until you separate it.",
+"Uma obra desenhada e ainda não construída. O jogo mostra o preço e os choques com estradas.": "Works drawn but not built yet. The game shows the price and the clashes with roads.",
+"Um comboio comprado e parado, sem horário.": "A train bought and stored, with no timetable.",
+"Resguardo": "Passing loop",
+"Uma via ao lado da principal, para um comboio deixar passar outro.": "A track beside the main one, to let another train pass.",
+"Transbordo": "Change",
+"Mudar de um comboio para outro.": "Moving from one train to another.",
+"Nó": "Node",
+"Uma estação onde os comboios de várias linhas se encontram à mesma hora.": "A station where trains from several lines meet at the same time.",
+"Locomotivas, carruagens e automotoras.": "Locomotives, coaches and multiple units.",
+"Um comboio com motor próprio, sem locomotiva.": "A train with its own engine, without a locomotive.",
+"Capacidade": "Capacity",
+"Quantos comboios cabem numa via. O método da UIC junta-os o mais que a segurança deixa e mede o tempo ocupado.": "How many trains fit on a track. The UIC method packs them as close as safety allows and measures the time used.",
+"O ficheiro onde os operadores põem o horário para as aplicações de viagens.": "The file where operators put the timetable for travel apps.",
+"A tabela de resultados que o NIMBY Rails exporta na contabilidade.": "The results table that NIMBY Rails exports from its accounting.",
+"As regiões da União Europeia. PT19 é o Centro de Portugal.": "The regions of the European Union. PT19 is the Centre of Portugal.",
+"Procurar uma palavra": "Search for a word",
+"Nenhuma palavra com esse nome.": "No word with that name.",
+"Botões com comandos": "Buttons with commands",
+"Uma lista de comandos com nome, que fica na faixa em Ferramentas. Escreve um comando por linha, como no painel de Comandos.": "A named list of commands, kept on the strip under Tools. Write one command per line, as in the Commands panel.",
+"Novo botão": "New button",
+"Comandos, um por linha": "Commands, one per line",
+"Dá um nome ao botão.": "Give the button a name.",
+"Escreve pelo menos um comando.": "Write at least one command.",
+"Esta linha já não está no jogo.": "This line is no longer in the game.",
+"Este horário já não está no jogo.": "This timetable is no longer in the game.",
+"Não sei ligar este comboio ao horário.": "I cannot link this train to the timetable.",
+"Não encontrei as etiquetas deste jogo.": "I could not find the tags of this game.",
+"Esta plataforma já não está no jogo.": "This platform is no longer in the game.",
+"Esta plataforma é curta demais para o jogo parar lá.": "This platform is too short for the game to stop there.",
+"Não consegui ler todos os horários deste jogo, e por isso não acrescento nenhum.": "I could not read every timetable in this game, so I add none.",
+"Não está em nenhuma rotação: não vai na cópia. Põe-no numa rotação, em Rotações.": "It is in no roster: it does not go in the copy. Put it in one, in Rosters.",
+"Já não faz as mesmas paragens da linha do jogo. Paragens diferentes são outra sublinha e outro número: cria um comboio novo com elas, e este fica como estava.": "It no longer makes the same stops as the line in the game. Different stops mean another subline and another number: create a new train with them, and this one stays as it was.",
+"Não há no jogo uma linha com estas paragens, por esta ordem. Cria a linha no jogo, ou em NIMBY Rails, Criar no jogo.": "The game has no line with these stops, in this order. Create the line in the game, or use Build in the game.",
+". Sai do «mothballed»": ". It leaves “mothballed”",
+". Escolhe no jogo o comboio que o faz": ". Choose in the game the train that does it",
+"Só esses comboios": "Only those trains",
+"Só esta sublinha": "Only this subline",
+"Todas as que copiam a paragem": "All that copy the stop",
+"Já não espera mais do que os outros: volta a ser uma ordem só.": "It no longer waits longer than the others: it is a single order again.",
+"A escrever as listas e os turnos…": "Writing the lists and shifts…",
+"Não há nada para criar: as linhas e os turnos já estão no jogo.": "There is nothing to create: the lines and shifts are already in the game.",
+"Mapa das vias escolhidas": "Map of the chosen tracks",
+"Criar no jogo": "Build in the game",
+"1. Vias e estações": "1. Tracks and stations",
+"2. Linhas e turnos": "2. Lines and shifts",
+"Passo": "Step",
+"Primeiro traz um horário com as posições das estações, por exemplo de um GTFS.": "First bring a timetable with the positions of the stations, for example from a GTFS.",
+"Do horário às vias": "From the timetable to the tracks",
+"Procuro no mapa as vias por onde passam estes comboios. Trago também a segunda via, os resguardos e as vias das estações, e escrevo tudo como blueprint numa cópia do teu jogo. És tu que mandas construir.": "I look on the map for the tracks these trains use. I also bring the second track, the passing loops and the station tracks, and write it all as a blueprint in a copy of your game. You decide when to build.",
+"As estações deste projeto não têm posição no mapa. Importa o GTFS, ou escreve as posições em Estações.": "The stations in this project have no position on the map. Import the GTFS, or write the positions in Stations.",
+"Que linhas": "Which lines",
+"De onde vêm as vias": "Where the tracks come from",
+"Do mapa do jogo, sem internet": "From the game’s own map, no internet",
+"Do OpenStreetMap, com internet": "From OpenStreetMap, with internet",
+"Procurar as vias": "Find the tracks",
+"Estas estações não têm posição no mapa.": "These stations have no position on the map.",
+"A procurar as vias": "Finding the tracks",
+"A ler o mapa do jogo…": "Reading the game’s map…",
+"A perguntar ao OpenStreetMap…": "Asking OpenStreetMap…",
+"Não encontrei nenhuma via nesta zona.": "I found no track in this area.",
+"A seguir as linhas…": "Following the lines…",
+"Carrega em cima de uma via.": "Click on a track.",
+"Não achei caminho": "No way found",
+"Usar o tracejado": "Use the dashed one",
+"Carrega no mapa…": "Click on the map…",
+"Marcar por onde passa": "Mark where it passes",
+"Tirar os pontos": "Remove the points",
+"Está bem assim": "It is fine like this",
+"de via": "of track",
+"Para veres primeiro": "To check first",
+"Achei um caminho para todos os troços, sem dúvidas.": "I found a way for every section, with no doubts.",
+"O que vem com o caminho": "What comes with the way",
+"Vias até (m do caminho)": "Tracks within (m of the way)",
+"Nas estações, até (m)": "At stations, within (m)",
+"Plataformas com (m)": "Platforms of (m)",
+"Parques e oficinas até (km)": "Yards and depots within (km)",
+"Vias de parque à volta do caminho": "Yard tracks around the way",
+"Tipo de via": "Track type",
+"Conforme a velocidade": "According to the speed",
+"Pôr os limites de velocidade do mapa": "Set the speed limits from the map",
+"Parques e oficinas perto": "Yards and depots nearby",
+"de vias": "of tracks",
+"sem ligação ao caminho": "not connected to the way",
+"Plataformas de cada estação": "Platforms of each station",
+"Criar a cópia do jogo": "Create the copy of the game",
+"Blueprint para os mods": "Blueprint for the mods folder",
+"Só o blueprint (.nrclip)": "Only the blueprint (.nrclip)",
+"Escolher outras linhas": "Choose other lines",
+"A cópia leva as vias e as estações. O blueprint da pasta de mods leva só as vias.": "The copy takes the tracks and the stations. The blueprint in the mods folder takes only the tracks.",
+"A escrever as vias": "Writing the tracks",
+"Cópia gravada. Abre-a no jogo, vê os choques com estradas, constrói o blueprint e grava. Depois volta aqui, ao passo 2.": "Copy saved. Open it in the game, check the clashes with roads, build the blueprint and save. Then come back here, to step 2.",
+"A escrever o blueprint": "Writing the blueprint",
+"As linhas, com tudo construído": "The lines, with everything built",
+"Escolhe o jogo que gravaste depois de construir. Ligo cada estação do horário à do jogo e escrevo o que falta: as linhas, uma lista por número de comboio e um turno por rotação.": "Choose the game you saved after building. I link each station of the timetable to the one in the game and write what is missing: the lines, one list per train number and one shift per roster.",
+"Este jogo ainda não tem estações. Faz primeiro o passo 1 e constrói.": "This game has no stations yet. Do step 1 first and build.",
+"Não está no jogo": "Not in the game",
+"ponto de via por construir": "track point not built yet",
+"pontos de via por construir": "track points not built yet",
+"linha nova": "new line",
+"linhas novas": "new lines",
+"Estações por ligar": "Stations to link",
+"Os comboios que lá param ficam de fora.": "The trains that stop there are left out.",
+"As linhas que vou criar": "The lines I will create",
+"Todas as linhas deste horário já estão no jogo. Escrevo só as listas e os turnos.": "Every line in this timetable is already in the game. I write only the lists and the shifts.",
+"Comprimento do comboio (m)": "Train length (m)",
+"Em via dupla, os comboios vão pela esquerda.": "On double track, trains run on the left.",
+"Em via dupla, os comboios vão pela direita. Muda-se em Definições, Circulação.": "On double track, trains run on the right. Change it in Settings, Running.",
+"Criar a cópia com linhas e turnos": "Create the copy with lines and shifts",
+"Outro jogo gravado": "Another saved game",
+"Escreve o comprimento do comboio em metros, entre 10 e 800.": "Write the train length in metres, between 10 and 800.",
+"A escrever as linhas": "Writing the lines",
+"A cópia está pronta": "The copy is ready",
+"linha e sublinha": "line or subline",
+"linhas e sublinhas": "lines and sublines",
+"Escreve na cópia do jogo: listas por número de comboio, turnos novos, plataformas, comboios, dias e tempos de paragem": "Writes in the copy of the game: lists by train number, new shifts, platforms, trains, days and dwell times",
+"Resultados do jogo (.tsv): atrasos, pessoas, lotação e dinheiro, com uma folha por semana": "Game results (.tsv): delays, people, occupancy and money, with one sheet per week",
+"Conselhos: quem quer ir para onde, que comboios vão cheios e quantos fazem falta": "Advice: who wants to go where, which trains run full and how many are needed",
+"E se…? Experimenta outra frequência e compara antes de mudar": "What if…? Try another frequency and compare before changing",
+"Do horário às vias: cria as vias e as estações no jogo, em blueprint, e depois as linhas e os turnos": "From the timetable to the tracks: creates tracks and stations in the game, as a blueprint, and then the lines and shifts",
+"Nomes e etiquetas do jogo com regras tuas": "Names and tags of the game with your own rules",
+"As plataformas e as agulhas de cada estação, tal como estão no jogo": "The platforms and switches of each station, just as they are in the game",
+"Aviso quando o jogo grava uma exportação, no Windows": "A notice when the game saves an export, on Windows",
+"Botões teus, cada um com uma lista de comandos": "Your own buttons, each with a list of commands",
+"Um grupo de tutoriais só para o NIMBY Rails": "A group of tutorials just for NIMBY Rails",
+"Horas de passagem pela marcha": "Passing times from the running times",
+"Onde o comboio não pára, a hora conta com o arranque e a travagem, em vez de uma média. Há menos avisos leves.": "Where a train does not stop, its time counts acceleration and braking, instead of an average. There are fewer light warnings.",
+"Como um comboio a sério": "Like a real train",
+"Como no NIMBY Rails": "As in NIMBY Rails",
+"No jogo não contam as rampas nem a resistência. Onde o jogo já disse quanto demora, vale o que ele disse.": "In the game, gradients and resistance do not count. Where the game has already said how long it takes, that is what counts.",
+"Material parado demais, a partir de": "Stock idle for too long, from",
+"Avisos do jogo: intervalos, material parado e rotações sem comboio": "Game warnings: intervals, idle stock and rosters without a train",
+"Código com licença MIT, © 2026 João Ferreira. Letras Barlow (SIL OFL 1.1). Ícones Lucide (ISC). Descompressão zstd: fzstd, de Arjun Barrett (MIT). Azulejos MLT: @maplibre/mlt, do MapLibre (MIT ou Apache 2.0). Mapas © contribuidores do OpenStreetMap (ODbL). O formato do jogo gravado do NIMBY Rails foi estudado com o NIMBY Timetable Toolkit, de adaihappyjan (MIT), e o dos blueprints com o Turnout, de Alex Sørlie (MIT). O NIMBY Timetable Planner inspirou parte dos resultados e dos conselhos, com autorização do autor. Lê e escreve o formato .fpl do FPLedit e do JTrainGraph, sem usar o código deles.": "MIT licensed code, © 2026 João Ferreira. Barlow typeface (SIL OFL 1.1). Lucide icons (ISC). zstd decompression: fzstd, by Arjun Barrett (MIT). MLT tiles: @maplibre/mlt, by MapLibre (MIT or Apache 2.0). Maps © OpenStreetMap contributors (ODbL). The NIMBY Rails saved game format was studied with the NIMBY Timetable Toolkit, by adaihappyjan (MIT), and the blueprint format with Turnout, by Alex Sørlie (MIT). The NIMBY Timetable Planner inspired part of the results and the advice, with its author’s permission. Reads and writes the .fpl format of FPLedit and JTrainGraph, without using their code.",
+"Alterar o jogo": "Change the game",
+"Aconselhar": "Advise",
+"Construir": "Build",
+"Resultados (.tsv)": "Results (.tsv)",
+"Pasta do jogo": "Game folder",
+"Agulhas no Quadro": "Switches on the Board",
+"Palavras": "Words",
+"Os meus botões": "My buttons",
+"Os teus botões com comandos": "Your own buttons with commands",
+"O que aconteceu no jogo": "What happened in the game",
+"Que comboios fazem falta": "Which trains are needed",
+"Experimentar outra frequência": "Try another frequency",
+"Nomes e etiquetas no jogo": "Names and tags in the game",
+"Um jogo novo a partir do horário": "A new game from the timetable",
+"Resultados do Vale": "Results of the Vale",
+"Traz o jogo e os resultados": "Bring the game and the results",
+"No jogo, em Company and Accounting, exporta a contabilidade (.tsv). Aqui, escolhe-a junto com o horário e o jogo gravado. «Faz por mim» usa o exemplo inventado.": "In the game, in Company and Accounting, export the accounts (.tsv). Here, choose it together with the timetable and the saved game. “Do it for me” uses the made-up example.",
+"Vê os dias": "See the days",
+"Quantas pessoas entraram, quantas desistiram e quanto atraso houve. Em cima escolhes os dias: todos, os úteis, o fim de semana ou um só.": "How many people boarded, how many gave up and how much delay there was. At the top you choose the days: all, weekdays, the weekend or just one.",
+"Vê onde se desiste": "See where people give up",
+"Escolhe Estações. Enseada e Serra Nova são as que mais gente deixam para trás: os comboios saem de lá cheios.": "Choose Stations. Cove and New Ridge leave most people behind: trains leave from there full.",
+"Compara com o que o Marcha previa": "Compare with what Marcha expected",
+"Em Previsto vês, estação a estação, os conflitos do horário ao lado do atraso que o jogo teve.": "In Expected you see, station by station, the conflicts of the timetable beside the delay the game had.",
+"Imprime a semana": "Print the week",
+"A Folha da semana cabe numa página: pessoas, atrasos, dinheiro e o que piorou desde a semana anterior.": "The Sheet of the week fits on one page: people, delays, money and what got worse since the week before.",
+"Conselhos para o Vale": "Advice for the Vale",
+"Os conselhos precisam do .tsv, para contarem com as pessoas. «Faz por mim» usa o exemplo inventado.": "The advice needs the .tsv, to count the people. “Do it for me” uses the made-up example.",
+"A lista vai do que ajuda mais gente para o que ajuda menos. Cada linha tem um botão que te leva aos números.": "The list goes from what helps most people to what helps fewest. Each line has a button that takes you to the numbers.",
+"Escolhe Quem vai para onde. As linhas mais grossas levam mais gente. Os círculos maiores são as estações onde mais gente fica para trás.": "Choose Who goes where. The thicker lines carry more people. The larger circles are the stations where most people are left behind.",
+"Escolhe Comboios cheios. O risco preto é a lotação. A vermelho está quem não cabe, troço a troço.": "Choose Full trains. The black line is the capacity. In red are those who do not fit, section by section.",
+"Quantos fazem falta": "How many are needed",
+"Escolhe Frequência. Cada par de números diz quantos comboios há e quantos eram precisos nessa parte do dia.": "Choose Frequency. Each pair of numbers says how many trains there are and how many were needed in that part of the day.",
+"E se houvesse mais comboios?": "What if there were more trains?",
+"Traz um horário": "Bring a timetable",
+"Serve qualquer projeto com comboios. «Faz por mim» usa a rede do Vale.": "Any project with trains will do. “Do it for me” uses the Vale network.",
+"Abre E se…?": "Open What if…?",
+"Está na faixa, em NIMBY Rails, Aconselhar. Escolhe o serviço que queres experimentar.": "It is on the strip, in NIMBY Rails, Advise. Choose the service you want to try.",
+"Vê o que muda": "See what changes",
+"Escreve de quantos em quantos minutos e carrega em Ver o que muda. A tabela põe o teu horário ao lado do outro. O teu ainda não mudou.": "Write how many minutes between trains and press See what changes. The table puts your timetable beside the other one. Yours has not changed yet.",
+"Usa, ou cancela": "Use it, or cancel",
+"Usar troca os comboios desse sentido. Se não gostares, Anular repõe-nos.": "Use replaces the trains in that direction. If you do not like it, Undo brings them back.",
+"Nomes e etiquetas": "Names and tags",
+"Traz o jogo": "Bring the game",
+"Os nomes que se mudam são os do jogo gravado: linhas, listas, turnos, comboios e estações. «Faz por mim» usa o exemplo inventado.": "The names that change are those of the saved game: lines, lists, shifts, trains and stations. “Do it for me” uses the made-up example.",
+"Vê o que não segue as regras": "See what does not follow the rules",
+"Cada linha diz o nome de agora e o que as regras propõem. Podes escrever outro. Só muda o que aceitares.": "Each line gives the current name and what the rules suggest. You can write another. Only what you accept changes.",
+"Vê as regras": "See the rules",
+"Escolhe Regras. Podes mudar os números de cada tipo de comboio, os códigos e as zonas. Ficam guardadas neste projeto.": "Choose Rules. You can change the numbers of each kind of train, the codes and the zones. They are kept in this project.",
+"Leva tudo para o jogo": "Take it all to the game",
+"O que aceitares aparece em Jogo do NIMBY Rails, junto com o resto. Vai na próxima cópia.": "What you accept appears in NIMBY Rails game, with everything else. It goes in the next copy.",
+"Abre Criar no jogo": "Open Build in the game",
+"Está na faixa, em NIMBY Rails, Construir. Serve qualquer horário com as estações no mapa, como o de um GTFS.": "It is on the strip, in NIMBY Rails, Build. Any timetable with its stations on the map will do, such as one from a GTFS.",
+"Procura as vias": "Find the tracks",
+"Escolhe as linhas e carrega em Procurar as vias. No Windows vêm do mapa do próprio jogo. No site e no Android vêm do OpenStreetMap, e é preciso internet.": "Choose the lines and press Find the tracks. On Windows they come from the game’s own map. On the site and on Android they come from OpenStreetMap, and you need internet.",
+"Revê o mapa": "Check the map",
+"A azul está o que vai ser construído, a amarelo as plataformas. Um tracejado vermelho é outro caminho parecido: escolhe qual dos dois. Podes também marcar um ponto por onde o comboio passa.": "In blue is what will be built, in yellow the platforms. A red dashed line is another similar way: choose one of the two. You can also mark a point where the train passes.",
+"Constrói no jogo": "Build in the game",
+"Criar a cópia do jogo põe tudo em blueprint. Abre-a no NIMBY Rails, vê os choques com estradas, constrói, põe sinais e grava.": "Create the copy of the game puts it all in as a blueprint. Open it in NIMBY Rails, check the clashes with roads, build, add signals and save.",
+"Volta para o passo 2": "Come back for step 2",
+"Escolhe o jogo que gravaste. O Marcha liga as estações pelo nome e escreve as linhas, uma lista por comboio e um turno por rotação.": "Choose the game you saved. Marcha links the stations by name and writes the lines, one list per train and one shift per roster.",
+"Abre Os meus botões": "Open My buttons",
+"Está em Ferramentas, no fim da faixa. Cada botão é uma lista de comandos com um nome.": "It is in Tools, at the end of the strip. Each button is a named list of commands.",
+"Escreve um": "Write one",
+"Carrega em Novo botão. Dá-lhe um nome e escreve um comando por linha, como no painel de Comandos: solveAll() e depois open(graph).": "Press New button. Give it a name and write one command per line, as in the Commands panel: solveAll() and then open(graph).",
+"Resolver e ver": "Solve and see",
+"O botão está na faixa, em Ferramentas. Um toque e corre tudo. Se um comando falhar, pára aí e diz qual foi.": "The button is on the strip, in Tools. One press runs everything. If a command fails, it stops there and says which one.",
+"Não consegui ler as vias deste jogo.": "I could not read the tracks of this game.",
+"Não encontrei neste jogo o sítio para escrever. Constrói nele uma estação e uma linha, grava e tenta outra vez.": "I could not find where to write in this game. Build a station and a line in it, save and try again.",
+"Não encontrei neste jogo o sítio para escrever. Constrói nele uma linha, grava e tenta outra vez.": "I could not find where to write in this game. Build a line in it, save and try again.",
+"Não consegui ler as estações deste jogo.": "I could not read the stations of this game.",
+"Não consegui ler as linhas deste jogo.": "I could not read the lines of this game.",
+"Não consegui ler os comboios deste jogo.": "I could not read the trains of this game.",
+"horário": "timetable",
+"Não consegui ler o estado das estações deste jogo.": "I could not read the state of the stations in this game.",
+"o jogo gravado é mais antigo ou mais novo do que o horário. Grava, exporta e importa os dois.": "the saved game is older or newer than the timetable. Save, export and import both.",
+"a lista tem ordens empilhadas.": "the list has stacked orders.",
+"Resultado (.tsv)": "Results (.tsv)",
+"Diz onde houve atrasos, quem ficou para trás e o que rende cada linha.": "Says where there were delays, who was left behind and what each line earns.",
+"Deixou de existir.": "No longer exists.",
+"É novo.": "It is new.",
+"Preço": "Price",
+"ninguém": "nobody",
+"Foi para «mothballed».": "Went to “mothballed”.",
+"Saiu do «mothballed».": "Left “mothballed”.",
+"Estação sem nome próprio": "Station without its own name",
+"o nome do mapa": "the name on the map",
+"Etiqueta": "Tag",
+"Menos": "Fewer",
+"Dois jogos": "Two games",
+"Espera mais numa estação": "Waits longer at a station",
+"Turnos novos": "New shifts",
+"Quem faz o turno": "Who does the shift",
+"Tempo de paragem da linha": "Dwell time of the line",
+"Plataformas": "Platforms",
+"O que ver": "What to see",
+"O que mudou entre dois jogos gravados": "What changed between two saved games",
+"Escolher outro": "Choose another",
+"Escolher o segundo jogo": "Choose the second game",
+"Qual": "Which",
+"Está tudo igual: linhas, listas, turnos, comboios, estações e etiquetas.": "Everything is the same: lines, lists, shifts, trains, stations and tags.",
+"comboio comprado": "train bought",
+"comboios comprados": "trains bought",
+"Quem faz cada rotação": "Who does each roster",
+"Troca o comboio de uma rotação e a cópia troca-o no turno do jogo. Se estiver em «mothballed», sai de lá. O Marcha não compra comboios.": "Change the train of a roster and the copy changes it in the shift of the game. If it is “mothballed”, it leaves there. Marcha does not buy trains.",
+"Viagens por semana": "Trips per week",
+"Comboio do jogo": "Train in the game",
+"· parado": "· idle",
+"Trocar o comboio": "Change the train",
+"Turno no jogo": "Shift in the game",
+"Sem turno": "No shift",
+"Parado («mothballed»)": "Idle (“mothballed”)",
+"A seguir o horário": "Following the timetable",
+"Este jogo não tem linhas.": "This game has no lines.",
+"Plataforma no jogo": "Platform in the game",
+"Paragens das linhas do jogo": "Stops of the lines in the game",
+"É uma sublinha. As paragens marcadas com «Copia» seguem a linha-mãe, e uma mudança aqui muda-as em todas as que copiam.": "This is a subline. Stops marked “Copy” follow the parent line, and a change here changes them on all that copy them.",
+"É uma linha-mãe: o que mudares aqui muda nas sublinhas que a copiam.": "This is a parent line: what you change here changes in the sublines that copy it.",
+"Também pode usar": "It can also use",
+"Copia": "Copy",
+"· curta": "· short",
+"Plataforma principal": "Main platform",
+"Se a principal estiver ocupada, o jogo escolhe uma destas.": "If the main one is taken, the game chooses one of these.",
+"Usar estas": "Use these",
+"Todas as que copiam": "All that copy",
+"Até onde vai a mudança": "How far the change goes",
+"Até onde vai a paragem": "How far the stop goes",
+"O ficheiro original não se altera. O que não aparecer aqui passa como está.": "The original file is not changed. What does not appear here goes through as it is.",
+"Muda a hora, os dias ou o tempo de paragem de um comboio, põe um comboio novo numa rotação, ou troca quem a faz. O que mudares aparece aqui.": "Change the time, the days or the dwell time of a train, put a new train in a roster, or change who does it. What you change appears here.",
+"A linha-mãe não leva barras.": "The parent line has no slashes.",
+"sem código": "no code",
+"O código é SERVIÇO-DESTINO, como U-COB.": "The code is SERVICE-DESTINATION, like U-COB.",
+"e de": "and of",
+"A sublinha é a linha-mãe, uma barra e ORIGEM-DESTINO.": "The subline is the parent line, a slash and ORIGIN-DESTINATION.",
+"O nome diz que é um horário e de que linha.": "The name says it is a timetable and of which line.",
+"O turno é da linha, e não do comboio.": "The shift belongs to the line, not to the train.",
+"A lista chama-se pelo número do comboio.": "The list is named after the train number.",
+"O nome é LETRAS SÉRIE NÚMERO, e a série tem de estar nas regras.": "The name is LETTERS SERIES NUMBER, and the series has to be in the rules.",
+"O nome longo é LETRAS SÉRIE NÚMERO; o curto é a série mais o número.": "The long name is LETTERS SERIES NUMBER; the short one is the series plus the number.",
+"A barra só serve para as sublinhas.": "The slash is only for sublines.",
+"Um depósito chama-se Depósito de…": "A depot is called Depósito de…",
+"Há outra estação com este nome.": "There is another station with this name.",
+"Depósito": "Depot",
+"Cruzamento": "Junction",
+"Interface": "Interchange",
+"Etiquetas": "Tags",
+"etiqueta muda": "tag changes",
+"etiquetas mudam": "tags change",
+"Nomes": "Names",
+"Isto é para projetos do NIMBY Rails": "This is for NIMBY Rails projects",
+"Importa o horário e o jogo gravado. Depois o Marcha mostra os nomes que não seguem as tuas regras e põe as etiquetas por ti.": "Import the timetable and the saved game. Then Marcha shows the names that do not follow your rules and puts the tags on for you.",
+"As regras dos nomes estão desligadas": "The naming rules are off",
+"Cada projeto tem as suas. Começa pelo modelo, inspirado na CP, e muda o que quiseres: serviços, códigos das estações, séries e a árvore de etiquetas.": "Each project has its own. Start from the template, inspired by CP, and change what you want: services, station codes, series and the tag tree.",
+"Começar com o modelo": "Start with the template",
+"Regras dos nomes": "Naming rules",
+"Por corrigir": "To correct",
+"O que vai para o jogo": "What goes to the game",
+"As regras deste projeto": "The rules of this project",
+"Uma por linha. Ficam gravadas no ficheiro do projeto.": "One per line. They are kept in the project file.",
+"Códigos das estações": "Station codes",
+"Primeiro número de cada linha": "First number of each line",
+"Árvore de etiquetas, com dois espaços por nível": "Tag tree, with two spaces per level",
+"Etiquetas que mudam de nome": "Tags that change name",
+"Turnos": "Shifts",
+"Horários": "Timetables",
+"Dar a cada estação a zona NUTS onde fica": "Give each station the NUTS zone where it is",
+"Voltar ao modelo": "Back to the template",
+"Voltar às regras do modelo?": "Go back to the rules of the template?",
+"As que escreveste neste projeto perdem-se.": "The ones you wrote in this project are lost.",
+"Desligar as regras": "Turn the rules off",
+"Falta o jogo gravado": "The saved game is missing",
+"Etiquetas do jogo": "Tags from the game",
+"Etiquetas que as regras dão a cada coisa": "Tags the rules give to each thing",
+"A zona sai da terra conhecida mais próxima: confirma as que ficam perto de outra região. O Marcha só acrescenta etiquetas; as que já lá estão ficam.": "The zone comes from the nearest known town: check the ones close to another region. Marcha only adds tags; those already there stay.",
+"Já vão na cópia": "Already in the copy",
+"Pôr estas etiquetas": "Put these tags",
+"Não pôr": "Do not put",
+"Nomes do jogo": "Names in the game",
+"nome não segue": "name does not follow",
+"nomes não seguem": "names do not follow",
+"Os nomes seguem todos as regras": "All the names follow the rules",
+"Só muda o que aceitares, e só na cópia do jogo.": "Only what you accept changes, and only in the copy of the game.",
+"nome aceite": "name accepted",
+"nomes aceites": "names accepted",
+"Esquecer os aceites": "Forget the accepted ones",
+"Com proposta": "With a suggestion",
+"Aceitar todos": "Accept all",
+"Hoje": "Now",
+"Passa a": "Becomes",
+"Aceitar": "Accept",
+"Só tu sabes": "Only you know",
+"O mapa do jogo está comprimido de uma maneira que não conheço.": "The game’s map is compressed in a way I do not know.",
+"Este ficheiro não é o mapa do NIMBY Rails.": "This file is not the NIMBY Rails map.",
+"O mapa deste jogo não é do tipo que eu leio. Usa o OpenStreetMap.": "This game’s map is not of the kind I can read. Use OpenStreetMap.",
+"Não consegui abrir o leitor do mapa do jogo.": "I could not open the reader for the game’s map.",
+"Não consegui ler o mapa do jogo.": "I could not read the game’s map.",
+"É área a mais de uma vez. Escolhe menos linhas.": "That is too large an area at once. Choose fewer lines.",
+"Não há vias perto: a estação fica por fazer.": "There are no tracks nearby: the station is left to do.",
+"As agulhas não deixam lugar para uma plataforma: faz esta estação no jogo.": "The switches leave no room for a platform: make this station in the game.",
+"Isto não é o ficheiro de resultados do NIMBY Rails (.tsv).": "This is not the NIMBY Rails results file (.tsv).",
+"Este ficheiro de resultados não tem nenhum dia completo. Joga um dia inteiro e exporta outra vez.": "This results file has no complete day. Play a whole day and export again.",
+"Resultado do jogo": "Game results",
+"os dois": "both",
+"só o Marcha": "only Marcha",
+"só o jogo": "only the game",
+"A rotação tem viagens, mas não diz que composição as faz.": "The roster has trips, but does not say which trainset does them.",
+"Resumo": "Summary",
+"Previsto e acontecido": "Expected and happened",
+"Média dos dias úteis": "Average of weekdays",
+"Média dos fins de semana": "Average of weekends",
+"Ainda não há resultados do jogo": "There are no game results yet",
+"No NIMBY Rails, abre Company and Accounting e exporta a contabilidade (.tsv). Aqui vês onde houve atrasos, quem ficou para trás e quanto rende cada linha.": "In NIMBY Rails, open Company and Accounting and export the accounts (.tsv). Here you see where there were delays, who was left behind and what each line earns.",
+"Resultado no jogo": "Results in the game",
+"Resultado": "Results",
+"Folha da semana": "Sheet of the week",
+"Juntar outro .tsv": "Add another .tsv",
+"O que aconteceu, por dia": "What happened, per day",
+"pessoas entraram em comboios": "people boarded trains",
+"desistiram ou ninguém as levou": "gave up or nobody took them",
+"das partidas foram com o comboio cheio": "of departures were with a full train",
+"de atraso médio por paragem": "of average delay per stop",
+"de saldo por dia": "of balance per day",
+"de compensações por dia": "of compensation per day",
+"Entraram": "Boarded",
+"Desistiram": "Gave up",
+"Atrasos por dia, em minutos": "Delays per day, in minutes",
+"Chegadas atrasadas": "Late arrivals",
+"Onde se desiste mais": "Where most people give up",
+"Desistem por dia": "Give up per day",
+"Entram por dia": "Board per day",
+"Onde há mais atraso": "Where there is most delay",
+"Minutos por dia": "Minutes per day",
+"Por paragem": "Per stop",
+"Estação a estação, por dia": "Station by station, per day",
+"Desistiram junta quem nunca teve um comboio que servisse e quem se perdeu a meio da viagem. O jogo paga uma compensação por cada um.": "Gave up adds those who never had a train that suited them and those who got lost halfway. The game pays compensation for each one.",
+"Chegaram": "Arrived",
+"Partidas": "Departures",
+"Cheias": "Full",
+"Atraso por paragem": "Delay per stop",
+"Compensações": "Compensation",
+"Quanto rende cada linha, por dia": "What each line earns, per day",
+"Pessoas para pagar a viagem: quantas têm de entrar para os bilhetes cobrirem a circulação. A compra dos comboios não conta.": "People to pay for the trip: how many have to board for the tickets to cover the running. Buying the trains does not count.",
+"Pessoas": "People",
+"Bilhetes": "Tickets",
+"Saldo": "Balance",
+"Viagens": "Trips",
+"Custo da viagem": "Cost of the trip",
+"Bilhete médio": "Average ticket",
+"Pessoas para a pagar": "People to pay for it",
+"As linhas sem viagens são as que não vieram na importação.": "Lines without trips are those that did not come in the import.",
+"Comboio a comboio, por dia": "Train by train, per day",
+"A andar": "Moving",
+"Parado nas estações": "Stopped at stations",
+"Parado em sinais": "Stopped at signals",
+"O que o Marcha previa e o que o jogo teve": "What Marcha expected and what the game had",
+"O .tsv só diz os atrasos por estação, e não por linha: comparo estação a estação. Conta como atraso a partir de 20 segundos por paragem.": "The .tsv only gives delays by station, not by line: I compare station by station. It counts as a delay from 20 seconds per stop.",
+"estações em que os dois dizem o mesmo": "stations where both say the same",
+"com atraso só no jogo": "with a delay only in the game",
+"com conflito só no Marcha": "with a conflict only in Marcha",
+"Atraso no jogo, por dia": "Delay in the game, per day",
+"Quem o diz": "Who says so",
+"Atraso só no jogo costuma ser um sinal, um cruzamento ou uma subida de passageiros que o Marcha não conhece. Conflito só no Marcha: o jogo trocou de plataforma ou tinha folga.": "A delay only in the game is usually a signal, a crossing or passengers boarding that Marcha does not know about. A conflict only in Marcha: the game changed platform or had slack.",
+"Contas por etiqueta": "Accounts by tag",
+"Das linhas": "Of lines",
+"Das estações": "Of stations",
+"Dos comboios": "Of trains",
+"Etiquetas de quê": "Tags of what",
+"Grupo": "Group",
+"Quantas": "How many",
+"No jogo, estas ainda não têm etiquetas. Podes pô-las em Nomes e etiquetas.": "In the game, these have no tags yet. You can put them on in Names and tags.",
+"Quem tem duas etiquetas conta nas duas. Para somar por serviço usa as linhas; por zona, as estações.": "Anything with two tags counts in both. To add up by service use the lines; by zone, the stations.",
+"Uma folha": "One sheet",
+"Ainda não há resultados do jogo. Junta o .tsv em Resultado no jogo.": "There are no game results yet. Add the .tsv in Results in the game.",
+"Por dia, em média": "Per day, on average",
+"Pessoas que entraram": "People who boarded",
+"Pessoas que desistiram": "People who gave up",
+"Partidas com o comboio cheio": "Departures with a full train",
+"Minutos de atraso": "Minutes of delay",
+"Linhas que mais rendem": "Lines that earn most",
+"Bilhetes por dia": "Tickets per day",
+"▲ melhorou, ▼ piorou.": "▲ better, ▼ worse.",
+"Quantas vias tem cada troço?": "How many tracks has each section?",
+"Um GTFS não diz quantas vias há, nem os limites de velocidade. O registo europeu da infraestrutura diz, em boa parte da Europa. Precisas de internet.": "A GTFS does not say how many tracks there are, or the speed limits. The European register of infrastructure does, in a good part of Europe. You need internet.",
+"Ver no registo": "See in the register",
+"Exportação nova do jogo": "New export from the game",
+"Trazer para este projeto": "Bring into this project",
+"O ficheiro já não está lá.": "The file is no longer there.",
+"A pasta do jogo": "The game folder",
+"Só na aplicação de Windows. No site e no Android, escolhe os ficheiros do jogo em NIMBY Rails, Horário, mapa e jogo.": "Only in the Windows app. On the site and on Android, choose the game files in NIMBY Rails, Timetable, map and game.",
+"Ainda não escolheste a pasta. O jogo costuma usar Saved Games, Weird and Wry, NIMBY Rails.": "You have not chosen the folder yet. The game usually uses Saved Games, Weird and Wry, NIMBY Rails.",
+"A pasta do NIMBY Rails": "The NIMBY Rails folder",
+"Escolher a pasta": "Choose the folder",
+"Deixar de vigiar": "Stop watching",
+"Avisar quando o jogo gravar uma exportação": "Tell me when the game saves an export",
+"Somar quem espera nas estações sempre que o jogo gravar": "Add up who is waiting at stations every time the game saves",
+"Abrir o Marcha com o jogo": "Open Marcha with the game",
+"Na Steam: botão direito no NIMBY Rails, Propriedades, Opções de arranque. Cola lá esta linha. O Marcha não muda a Steam por ti.": "On Steam: right-click NIMBY Rails, Properties, Launch options. Paste this line there. Marcha does not change Steam for you.",
+"Copiar a linha": "Copy the line",
+"Linha copiada.": "Line copied.",
+"Liga as regras": "Turn the rules on",
+"Cada projeto tem as suas regras. Começar com o modelo traz umas inspiradas na CP, que depois mudas à tua vontade.": "Each project has its own rules. Start with the template brings some inspired by CP, which you then change as you like.",
+"agulhas": "switches",
+"agulha": "switch",
+"sublinha": "subline",
+"sublinhas": "sublines",
+"Comboio de referência": "Reference train",
+"Usar também nas sublinhas": "Use on the sublines too",
+"O jogo calcula a velocidade e os tempos entre estações com o comboio de referência. Uma sublinha pode ter um diferente do da linha-mãe.": "The game works out the speed and the times between stations with the reference train. A subline can have a different one from its parent line.",
+"Nenhum: escolho no jogo": "None: I will choose in the game",
+"É com ele que o jogo calcula a velocidade e os tempos entre estações. Uma linha ou uma sublinha pode ter outro: escolhe-o na tabela.": "The game uses it to work out the speed and the times between stations. A line or a subline can have another one: choose it in the table.",
+"Este jogo ainda não tem comboios comprados. Se comprares um antes deste passo, podes pô-lo como comboio de referência das linhas.": "This game has no trains bought yet. If you buy one before this step, you can set it as the reference train of the lines.",
+"O de cima": "The one above",
+"O da linha": "Same as the line",
+"Comprimento dos comboios sem referência (m)": "Length of trains with no reference (m)",
+"Linhas que ficam com o nome que têm, por palavras": "Lines that keep their name, by words",
+"Corrigir os tempos com o jogo": "Correct the times with the game",
+"Corrigir os tempos com o jogo…": "Correct the times with the game…",
+"Tempos do jogo": "Game times",
+"A comparar os tempos": "Comparing the times",
+"Nenhum comboio deste projeto faz as mesmas paragens de uma linha deste jogo.": "No train of this project makes the same stops as a line in this game.",
+"Os tempos já são iguais aos do jogo.": "The times are already the same as in the game.",
+"Tempos corrigidos. Vê nas Verificações se apareceu algum conflito.": "Times corrected. Look in Checks for any new conflict.",
+"Depois de abrires a cópia no jogo, grava-a lá e traz os tempos que o jogo calculou.": "After you open the copy in the game, save it there and bring the times the game worked out.",
+"No Marcha": "In Marcha",
+"Corrigir": "Correct",
+"Escolher via a via": "Choose track by track",
+"Toca numa via cinzenta para a juntar, ou numa azul para a tirar. Vai de uma agulha à outra, até 400 m para cada lado.": "Tap a grey track to add it, or a blue one to remove it. It goes from one switch to the next, up to 400 m each way.",
+"Falta uma via, ou há uma a mais? Muda-a tu no mapa.": "Is a track missing, or one too many? Change it yourself on the map.",
+"Juntar ou tirar vias": "Add or remove tracks",
+"Já está": "Done",
+"Voltar à escolha do Marcha": "Back to Marcha’s choice",
+"Para lá das pontas, pelo menos (m)": "Beyond the end stations, at least (m)",
+"Guardar o blueprint": "Save the blueprint",
+"Nome do blueprint": "Name of the blueprint",
+"Crio uma pasta com este nome dentro da pasta mods do NIMBY Rails.": "I create a folder with this name inside the NIMBY Rails mods folder.",
+"Vem num .zip, já dentro de uma pasta com este nome. Arrasta essa pasta para a pasta mods do NIMBY Rails.": "It comes in a .zip, already inside a folder with this name. Drag that folder into the NIMBY Rails mods folder.",
+"Escreve um nome.": "Write a name.",
+"Continuar em segundo plano": "Continue in the background",
+"Do OpenStreetMap, com internet, até 150 km": "From OpenStreetMap, online, up to 150 km",
+"Vou pedir-te o ficheiro osm400.pmtiles. Está na pasta do jogo, em resources, maps. O Marcha só o lê, e ele não sai do teu computador.": "I will ask you for the file osm400.pmtiles. It is in the game folder, in resources, maps. Marcha only reads it, and it does not leave your computer.",
+"São mais de 150 km. O servidor do OpenStreetMap é de voluntários: escolhe menos linhas de cada vez.": "That is more than 150 km. The OpenStreetMap server is run by volunteers: choose fewer lines at a time.",
+"São mais de 150 km. Usa o mapa do jogo, ou escolhe menos linhas de cada vez.": "That is more than 150 km. Use the game map, or choose fewer lines at a time.",
+"Toca numa via fina para a juntar, ou numa grossa para a tirar. Vai de uma agulha à outra, até 400 m para cada lado.": "Tap a thin track to add it, or a thick one to remove it. It goes from one switch to the next, up to 400 m each way.",
+"Mostrar na Rede": "Show on the Network",
+"Túneis e pontes": "Tunnels and bridges",
+"O OpenStreetMap recusou o pedido. Tenta mais tarde.": "OpenStreetMap refused the request. Try again later.",
+"A ler a lista de ficheiros…": "Reading the list of files…",
+"mod com comboios": "mod with trains",
+"mods com comboios": "mods with trains",
+"que não consegui ler": "that I could not read",
+"São mais de 20000 veículos ou composições. Escolhe menos mods de cada vez.": "That is more than 20000 vehicles or trainsets. Choose fewer mods at a time.",
+"Túnel": "Tunnel",
+"À superfície": "Surface",
+"Ponte ou viaduto": "Bridge or viaduct",
+"Primeiro procura as vias em Criar no jogo e carrega em «Mostrar na Rede».": "First find the tracks in Create in the game and press “Show on the Network”.",
+"Do mapa do Marcha, com internet: também planeadas, em construção e desativadas": "From Marcha’s map, online: also planned, under construction and disused",
+"A ler o mapa do Marcha…": "Reading Marcha’s map…",
+"Não há mais vias nesta zona.": "There are no more tracks in this area.",
+"Não há vias escolhidas nesta zona.": "There are no chosen tracks in this area.",
+"de via a mais.": "of track more.",
+"de via a menos.": "of track less.",
+"Via sem nome": "Track with no name",
+"Arrasta um retângulo no mapa: entram todas as vias que lá estão.": "Drag a rectangle on the map: every track in it comes in.",
+"Arrasta um retângulo no mapa: saem todas as vias que lá estão.": "Drag a rectangle on the map: every track in it goes out.",
+"Uma a uma": "One by one",
+"Juntar zona": "Add area",
+"Tirar zona": "Remove area",
+"Como escolher": "How to choose",
+"Anular a última": "Undo the last one",
+"Seguir também por vias que não estão em uso": "Also follow tracks that are not in use",
+"A cópia do jogo leva as vias e as estações. O blueprint leva só as vias: as estações pões tu no jogo.": "The copy of the game takes tracks and stations. The blueprint takes only the tracks: you place the stations in the game.",
+"Vias do mapa do jogo": "Tracks from the game’s map",
+"Vias do mapa do Marcha": "Tracks from Marcha’s map",
+"Vias do OpenStreetMap, de agora": "Tracks from OpenStreetMap, as of now",
+"Vias do OpenStreetMap": "Tracks from OpenStreetMap",
+"com dados de": "with data from",
+"O blueprint leva só as vias. As estações não vão: põe-las tu no jogo. Para as levar, usa «Criar a cópia do jogo».": "The blueprint takes only the tracks. Stations do not go: you place them in the game. To take them, use “Create the copy of the game”.",
+"Pedidos mais flexíveis: só espera o comboio que vai ser ultrapassado": "More flexible requests: only the train being overtaken waits",
+"O mapa das vias, com túneis, pontes, linhas planeadas e linhas antigas": "The track map, with tunnels, bridges, planned lines and old lines",
+"Mods de vários GB em segundos, e em segundo plano": "Mods of several GB in seconds, and in the background",
+"Créditos e licenças": "Credits and licences",
+"O que veio de outras pessoas: código, dados e ideias.": "What came from other people: code, data and ideas.",
+"Ver os créditos": "See the credits",
+"Código de outros que vai dentro do Marcha": "Other people’s code inside Marcha",
+"abre os jogos gravados. De Arjun Barrett, licença MIT": "opens saved games. By Arjun Barrett, MIT licence",
+"lê o mapa do jogo. Do MapLibre, licenças MIT e Apache 2.0": "reads the game’s map. By MapLibre, MIT and Apache 2.0 licences",
+"os ícones. Licença ISC": "the icons. ISC licence",
+"a letra. De Jeremy Tribby, licença SIL OFL 1.1": "the typeface. By Jeremy Tribby, SIL OFL 1.1 licence",
+"os mapas e as vias. © contribuidores do OpenStreetMap, licença ODbL": "maps and tracks. © OpenStreetMap contributors, ODbL licence",
+"a forma como o mapa do jogo está organizado": "how the game’s map is organised",
+"as linhas que já não existem": "lines that no longer exist",
+"as cópias do OpenStreetMap por país, com que se faz o mapa do Marcha": "the OpenStreetMap copies by country that Marcha’s map is made from",
+"vias, rampas, curvas e velocidades. Agência Ferroviária da União Europeia e gestores das redes": "tracks, gradients, curves and speeds. European Union Agency for Railways and network managers",
+"Formatos estudados, com código próprio": "Formats studied, with our own code",
+"FPLedit e JTrainGraph": "FPLedit and JTrainGraph",
+"o ficheiro .fpl": "the .fpl file",
+"o jogo gravado do NIMBY Rails. De adaihappyjan, licença MIT": "the NIMBY Rails saved game. By adaihappyjan, MIT licence",
+"o ficheiro dos blueprints e o mapa do jogo. De Alex Sørlie, licença MIT": "the blueprint file and the game’s map. By Alex Sørlie, MIT licence",
+"Ideias": "Ideas",
+"FPLedit, JTrainGraph e Rail Graph": "FPLedit, JTrainGraph and Rail Graph",
+"os horários em gráfico e a escrita rápida de estações": "train graphs and typing stations quickly",
+"o Quadro com a rede toda": "the Board with the whole network",
+"criar as vias do jogo a partir do mapa": "building the game’s tracks from the map",
+"parte dos resultados e dos conselhos, com autorização do autor": "part of the results and advice, with its author’s permission",
+"Ferramentas de mheinzerling": "Tools by mheinzerling",
+"comparar o tempo que os passageiros esperam com o do horário": "comparing how long passengers wait with the timetable",
+"O código do Marcha é livre, com licença MIT, © 2026 João Ferreira. Isto é o que veio de outras pessoas. O Marcha não pertence a nenhum destes projetos, nem ao NIMBY Rails, e não tem o apoio deles.": "Marcha’s code is free, under the MIT licence, © 2026 João Ferreira. This is what came from other people. Marcha does not belong to any of these projects, nor to NIMBY Rails, and is not endorsed by them.",
+"Texto completo das licenças": "Full text of the licences",
+"Não consegui fazer um horário sem conflitos com estes pedidos. Deixa cada comboio mudar mais uns minutos, em Mais, dentro do pedido. Ou pede menos comboios, ou põe mais vias.": "I could not make a timetable without conflicts from these requests. Let each train change by a few more minutes, under More, inside the request. Or ask for fewer trains, or add tracks.",
+"As vias no mapa: zonas e linhas antigas": "The tracks on the map: areas and old lines",
+"Variante de Ribeira Alta": "Ribeira Alta bypass",
+"Ramal do Parque Industrial": "Industrial estate branch",
+"Ramal das Minas": "Mines branch",
+"Linha velha do Cruzeiro": "Old Cruzeiro line",
+"Ramal do Porto (1905–1972)": "Harbour branch (1905–1972)",
+"Serve qualquer horário com as estações no mapa, como o de um GTFS. «Faz por mim» usa a rede inventada do Vale.": "Any timetable with its stations on the map will do, such as one from a GTFS. “Do it for me” uses the made-up Vale network.",
+"Em NIMBY Rails, Criar no jogo. Escolhes as linhas e de onde vêm as vias: do mapa do teu jogo, sem internet, ou do mapa do Marcha. «Faz por mim» usa um mapa inventado.": "Under NIMBY Rails, Build in the game. Choose the lines and where the tracks come from: your game’s map, offline, or Marcha’s map. “Do it for me” uses a made-up map.",
+"Lê o mapa": "Read the map",
+"As linhas grossas vão ser construídas: roxo é túnel, azul é à superfície, laranja é ponte. A amarelo estão as plataformas. Um tracejado vermelho é outro caminho parecido.": "Thick lines will be built: purple is a tunnel, blue is on the surface, orange is a bridge. Platforms are yellow. Red dashes are another similar way.",
+"Leva para o jogo": "Take it to the game",
+"Criar a cópia do jogo leva as vias e as estações em blueprint. Blueprint para os mods leva só as vias. No jogo, vês os choques com estradas, constróis, pões os sinais e compras um comboio de cada tipo.": "Create the copy of the game takes tracks and stations as a blueprint. Blueprint for the mods folder takes only the tracks. In the game, check the clashes with roads, build, add the signals and buy one train of each type.",
+"Escolhe o jogo que gravaste e o comboio de referência de cada linha. O Marcha escreve as linhas, uma lista por comboio e um turno por rotação.": "Choose the game you saved and the reference train of each line. Marcha writes the lines, one list per train and one shift per roster.",
+"Acerta os tempos": "Set the times right",
+"Depois de gravares no jogo, NIMBY Rails, Tempos do jogo corrige o horário com os tempos que o jogo calculou, troço a troço.": "After saving in the game, NIMBY Rails, Game times corrects the timetable with the times the game worked out, section by section.",
+"As vias no mapa": "The tracks on the map",
+"Em Criar no jogo, com o mapa do Marcha. «Faz por mim» traz a rede e o mapa inventados do Vale.": "In Build in the game, with Marcha’s map. “Do it for me” brings the made-up Vale network and map.",
+"Junta uma zona": "Add an area",
+"Carrega em Juntar ou tirar vias, escolhe Juntar zona e arrasta um retângulo no mapa. Entram todas as vias que lá estão. «Faz por mim» junta o feixe da Enseada.": "Press Add or remove tracks, choose Add area and drag a rectangle on the map. Every track in it comes in. “Do it for me” adds the tracks at Enseada.",
+"Enganaste-te?": "Made a mistake?",
+"Anular a última desfaz só essa zona. Tirar zona faz o contrário de Juntar. E Voltar à escolha do Marcha recomeça.": "Undo the last one undoes only that area. Remove area is the opposite of Add. And Back to Marcha’s choice starts again.",
+"Vê as linhas que não estão em uso": "See the lines that are not in use",
+"A tracejado estão as que se constroem, as planeadas, as desativadas e as demolidas. Toca numa para saberes o nome.": "Dashed lines are being built, planned, disused or demolished. Tap one to see its name.",
+"Em O que vem com o caminho, põe um visto em Planeadas. O Marcha passa a poder seguir por lá, e podes juntá-las ao blueprint.": "Under What comes with the way, tick Planned. Marcha can then follow them, and you can add them to the blueprint.",
+"Mostra na Rede": "Show it on the Network",
+"Mostrar na Rede guarda estas vias no projeto. Liga e desliga a vista no menu ⋯ da Rede, em Túneis e pontes.": "Show on the Network keeps these tracks in the project. Turn the view on and off in the Network’s ⋯ menu, under Tunnels and bridges.",
+"Em NIMBY Rails, Material dos mods. Podes dar um .zip com muitas pastas, ou a pasta dos mods da Steam. Se forem muitos, carrega em Continuar em segundo plano: a barra passa para um cartão ao canto. «Faz por mim» usa quatro mods inventados.": "Under NIMBY Rails, Stock from mods. Give it a .zip with many folders, or the Steam mods folder. If there are many, press Continue in the background: the bar moves to a card in the corner. “Do it for me” uses four made-up mods.",
+"Carrega no Intercidades. Podes mudar o intervalo, as horas e onde pára. Em Mais, dizes quantos minutos cada comboio pode mudar. «Faz por mim» põe o primeiro às 8:00.": "Click the Intercity. You can change the interval, the times and where it stops. Under More, say by how many minutes each train can change. “Do it for me” sets the first one at 8:00.",
+"Carrega em «Fazer o horário». Demora meio minuto. Vês três maneiras, com o gráfico e as medidas de cada uma. Os comboios de um serviço não têm de ser todos iguais: para um rápido passar, só um espera.": "Press “Make the timetable”. It takes half a minute. You see three ways, each with its graph and measures. The trains of a service do not have to be all the same: for a fast train to pass, only one waits.",
+"No +, Desafio. Diz o que se pede: um Regional de hora a hora, das 7 às 19, nos dois sentidos.": "On +, Challenge. It says what is asked: a Regional every hour, from 7 to 19, both ways.",
+"Em construção": "Under construction",
+"Planeadas": "Planned",
+"Desativadas": "Disused",
+"Sem carris": "Without rails",
+"Demolidas": "Demolished",
+"Não consegui chegar ao mapa do Marcha. Vê a internet, ou usa outro mapa.": "I could not reach Marcha’s map. Check the internet, or use another map.",
+"O mapa do Marcha deixou de responder. Tenta outra vez.": "Marcha’s map stopped answering. Try again.",
+"Também no outro sentido, com o mesmo número de comboios": "Also in the other direction, with the same number of trains",
+"Cada comboio pode mudar até (min)": "Each train can change by up to (min)",
+"Automático": "Automatic",
+"O intervalo é uma média. Para um rápido passar, um comboio pode esperar mais, ou sair um pouco mais cedo ou mais tarde. Em branco são 5 min, ou um quarto do intervalo se for menos. Com 0, são todos iguais.": "The interval is an average. For a fast train to pass, a train can wait longer, or leave a little earlier or later. Empty means 5 min, or a quarter of the interval if that is less. With 0, they are all the same.",
+"Escreve os minutos que cada comboio pode mudar.": "Write the minutes each train can change by.",
+"Não coube à primeira. A ver quantos minutos é preciso mudar…": "It did not fit at first. Checking how many minutes must change…",
+"Nem ao dobro do intervalo consegui: vê se falta uma estação para cruzar, ou uma via.": "Not even at twice the interval: check whether a passing station or a track is missing.",
+"Comboios que mudam uns minutos": "Trains that change by a few minutes",
+"nos dois sentidos": "both ways",
+" certos": " exactly",
+", nos dois sentidos": ", both ways",
+"Serviços: letras = nome, de-até": "Services: letters = name, from-to",
+"Séries: letras = séries": "Series: letters = series",
 "Mostrar a lista": "Show the list",
 "NIMBY Rails…": "NIMBY Rails…",
 "Importar do NIMBY Rails": "Import from NIMBY Rails",
@@ -3499,7 +4284,6 @@ const EN = {
 "Fora": "Out",
 "Ir": "Go",
 "Tudo": "All",
-"Passo": "Step",
 "Via Oficina": "Depot track",
 "Uma estação não tem hora marcada; é calculada pela distância.": "One station has no time set; it is worked out from the distance.",
 "Código com licença MIT, © 2026 João Ferreira. Letras Barlow (SIL OFL 1.1). Ícones Lucide (ISC). Lê e escreve o formato .fpl do FPLedit e do JTrainGraph, sem usar o código deles.": "Code under the MIT licence, © 2026 João Ferreira. Barlow typeface (SIL OFL 1.1). Lucide icons (ISC). Reads and writes the .fpl format of FPLedit and JTrainGraph, without using their code."
@@ -3515,8 +4299,16 @@ const EN_COM = [
 "You took {}. The score combines trains on time (up to 5 min), connections made and stops served. “Marcha” uses the rule “{}”; “In order” never swaps anyone."
 ],
 [
+"{} comboios mudam de horas. A partida da primeira estação fica. Quem espera numa estação por uma hora marcada continua a sair a essa hora.",
+"{} trains change their times. The departure from the first station stays. A train that waits at a station for a set time still leaves at that time."
+],
+[
 "{}, {}. Em mais {}, os comboios ficaram à espera uns dos outros e não contam. Cada minuto de atraso à sorte dá {} min à chegada, somando todos.",
 "{}, {}. In {} more, trains ended up waiting for each other and are not counted. Each minute of random delay causes {} min on arrival, adding up all trains."
+],
+[
+"{} comboio muda de horas. A partida da primeira estação fica. Quem espera numa estação por uma hora marcada continua a sair a essa hora.",
+"{} train changes its times. The departure from the first station stays. A train that waits at a station for a set time still leaves at that time."
 ],
 [
 "Este jogo foi gravado por uma versão do NIMBY Rails que ainda não experimentei ({}). Leio-o, mas não escrevo nele para não o estragar.",
@@ -3525,6 +4317,10 @@ const EN_COM = [
 [
 "A ligação tem {} mil letras. Alguns programas cortam endereços tão compridos; para um projeto destes é melhor enviar o ficheiro .fpl.",
 "The link has {} thousand characters. Some programs cut addresses this long; for a project like this it is better to send the .fpl file."
+],
+[
+"{}, {} e {}. No jogo, compra um comboio por turno e põe-no lá. Para mudar o horário daqui em diante, exporta-o no jogo e importa-o aqui.",
+"{}, {} and {}. In the game, buy one train per shift and put it there. To change the timetable from now on, export it in the game and import it here."
 ],
 [
 "{} de {} tutoriais. Nos guiados, o Marcha mostra onde carregar e vê quando acabaste cada passo. Os outros leem-se, e marcas tu.",
@@ -3537,6 +4333,10 @@ const EN_COM = [
 [
 "Cada composição a mais custa {} pontos, cada minuto de espera numa ligação {}, e cada minuto parado a mais por comboio {}.",
 "Each extra trainset costs {} points, each minute of waiting at a connection {}, and each extra minute standing per train {}."
+],
+[
+"Em {} pára menos tempo do que os outros da linha. No jogo um comboio só pode esperar mais, e não menos: fica com {}.",
+"At {} it stops for less time than the others on the line. In the game a train can only wait longer, not less: it stays at {}."
 ],
 [
 "Ficam lá {} composições e há lugar para {}. Põe mais vias, escreve os comprimentos ou manda uma para outra estação.",
@@ -3563,6 +4363,10 @@ const EN_COM = [
 "{} km in {} min, without passengers. It reaches {} at {} the next day, {} h before it leaves. It creates no conflicts."
 ],
 [
+"Querem ir {} pessoas num comboio de {} lugares. Nenhuma composição chega: são precisos mais comboios.",
+"{} people want to travel on a train with {} seats. No trainset is enough: more trains are needed."
+],
+[
 "Só entra no horário quando escolheres um.{} Se sobrar algum conflito, usa depois «Propor solução».",
 "It only goes into the timetable when you choose one.{} If a conflict is left over, use “Propose a solution” afterwards."
 ],
@@ -3573,6 +4377,14 @@ const EN_COM = [
 [
 "{} entre as {} e as {}. As caixas são o tempo que cada bloco fica tomado, com {} s antes e {} s depois.",
 "{} between {} and {}. The boxes are the time each block is held, with {} s before and {} s after."
+],
+[
+"O comboio de referência passa a ser o {}. Sem contar as paragens, a viagem demora {}, como antes.",
+"The reference train becomes {}. Without the stops, the trip takes {}, as before."
+],
+[
+"O comboio de referência passa a ser o {}. Sem contar as paragens, a viagem demora {}, em vez de {}.",
+"The reference train becomes {}. Without the stops, the trip takes {}, instead of {}."
 ],
 [
 "{}: {} linhas, {} com comboios. Já estão escolhidas as que têm comboios. Entram no projeto aberto.",
@@ -3597,6 +4409,10 @@ const EN_COM = [
 [
 "O {} chega às {}. O {} sai às {} em vez das {}, {} min depois. Se não esperasse, a seguinte era {}.",
 "{} arrives at {}. {} leaves at {} instead of {}, {} min later. If it did not wait, the next one was {}."
+],
+[
+"O turno {} tem intervalos automáticos em várias listas, e essas ainda não sei separar.",
+"The shift {} has automatic intervals in several lists, and I cannot separate those yet."
 ],
 [
 "Tem de ser às {} ou antes. Para atrasar o resto da viagem, liga «Mover as seguintes».",
@@ -3643,8 +4459,16 @@ const EN_COM = [
 "{}{}. The lines the project already has are selected; the others stay as they are."
 ],
 [
+"Anda-se a {} km/h, quando o normal desse serviço é {}. Perdem-se {} minutos por dia.",
+"Trains run at {} km/h, when the normal speed of that service is {}. {} minutes are lost per day."
+],
+[
 "{} faz parte de {}, à mesma hora. Fica guardado, mas não conta para os conflitos.",
 "{} is part of {}, at the same time. It is kept, but does not count for conflicts."
+],
+[
+"{} comboios ficam como estão: não há no jogo uma linha com as mesmas paragens.",
+"{} trains stay as they are: the game has no line with the same stops."
 ],
 [
 "A mostrar «{}». As mudanças na rede continuam a valer para a situação normal.",
@@ -3655,12 +4479,24 @@ const EN_COM = [
 "{} – {} and {} – {} share {} stations at the same time. Choose which one counts for conflicts."
 ],
 [
+"Não encontrei caminho sem inverter a marcha: {}{}. Vê se as vias estão ligadas.",
+"I found no way without reversing: {}{}. Check that the tracks are connected."
+],
+[
+"{}: o jogo não traz os dados do {}, e por isso não o posso pôr como referência.",
+"{}: the game does not carry the data of {}, so I cannot set it as the reference."
+],
+[
 "{} – {} e {} – {} têm {} estação à mesma hora. Escolhe qual conta para os conflitos.",
 "{} – {} and {} – {} share {} station at the same time. Choose which one counts for conflicts."
 ],
 [
 "O {} entra na via {} e o {} entra na via {} de {} ao mesmo tempo, às {}, do lado de {}.",
 "{} enters track {} and {} enters track {} at {} at the same time, at {}, on the {} side."
+],
+[
+"{} comboio fica como está: não há no jogo uma linha com as mesmas paragens.",
+"{} train stays as it is: the game has no line with the same stops."
 ],
 [
 "O registo europeu não respondeu ({}). Tenta mais tarde, ou usa o ficheiro.",
@@ -3683,6 +4519,10 @@ const EN_COM = [
 "It leaves {} min later, after {}, and the rest of the trip is delayed by the same."
 ],
 [
+"o turno {} usa repetições, ou o horário mudou depois de gravares o jogo.",
+"the shift {} uses repeats, or the timetable changed after you saved the game."
+],
+[
 "{} já existe: só pode ser a última da lista, para ligar as duas linhas.",
 "{} already exists: it can only be the last one in the list, to join the two lines."
 ],
@@ -3697,6 +4537,10 @@ const EN_COM = [
 [
 "Cada comboio fica parado {} min a mais, para cruzar; no do Marcha são {}.",
 "Each train stands {} extra min to pass another; in Marcha’s it is {}."
+],
+[
+"Põe este ficheiro numa pasta «{}», dentro da pasta mods do NIMBY Rails.",
+"Put this file in a folder “{}”, inside the NIMBY Rails mods folder."
 ],
 [
 "suprimido, de {} às {} até {}. A composição faz falta ao {}, que sai de {} às {}",
@@ -3799,6 +4643,18 @@ const EN_COM = [
 "Every {} min, from {} to {}, with return, at {} km/h. Stops everywhere."
 ],
 [
+"{} pessoas por dia querem ir para onde nenhum comboio as leva.",
+"{} people per day want to go where no train takes them."
+],
+[
+"Blueprint guardado em {}. No jogo, abre a lista de blueprints.",
+"Blueprint saved in {}. In the game, open the list of blueprints."
+],
+[
+"Este jogo ainda tem {}. Os comboios não passam por blueprints.",
+"This game still has {}. Trains do not run over blueprints."
+],
+[
 "O quilómetro tem de ficar entre {} e {}, num sítio sem estação.",
 "The kilometre must be between {} and {}, where there is no station yet."
 ],
@@ -3831,6 +4687,10 @@ const EN_COM = [
 "People wait {} min on average at connections; Marcha managed {}."
 ],
 [
+"Sem par no jogo: {}{}. Os comboios que lá param ficam de fora.",
+"No match in the game: {}{}. The trains that stop there are left out."
+],
+[
 "O comboio {} passa numa estação que não existe no ficheiro.",
 "Train {} calls at a station that is not in the file."
 ],
@@ -3841,6 +4701,10 @@ const EN_COM = [
 [
 "{} e depois {}. Contam os dois, e um não é conflito do outro.",
 "{} and then {}. Both count, and they do not conflict with each other."
+],
+[
+"{}: há estações sem plataformas. Esta linha não foi criada.",
+"{}: some stations have no platforms. This line was not created."
 ],
 [
 "Às {}, em {}. O {} traz passageiros para ele e chega atrasado.",
@@ -3857,6 +4721,10 @@ const EN_COM = [
 [
 "Cópia gravada, com {}. O jogo original ficou como estava.",
 "Copy saved, with {}. The original game stayed as it was."
+],
+[
+"O horário tem {}. Experimento mais uma via em cada sítio.",
+"The timetable has {}. I try one more track at each place."
 ],
 [
 "{} tem {}. Escolhe as que queres; começa por uma ou duas. {}",
@@ -3891,6 +4759,14 @@ const EN_COM = [
 "From {} to {}, always at the same time. It does not count as a conflict."
 ],
 [
+"Espera {} em {}, em vez de {}: a viagem vai em duas ordens.",
+"Waits {} at {}, instead of {}: the trip goes in two orders."
+],
+[
+"{}: uma das plataformas escolhidas já não está no jogo.",
+"{}: one of the chosen platforms is no longer in the game."
+],
+[
 "Às {}, o {} {}, e o {} {}. Marca as vias para teres a certeza.",
 "At {}, {} {}, and {} {}. Set the tracks to be sure."
 ],
@@ -3901,6 +4777,10 @@ const EN_COM = [
 [
 "Num dia com atrasos chegam a horas {}; no do Marcha, {}.",
 "On a day with delays {} arrive on time; in Marcha’s, {}."
+],
+[
+"Troço mais cheio: {} pessoas para {} lugares. {} chegavam.",
+"Fullest section: {} people for {} seats. {} would be enough."
 ],
 [
 "Entre {} e {} faz {} km/h de média e a composição só dá {}.",
@@ -3935,6 +4815,14 @@ const EN_COM = [
 "{}. It is kept, but only one counts for conflicts."
 ],
 [
+"Em {}, a plataforma {} tem {} m e o comboio {} m: não cabe.",
+"At {}, platform {} is {} m long and the train {} m: it does not fit."
+],
+[
+"Entre as {} e as {}, a meio do dia. Cabia outra viagem?",
+"Between {} and {}, in the middle of the day. Would another trip fit?"
+],
+[
 "Entre {} e {} as horas não deixam tempo para a viagem.",
 "Between {} and {} the times leave no room for the trip."
 ],
@@ -3953,6 +4841,14 @@ const EN_COM = [
 [
 "{}, por falta de espaço. Num papel maior cabem mais.",
 "{}, for lack of space. Bigger paper fits more."
+],
+[
+"{}: com o {}, a viagem demora mais {} do que no horário.",
+"{}: with {}, the trip takes {} longer than in the timetable."
+],
+[
+"O OpenStreetMap pediu uma pausa. Tenta daqui a {} s.",
+"OpenStreetMap asked for a pause. Try again in {} s."
 ],
 [
 "O segundo começa às {}, antes de o primeiro acabar.",
@@ -3995,6 +4891,22 @@ const EN_COM = [
 "Scenario “{}” opened. Press “Make the timetable”."
 ],
 [
+"Nenhuma plataforma chega aos {} m do maior comboio",
+"No platform reaches the {} m of the longest train"
+],
+[
+"Cada comboio custa em média {} por dia a circular.",
+"Each train costs {} per day to run, on average."
+],
+[
+"Tem {}. A norma é uma lista por número de comboio.",
+"It has {}. The rule is one list per train number."
+],
+[
+"{} está comprimido de uma maneira que não conheço.",
+"{} is compressed in a way I do not know."
+],
+[
 "Com esta semana repetida conduz {} e o máximo é {}.",
 "If this week repeats it drives {} and the maximum is {}."
 ],
@@ -4013,6 +4925,10 @@ const EN_COM = [
 [
 "{} A hora de passagem é calculada pela distância.",
 "{} The passing time is estimated from the distance."
+],
+[
+"Cabe tudo se cada comboio puder mudar até {} min.",
+"Everything fits if each train can change by up to {} min."
 ],
 [
 "Acaba em {} às {} e o dia seguinte começa em {} às {}.",
@@ -4045,6 +4961,10 @@ const EN_COM = [
 [
 "A cada {} min, das {} às {}, a {} km/h. Pára em todas.",
 "Every {} min, from {} to {}, at {} km/h. Stops everywhere."
+],
+[
+"{}: o comboio de referência já não está no jogo.",
+"{}: the reference train is no longer in the game."
 ],
 [
 "{} tem {} linha. Escolhe as que queres, ou todas.",
@@ -4085,6 +5005,10 @@ const EN_COM = [
 [
 "Não encontrei no jogo as paragens da linha {}.",
 "I did not find the stops of line {} in the game."
+],
+[
+"O normal é {}, mas entre as {} e as {} passam {} ({}).",
+"The normal one is {}, but between {} and {} it takes {} ({})."
 ],
 [
 "Entre {} e {} faz {} km/h de média e o limite é {}.",
@@ -4143,6 +5067,14 @@ const EN_COM = [
 "I could not write to the Marcha folder. {}"
 ],
 [
+"O horário conta com {} vias e o mapa só dá {}.",
+"The timetable counts on {} tracks and the map only has {}."
+],
+[
+"Ao ficheiro de resultados falta a coluna {}.",
+"The results file is missing the column {}."
+],
+[
 "{}: vai por outro percurso, por {}. Chega às {}",
 "{}: takes another route, via {}. Arrives at {}"
 ],
@@ -4153,6 +5085,10 @@ const EN_COM = [
 [
 "A cada {} min, das {} às {}, a {} km/h. Pára em {}.",
 "Every {} min, from {} to {}, at {} km/h. Stops at {}."
+],
+[
+"{}: o {} tem {} m e não cabe na plataforma de {}.",
+"{}: {} is {} m long and does not fit the platform at {}."
 ],
 [
 "Está «{}», mas a composição {} tem comboios.",
@@ -4251,6 +5187,18 @@ const EN_COM = [
 "{} train goes faster than {} km/h"
 ],
 [
+"A viagem média passa de {} para {} minutos.",
+"The average trip goes from {} to {} minutes."
+],
+[
+"O horário conta com {} vias e o jogo tem {}",
+"The timetable counts on {} tracks and the game has {}"
+],
+[
+"O preço por quilómetro passa de {} para {}.",
+"The price per kilometre goes from {} to {}."
+],
+[
 "Acaba em {} e o dia seguinte começa em {}.",
 "It ends in {} and the next day starts in {}."
 ],
@@ -4299,12 +5247,24 @@ const EN_COM = [
 "No points while there are conflicts: {}"
 ],
 [
+"Não consegui encaixar o {} a cada {} min. {}",
+"I could not fit {} every {} min. {}"
+],
+[
 "entra na via {} (escolhida pelo Marcha)",
 "enters track {} (chosen by Marcha)"
 ],
 [
 "Guardar em «{}» o que está aberto agora",
 "Save what is open now in \"{}\""
+],
+[
+"Sem posição no mapa: {}{}. Ficam de fora.",
+"No position on the map: {}{}. They are left out."
+],
+[
+"De {} para {} os intervalos são desiguais",
+"From {} to {} the intervals are uneven"
 ],
 [
 "horas mudadas a partir de {}, até {}{} min",
@@ -4335,6 +5295,14 @@ const EN_COM = [
 "None leaves for {} between {} and {}"
 ],
 [
+"O mais antigo é o {}. Escolhe o outro.",
+"The older one is {}. Choose the other."
+],
+[
+"Os comboios desta linha começam em {}.",
+"The trains of this line start at {}."
+],
+[
 "{} noutros percursos ou noutros dias.",
 "{} on other routes or other days."
 ],
@@ -4361,6 +5329,10 @@ const EN_COM = [
 [
 "Queres guardar o que mudaste em «{}»?",
 "Do you want to save what you changed in “{}”?"
+],
+[
+"{}: este comboio já não está no jogo.",
+"{}: this train is no longer in the game."
 ],
 [
 "Há dois comboios {} nos mesmos dias.",
@@ -4399,6 +5371,10 @@ const EN_COM = [
 "it is about {} min short at the worst crossing"
 ],
 [
+"{}, {}; {} para um lado e {} para o outro.",
+"{}, {}; {} towards one side and {} towards the other."
+],
+[
 "Falta o ficheiro {} dentro do GTFS.",
 "The file {} is missing from the GTFS."
 ],
@@ -4427,6 +5403,10 @@ const EN_COM = [
 "{} trains. Choose the ones you want.{}"
 ],
 [
+"Escolhe o «{}», ou um mais recente.",
+"Choose “{}”, or a newer one."
+],
+[
 "1 comboio, o primeiro chega às {}. {}",
 "1 train, the first arrives at {}. {}"
 ],
@@ -4453,6 +5433,10 @@ const EN_COM = [
 [
 "O {} está estragado ou incompleto.",
 "{} is damaged or incomplete."
+],
+[
+"De {} a {}, a cada {} min{}, das {} às {}, {}{}{}.",
+"From {} to {}, every {} min{}, from {} to {}, {}{}{}."
 ],
 [
 "Não há caminho para o comboio {}.",
@@ -4503,6 +5487,10 @@ const EN_COM = [
 "Route for {} of {}, and the tracks of {}."
 ],
 [
+"Em {} passa a parar {}, em vez de {}.",
+"At {} it now stops for {}, instead of {}."
+],
+[
 "Falta a distância até {}, em km.",
 "The distance to {} is missing, in km."
 ],
@@ -4551,6 +5539,14 @@ const EN_COM = [
 "{} has two versions on the same day"
 ],
 [
+"Segue outras listas: {}, tinha {}.",
+"Follows other lists: {}, had {}."
+],
+[
+"Falta o código de {} nas regras.",
+"The code of {} is missing from the rules."
+],
+[
 "Entre {} e {} faz {} km/h de média.",
 "Between {} and {} it averages {} km/h."
 ],
@@ -4581,6 +5577,14 @@ const EN_COM = [
 [
 "{} comboios com horas estimadas",
 "{} trains with estimated times"
+],
+[
+"O tempo de paragem mudou em {}.",
+"The dwell time changed at {}."
+],
+[
+"Só cabem {} m entre as agulhas.",
+"Only {} m fit between the switches."
 ],
 [
 "{} e {} têm a mesma abreviatura.",
@@ -4629,6 +5633,22 @@ const EN_COM = [
 [
 "Não há nenhuma arrumação «{}».",
 "There is no layout \"{}\"."
+],
+[
+"Eram {} comboios e agora são {}.",
+"There were {} trains and now there are {}."
+],
+[
+"A lista {} passa a chamar-se {}.",
+"The list {} is now called {}."
+],
+[
+"Escreve um número entre {} e {}.",
+"Write a number between {} and {}."
+],
+[
+"{}: {} a quem quer ir para onde.",
+"{}: {} to who wants to go where."
 ],
 [
 "Tem {} min em {} e precisa de {}.",
@@ -4695,6 +5715,22 @@ const EN_COM = [
 "power of {} kW, instead of {}"
 ],
 [
+"Preço verdadeiro por km de {}",
+"Real price per km of {}"
+],
+[
+"Não sei escrever na linha {}.",
+"I cannot write to line {}."
+],
+[
+"É feito pelo {}, e era pelo {}.",
+"It is done by {}, and was done by {}."
+],
+[
+"Etiquetas novas em {} do jogo",
+"New tags on {} in the game"
+],
+[
 "{} está duas vezes na lista.",
 "{} is in the list twice."
 ],
@@ -4751,6 +5787,10 @@ const EN_COM = [
 "From {} to {}, at {}, with {} min"
 ],
 [
+"Plataformas de reserva em {}",
+"Spare platforms at {}"
+],
+[
 "{}: {} parte de outra estação",
 "{}: {} leaves from another station"
 ],
@@ -4801,6 +5841,30 @@ const EN_COM = [
 [
 "{}: um é um bocado do outro",
 "{}: one is a piece of the other"
+],
+[
+"Na {} há {} e eram precisos {}.",
+"In the {} there are {} and {} were needed."
+],
+[
+"De {} para {} por quilómetro.",
+"From {} to {} per kilometre."
+],
+[
+"Mudou de horas: {}, tinha {}.",
+"Changed times: {}, had {}."
+],
+[
+"Resultado de {} no projeto.",
+"Results of {} in the project."
+],
+[
+"Comboio de referência de {}",
+"Reference train of {}"
+],
+[
+"{}, à espera de escolheres.",
+"{}, waiting for you to choose."
 ],
 [
 "{} comboios sem rotação ao {}",
@@ -4877,6 +5941,14 @@ const EN_COM = [
 [
 "Arrumação «{}» atualizada.",
 "Layout \"{}\" updated."
+],
+[
+"O turno passa a ser do {}{}{}.",
+"The shift is now done by {}{}{}."
+],
+[
+"O tipo {} do teu jogo, em {}",
+"Type {} from your game, at {}"
 ],
 [
 "{} comboios sem rotação à {}",
@@ -4983,6 +6055,22 @@ const EN_COM = [
 "Departs at {}, instead of {}."
 ],
 [
+"O {} sai do «mothballed».",
+"{} leaves “mothballed”."
+],
+[
+"A plataforma mudou em {}.",
+"The platform changed at {}."
+],
+[
+"Partia às {} e agora às {}.",
+"It left at {} and now at {}."
+],
+[
+"{}: vão na próxima cópia.",
+"{}: they go in the next copy."
+],
+[
 "{} comboio sem rotação à {}",
 "{} train without a roster on {}"
 ],
@@ -5081,6 +6169,14 @@ const EN_COM = [
 [
 "Ver no vídeo com voz: {}",
 "Watch in the narrated video: {}"
+],
+[
+"Parte às {}, em vez das {}",
+"Leaves at {}, instead of {}"
+],
+[
+"O {} é de outra empresa.",
+"{} belongs to another company."
 ],
 [
 "Positiva se sobe para {}",
@@ -5187,6 +6283,22 @@ const EN_COM = [
 "{} - Marcha.nimbyrails5"
 ],
 [
+"Troço lento entre {} e {}",
+"Slow section between {} and {}"
+],
+[
+"Não se liga ao jogo: {}",
+"Not linked to the game: {}"
+],
+[
+", e também pode usar {}",
+", and it can also use {}"
+],
+[
+"Estação do jogo para {}",
+"Station in the game for {}"
+],
+[
 "{} comboio sem turno à {}",
 "{} train without a shift on {}"
 ],
@@ -5291,6 +6403,38 @@ const EN_COM = [
 "It is {} min late."
 ],
 [
+"Agulhas do jogo em {}.{}",
+"Switches from the game at {}.{}"
+],
+[
+"{} composições {} juntas",
+"{} {} trainsets together"
+],
+[
+"{} que composição usa.",
+"{} which trainset it uses."
+],
+[
+"Turno novo «{}», com {}{}.",
+"New shift “{}”, with {}{}."
+],
+[
+"de {} estações ligadas",
+"of {} stations linked"
+],
+[
+"Passou a chamar-se {}.",
+"Is now called {}."
+],
+[
+"Tinha {} e agora tem {}.",
+"It had {} and now has {}."
+],
+[
+"{} passa a chamar-se {}{}.",
+"{} is now called {}{}."
+],
+[
 "{} não demora a andar",
 "{} takes no time to run"
 ],
@@ -5383,6 +6527,18 @@ const EN_COM = [
 "{} lines chosen."
 ],
 [
+"Comboio novo às {}, {}.",
+"New train at {}, {}."
+],
+[
+"Dois caminhos: {} ou {}",
+"Two ways: {} or {}"
+],
+[
+"Comboio da rotação {}",
+"Train of roster {}"
+],
+[
 "{} minutos mais cedo",
 "{} minutes earlier"
 ],
@@ -5461,6 +6617,10 @@ const EN_COM = [
 [
 "Ficaram de fora: {}.",
 "Left out: {}."
+],
+[
+"Todos os troços ({})",
+"All sections ({})"
 ],
 [
 "{} estações não têm",
@@ -5553,6 +6713,22 @@ const EN_COM = [
 [
 "{} linha escolhida.",
 "{} line chosen."
+],
+[
+"Mais comboios em {}",
+"More trains on {}"
+],
+[
+"Só cabe em {} de {}: {}",
+"Fits only {} of {}: {}"
+],
+[
+"Deixa de andar o {}",
+"{} stops running"
+],
+[
+"{} fica {} parado em {}",
+"{} stays idle for {} at {}"
 ],
 [
 "Número {} repetido",
@@ -5671,6 +6847,30 @@ const EN_COM = [
 "Close the {} panel"
 ],
 [
+"Mais uma via em {}",
+"One more track at {}"
+],
+[
+"Via dupla entre {}",
+"Double track between {}"
+],
+[
+"Mais lugares em {}",
+"More seats on {}"
+],
+[
+"{} {} pontos de via.",
+"{} {} track points."
+],
+[
+"{} não tem comboio",
+"{} has no train"
+],
+[
+", mais ou menos {}",
+", give or take {}"
+],
+[
 "{} salta estações",
 "{} skips stations"
 ],
@@ -5761,6 +6961,10 @@ const EN_COM = [
 [
 "potência de {} kW",
 "power of {} kW"
+],
+[
+"Média dos {} dias",
+"Average of the {} days"
 ],
 [
 "aberto agora · {}",
@@ -5939,6 +7143,18 @@ const EN_COM = [
 "{} into the copy"
 ],
 [
+"«{}» parou em: {}",
+"“{}” stopped at: {}"
+],
+[
+", feito pelo {}",
+", done by {}"
+],
+[
+"Em {} pára na {}{}{}.",
+"At {} it stops at {}{}{}."
+],
+[
 "antes de {} ({})",
 "before {} ({})"
 ],
@@ -6049,6 +7265,22 @@ const EN_COM = [
 [
 "{} no projeto.",
 "{} in the project."
+],
+[
+", em vez do {}",
+", instead of {}"
+],
+[
+", em vez da {}",
+", instead of {}"
+],
+[
+"{} usa de {} a {}.",
+"{} uses {} to {}."
+],
+[
+"Aceitar {} min",
+"Accept {} min"
 ],
 [
 "chamava-se {}",
@@ -6175,6 +7407,22 @@ const EN_COM = [
 "mass of {} t"
 ],
 [
+"Mudar {} {}{} min",
+"Move {} {}{} min"
+],
+[
+"{} neste jogo",
+"{} in this game"
+],
+[
+"{} · {}, de {} a {}",
+"{} · {}, from {} to {}"
+],
+[
+"{}{}. © {}, ODbL.",
+"{}{}. © {}, ODbL."
+],
+[
 "Partidas, {}.",
 "Departures, {}."
 ],
@@ -6291,6 +7539,14 @@ const EN_COM = [
 "Name of \"{}\""
 ],
 [
+"Tira {} de {}.",
+"Removes {} out of {}."
+],
+[
+"{} as regras",
+"{} the rules"
+],
+[
 "Chegada a {}",
 "Arrival at {}"
 ],
@@ -6391,6 +7647,18 @@ const EN_COM = [
 "Delete \"{}\""
 ],
 [
+"{} de hora.",
+"{} time."
+],
+[
+"Demora {} {}.",
+"It takes {} {}."
+],
+[
+"{} de {} mods",
+"{} of {} mods"
+],
+[
 "Veículo {}",
 "Vehicle {}"
 ],
@@ -6485,6 +7753,14 @@ const EN_COM = [
 [
 "{} · jogo {}",
 "{} · game {}"
+],
+[
+"Comprar {}",
+"Buy {}"
+],
+[
+"{} de nome",
+"{} name"
 ],
 [
 "{} e mais {}",
@@ -6713,6 +7989,18 @@ const EN_COM = [
 [
 "dia {}",
 "day {}"
+],
+[
+"Uma {}",
+"One {}"
+],
+[
+"{}{} min",
+"{}{} min"
+],
+[
+"{} min{}",
+"{} min{}"
 ],
 [
 "{} em {}",

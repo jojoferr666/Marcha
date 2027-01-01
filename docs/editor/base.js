@@ -10,7 +10,7 @@ const PC = window.marchaPC ?? null, DROID = window.marchaAndroid ?? null; // apl
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform), hojeIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ---- definições do aparelho ----
-const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true, preso: false, faixa: 'alta', lados: null, arruma: [] };
+const APP0 = { tema: 'sistema', letra: 100, idioma: null, abas: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], barra: ['rede', 'grafico', 'horario', 'comboios', 'verificacoes'], atalhos: {}, copiaMin: 10, copiaN: 30, pasta: '', dicas: true, vistas: {}, novidades: '', velocidade: 120, avisaVersao: true, preso: false, faixa: 'alta', lados: null, arruma: [], mapaVias: null, botoes: [], nbAvisa: true, nbSoma: true };
 const APP = { ...APP0, ...(() => { try { return JSON.parse(localStorage.getItem('marcha-app')) ?? {}; } catch { return {}; } })() };
 function poeApp(d) { Object.assign(APP, d); try { localStorage.setItem('marcha-app', JSON.stringify(APP)); } catch { /* sem espaço ou sem permissão: vale só até fechar */ } vesteApp(); }
 function vesteApp() { const r = document.documentElement; APP.tema === 'sistema' ? delete r.dataset.theme : r.dataset.theme = APP.tema === 'claro' ? 'light' : 'dark'; r.style.setProperty('--zoom', APP.letra / 100); window.aoVestir?.(); }
@@ -64,11 +64,12 @@ function pergunta(titulo, texto, sim) { return new Promise(ok => { const d = abr
 
 // trabalho demorado: uma barra que anda. Devolve f(0 a 1 ou null se não se sabe, texto); fechar a caixa cancela
 const CANCELADO = 'Cancelado.';
-function progresso(titulo) {
-  let fora = false; const b = el('progress', { max: 1, value: 0, 'aria-label': titulo }), t = el('p', { className: 'nota', role: 'status' }), n = el('b', { className: 'num' }); const c = abreCaixa(el('form', { onsubmit: e => e.preventDefault() }, el('h2', { textContent: titulo }), el('div', { className: 'progr' }, b, n), t, fim(null))); c.querySelector('.fim .btn').textContent = 'Cancelar'; c.onclose = () => { fora = true; };
+function progresso(titulo, podeFundo = false) { // podeFundo: a pessoa pode continuar a trabalhar, com o progresso num cartão ao canto
+  let fora = false, cartao = null; const b = el('progress', { max: 1, value: 0, 'aria-label': titulo }), t = el('p', { className: 'nota', role: 'status' }), n = el('b', { className: 'num' }), cx = el('div', { className: 'progr' }, b, n); const c = abreCaixa(el('form', { onsubmit: e => e.preventDefault() }, el('h2', { textContent: titulo }), cx, t, fim(null, podeFundo ? botao('', 'Continuar em segundo plano', () => { c.onclose = null; c.close(); cartao = cartaoFundo(titulo, [cx, t], () => { fora = true; }); f.fundo = true; }) : null))); c.querySelector('.fim .btn:last-child').textContent = 'Cancelar'; c.onclose = () => { if (!c.open) fora = true; }; // o «close» da caixa anterior chega já com esta aberta: contava como Cancelar e a barra ficava parada para sempre
   const f = (u, texto) => { if (fora) throw Error(CANCELADO); if (u === null) b.removeAttribute('value'); else { b.value = u; n.textContent = `${Math.floor(u * 100)}%`; } if (u === null) n.textContent = ''; if (texto) t.textContent = texto; };
-  f.pinta = () => new Promise(ok => requestAnimationFrame(() => setTimeout(ok))); f.fim = () => { c.onclose = null; if (!fora) c.close(); }; return f;
+  f.pinta = () => new Promise(ok => { let q = 0; const v = () => { if (!q++) setTimeout(ok); }; requestAnimationFrame(v); setTimeout(v, 60); }); /* com a janela escondida o requestAnimationFrame não corre, e ficava tudo parado */ f.fim = () => { if (cartao) return cartao.remove(); c.onclose = null; if (!fora) c.close(); }; return f;
 }
+function cartaoFundo(titulo, corpo, fecha, acao = null) { const c = el('div', { className: 'cartaoF', role: 'region', 'aria-label': titulo }, el('div', { className: 'junto' }, el('b', { textContent: titulo }), soIcone('fecha', acao ? 'Fechar' : 'Cancelar', () => { c.remove(); fecha?.(); })), ...corpo, acao); document.body.append(c); return c; }
 
 // ---- menus ----
 // itens: { t, k, f, off, marca } ou '-' ; `ancora` é um botão ou [x, y]

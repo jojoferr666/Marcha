@@ -4,24 +4,31 @@
 const resistenciaDe = v => v?.tipo === 'carr' && !(v.sent > 0) ? [1.2, 0, 1 / 4000] : [1.5, 0, 1 / 4500], RHO = 1.08; // RHO: massa a mais por causa das rodas a girar
 alarga({
   marchaComp(id) { // dados para as contas, a partir da composição
-    const d = id && this.dadosComp(id); if (!d || !d.n) return { vmax: 120, acel: .45, margem: 5 }; const base = { vmax: d.vmax || 120, margem: 5, comp: d.comp || 0 }; if (!(d.pot && d.massa)) return { ...base, acel: d.acel || .45 };
+    const d = id && this.dadosComp(id); if (!d || !d.n) return { vmax: 120, acel: .45, margem: 5 }; const base = { vmax: d.vmax || 120, margem: 5, comp: d.comp || 0 }; if (this.def.modo === 'nimby' && d.pot && d.massa) return { ...base, vmax: Math.round(base.vmax * .9), margem: 0, nb: 1, pot: d.pot * .75, massa: d.massa + .08 * ((d.lugares ?? 0) + (d.pe ?? 0)), forca: d.forca || Math.round(d.massa * 1.1), res: [0, 0, 0], trav: Math.max(.3, .55 * (d.freno ? d.freno / 100 : 1.5)) }; /* o jogo: nove décimos da velocidade máxima, três quartos da potência, o comboio cheio, e nem rampas nem resistência */ if (!(d.pot && d.massa)) return { ...base, acel: d.acel || .45 };
     return { ...base, pot: d.pot, massa: d.massa, forca: d.forca || Math.round((d.trator || d.massa) * (d.trator < d.massa * .7 ? .3 : .11) * 9.81), res: d.res, trav: Math.max(.35, Math.min(.9, .55 * (d.freno ? d.freno / 100 : 1))) }; // sem esforço escrito: aderência de uma locomotiva, ou cerca de 1 m/s² numa automotora
   },
   // aceleração possível a uma velocidade, em m/s², com rampa em ‰ e raio da curva em metros
   acelera(m, v, rampa = 0, raio = 0) {
-    if (!m.pot) return Math.max(.03, (m.acel || .45) * (1 - .5 * v / 45) - rampa * .00981); const V = v * 3.6, r = m.res[0] + m.res[1] * V + m.res[2] * V * V + ((raio > 0 ? 800 / raio : 0) + rampa) * .981; return (Math.min(m.forca, m.pot / Math.max(v, .5)) - m.massa * r * .01) / (m.massa * RHO); // 1 ‰ de rampa pesa 0,981 daN por tonelada
+    if (m.nb) return Math.min(m.forca, m.pot / Math.max(v, .5)) / m.massa; if (!m.pot) return Math.max(.03, (m.acel || .45) * (1 - .5 * v / 45) - rampa * .00981); const V = v * 3.6, r = m.res[0] + m.res[1] * V + m.res[2] * V * V + ((raio > 0 ? 800 / raio : 0) + rampa) * .981; return (Math.min(m.forca, m.pot / Math.max(v, .5)) - m.massa * r * .01) / (m.massa * RHO); // 1 ‰ de rampa pesa 0,981 daN por tonelada
   },
   // o andamento metro a metro: { r: segundos por troço, p: [{ s (km), v, lim (km/h), t }], est: [{ e, s, pára }] }. Dá erro se a composição não vencer a rampa
   perfil(est, m, param) {
     const r = est.map(() => 0), B = m.trav || .55, pára = k => !k || k === est.length - 1 || !param || param.has(est[k].id), ds = m.pot ? 25 : 100, cel = [], fim = [0];
     for (let k = 0; k < est.length - 1; k++) { const t = this.trocos.get(`${est[k].id}|${est[k + 1].id}`), km = t?.km ?? 1, n = Math.max(1, Math.round(km * 1000 / ds)); const s = t?.sentido ?? 1, I = t?.inf, em = (c, x, o) => (I?.[c] ? valorEm(I[c], s > 0 ? x : 1 - x) : null) ?? o; for (let q = 0; q < n; q++) { const x = (q + .5) / n; cel.push({ lim: Math.min(m.vmax || 120, I?.v ? Math.min(em('v', x, t.vmax), t.obv) : t?.vmax ?? Infinity) / 3.6, rampa: em('r', x, t?.rampa ?? 0) * s, raio: em('c', x, t?.raio ?? 0), L: km * 1000 / n, k: k + 1 }); } fim.push(cel.length); }
-    if (m.comp && m.pot) for (let q = 0; q < cel.length; q++) { let mn = cel[q].lim, d = 0; for (let j = q - 1; j >= 0 && d < m.comp; j--) { mn = Math.min(mn, cel[j].lim0 ?? cel[j].lim); d += cel[j].L; } cel[q].lim0 = cel[q].lim; cel[q].lim = mn; } // o limite conta até passar a cauda
+    if (m.comp && m.pot) for (let q = 0; q < cel.length; q++) { let mn = cel[q].lim, d = 0; for (let j = q - 1; j >= 0 && d < m.comp; j--) { mn = Math.min(mn, cel[j].lim0 ?? cel[j].lim); d += cel[j].L; } cel[q].lim0 = cel[q].lim; cel[q].lim = mn; } if (m.nb) for (const c of cel) if (c.raio > 0) c.lim = Math.min(c.lim, 5.21 * Math.sqrt(c.raio) / 3.6); // o limite conta até passar a cauda
     const N = cel.length, V = Array(N + 1).fill(0), parado = new Set(fim.filter((_, k) => pára(k)));
     for (let q = 0; q < N; q++) { if (parado.has(q)) V[q] = 0; const a = this.acelera(m, V[q], cel[q].rampa, cel[q].raio); let u = V[q] ** 2 + 2 * a * cel[q].L; if (u < 1 && m.pot) { if (V[q] < 1.5) { const e = est[cel[q].k - 1]; throw Error(`A composição não consegue subir depois de ${e.nome}: a rampa é de ${kmPt(cel[q].rampa)} ‰.`); } u = 1; } V[q + 1] = Math.min(cel[q].lim, cel[q + 1]?.lim ?? 0, Math.sqrt(Math.max(0, u))); }
     V[N] = 0; for (let q = N - 1; q >= 0; q--) { if (parado.has(q + 1)) V[q + 1] = 0; V[q] = Math.min(V[q], Math.sqrt(V[q + 1] ** 2 + 2 * B * cel[q].L)); } V[0] = 0;
     const f = 1 + (m.margem ?? 5) / 100, p = [{ s: 0, v: 0, lim: (cel[0]?.lim0 ?? cel[0]?.lim ?? 0) * 3.6, t: 0 }]; let s = 0, t = 0; cel.forEach((c, q) => { const dt = 2 * c.L / Math.max(.5, V[q] + V[q + 1]) * f; r[c.k] += dt; s += c.L / 1000; t += dt; p.push({ s, v: V[q + 1] * 3.6, lim: (c.lim0 ?? c.lim) * 3.6, t }); }); return { r, p, est: est.map((e, k) => ({ e, s: p[fim[k]].s, para: pára(k) })) };
   },
-  temposDeMarcha(est, m, param) { return this.perfil(est, m, param).r; },
+  temposDeMarcha(est, m, param) { const r = this.perfil(est, m, param).r; if (!m.nb) return r; const T = this.temposNb, k = m.apr ?? this.aprendeNb(m), pára = i => !i || i === est.length - 1 || !param || param.has(est[i].id); return r.map((s, i) => i && (pára(i - 1) && pára(i) ? T.get(`${est[i - 1].id}|${est[i].id}`) : null) || s * k); }, // onde o jogo já disse quanto demora, vale o que ele disse
+  get temposNb() { const n = this.m.nimby; if (!n?.tr) return new Map(); return this._tnb?.n === n.tr ? this._tnb.m : (this._tnb = { n: n.tr, m: new Map(Object.entries(n.tr).map(([k, s]) => [k.split('|').map(x => n.est[x]).join('|'), s])) }).m; },
+  aprendeNb(m) { // quanto o jogo demora a mais ou a menos do que as contas, nos troços que já se conhecem: a mediana
+    const T = this.temposNb; if (T.size < 4) return 1; const ch = `${m.pot}|${m.massa}|${T.size}`; if (this._apr?.ch === ch) return this._apr.v; const l = []; for (const [k, s] of T) { const e = k.split('|').map(i => this.porId.get(i)); if (!e[0] || !e[1] || !this.trocos.has(k)) continue; try { const c = this.perfil(e, m, null).r[1]; if (c > 5 && s > 5) l.push(s / c); } catch { /* sem dados */ } } l.sort((a, b) => a - b); const v = l.length > 3 ? Math.max(.5, Math.min(2, l[l.length >> 1])) : 1; this._apr = { ch, v }; return v;
+  },
+  pesosPassa(est) { // em que parte do caminho está cada estação onde o comboio não pára, pela marcha e não pela distância
+    const ch = est.map((e, i) => e.id + (i ? ':' + Math.round(this.dist(est[i - 1], e) * 100) : '')).join('|'), M = this._pp ??= new Map(); if (M.has(ch)) return M.get(ch); let w = null; try { const c = this.m.comps?.[0], r = this.perfil(est, c ? this.marchaComp(c.id) : { vmax: 120, acel: .45, margem: 0 }, new Set()).r, t = r.reduce((s, x) => s + x, 0); let s = 0; if (t > 0) w = r.map(x => (s += x) / t); } catch { /* sem dados para a marcha: fica pela distância */ } M.set(ch, w); return w;
+  },
 });
 
 // ---- separador ----

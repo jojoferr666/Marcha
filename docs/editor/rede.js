@@ -111,7 +111,7 @@ class VistaRede {
     if (!this.foto) { const f = document.createElement('canvas'); f.width = this.tela.width; f.height = this.tela.height; f.getContext('2d').drawImage(this.tela, 0, 0); this.foto = { f, ...(this.pintado ?? v) }; } const F = this.foto, z = v.k / F.k, x = v.x - F.x * z, y = v.y - F.y * z; clearTimeout(this.tf); this.tf = setTimeout(() => this.desenha(), 130);
     if (z < .4 || z > 2.5 || Math.abs(x) > this.W * .6 || Math.abs(y) > this.H * .6) return this.desenha(); cancelAnimationFrame(this.q); this.q = requestAnimationFrame(() => { const { c } = this, r = devicePixelRatio || 1; c.setTransform(r, 0, 0, r, 0, 0); c.globalAlpha = 1; c.fillStyle = this.cor.fundo; c.fillRect(0, 0, this.W, this.H); c.drawImage(F.f, x, y, this.W * z, this.H * z); });
   }
-  pinta() { this.pintado = { ...this.v };
+  pinta() { this.pintado = { ...this.v }; if (this.leg) this.leg.hidden = !(this.niveis && this.mistura === 0);
     const { c, W, H, cor, rede, lin } = this, r = devicePixelRatio || 1; c.setTransform(r, 0, 0, r, 0, 0); c.fillStyle = cor.fundo; c.fillRect(0, 0, W, H); if (!this.pronta || (this.quer === 'esq' && !this.esquema)) { if (rede?.estacoes.length) { c.font = `500 15px ${LETRA}`; c.fillStyle = cor.tinta; c.textAlign = 'center'; c.fillText('A desenhar o esquema…', W / 2, H / 2); } return; }
     if (this.mistura < 1) { c.globalAlpha = 1 - this.mistura; this.pintaFundo(); c.globalAlpha = 1; }
     const w = this.grossura, parado = this.mistura === 0 || this.mistura === 1, raio = this.mistura * Math.min(w * 1.6, this.V.esq.k * .8); c.lineJoin = 'round'; c.lineCap = 'butt';
@@ -121,7 +121,7 @@ class VistaRede {
         const [x, y] = p[i], [x0, y0] = p[i - 1], [x1, y1] = p[i + 1] ?? p[i], m = Math.hypot(x - x0, y - y0), n = Math.hypot(x1 - x, y1 - y), t = Math.min(pts[i].est ? raio * .4 : raio, m / 2, n / 2);
         if (t < .5) c.lineTo(x, y); else { c.lineTo(x - (x - x0) / m * t, y - (y - y0) / m * t); c.quadraticCurveTo(x, y, x + (x1 - x) / n * t, y + (y1 - y) / n * t); }
       }
-      c.globalAlpha = lin && l !== lin ? .18 : 1; c.lineWidth = w; c.strokeStyle = cor['l' + this.cores.get(l.id)]; c.stroke();
+      c.globalAlpha = (lin && l !== lin) || this.niveis && this.mistura === 0 ? .18 : 1; c.lineWidth = w; c.strokeStyle = cor['l' + this.cores.get(l.id)]; c.stroke();
       // via dupla: um filete claro a meio do traço
       if (w >= 4 && parado) { c.beginPath(); let ha = false; for (let i = 1; i < pts.length; i++) { const a = pts.slice(0, i).findLast(q => q.est)?.est, b = pts[i].est ?? pts.slice(i).find(q => q.est)?.est; if (rede.trocos.get(`${a?.id}|${b?.id}`)?.vias > 1) { c.moveTo(...p[i - 1]); c.lineTo(...p[i]); ha = true; } } if (ha) { c.lineWidth = w * .26; c.strokeStyle = cor.fundo; c.stroke(); } }
       // capacidade: cada troço com a cor e a percentagem da secção
@@ -129,6 +129,7 @@ class VistaRede {
       // troço fechado por obras: tracejado vermelho por cima
       if (rede.variante && parado) { c.beginPath(); let ha = false; for (let i = 1; i < l.est.length; i++) if (rede.trocos.get(`${l.est[i - 1].id}|${l.est[i].id}`)?.vias === 0) { const a = pts.findIndex(q => q.est === l.est[i - 1]), b = pts.findIndex(q => q.est === l.est[i]); for (let j = a + 1; j <= b; j++) { c.moveTo(...p[j - 1]); c.lineTo(...p[j]); } ha = true; } if (ha) { c.lineWidth = w + 2; c.strokeStyle = cor.fundo; c.stroke(); c.lineWidth = Math.max(3, w * .7); c.setLineDash([7, 6]); c.strokeStyle = cor.vermelho; c.stroke(); c.setLineDash([]); } }
     }
+    if (this.niveis && this.mistura === 0) this.pintaNiveis(w);
     const comNome = new Map(this.nomes.map(n => [n.e, n]));
     for (const e of rede.estacoes) {
       const [x, y] = this.ponto(e); if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
@@ -158,10 +159,16 @@ class VistaRede {
     if (this.mapa) { const g = rede.ajusteGeo(); if (g) {
       const px = v.k / g.k, z = Math.max(0, Math.min(18, Math.round(Math.log2(px / 256)))), n = 2 ** z, L = px / n, X = x => (x - g.x) / g.k * v.k + v.x, Y = y => (y - g.y) / g.k * v.k + v.y, ix = Math.floor((-X(0)) / L), iy = Math.floor((-Y(0)) / L); c.globalAlpha = a0 * (this.escuro ? .35 : .6); this.ladrilhos ??= new Map();
       for (let i = Math.max(0, ix); i < n && X(i / n) < W; i++) for (let j = Math.max(0, iy); j < n && Y(j / n) < H; j++) { const ch = `${z}/${i}/${j}`; let t = this.ladrilhos.get(ch); if (!t) { t = new Image(); t.crossOrigin = 'anonymous'; t.referrerPolicy = 'strict-origin-when-cross-origin'; t.onload = () => this.desenha(); t.onerror = () => { t.mal = true; if (!this.avisouMapa) { this.avisouMapa = true; this.semMapa?.(); } }; t.src = `https://tile.openstreetmap.org/${ch}.png`; this.ladrilhos.set(ch, t); if (this.ladrilhos.size > 400) this.ladrilhos.delete(this.ladrilhos.keys().next().value); } if (t.complete && !t.mal && t.naturalWidth) c.drawImage(t, X(i / n), Y(j / n), L + .5, L + .5); }
-      c.globalAlpha = a0; c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText('© contribuidores do OpenStreetMap', W - 72, H - 3); } }
-    const cred = rede.m.trac && this.trac !== false && !this.mapa ? [...new Set((rede.m.fontes ?? []).flatMap(o => (o.atrib ?? []).map(a => a.n)))].join(', ') : ''; if (cred) { c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText(`${typeof trad === 'function' ? trad('Traçado:') : 'Traçado:'} ${cred}`, W - 72, H - 3); }
+      c.globalAlpha = a0; c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText('© contribuidores do OpenStreetMap', W - 72, this.yCred); } }
+    const cred = rede.m.trac && this.trac !== false && !this.mapa && !this.niveis ? [...new Set((rede.m.fontes ?? []).flatMap(o => (o.atrib ?? []).map(a => a.n)))].join(', ') : ''; if (cred) { c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText(`${typeof trad === 'function' ? trad('Traçado:') : 'Traçado:'} ${cred}`, W - 72, this.yCred); }
     if (f?.img) { if (this.imagem?.dataset.de !== f.img.slice(-60)) { this.imagem = new Image(); this.imagem.dataset.de = f.img.slice(-60); this.imagem.onload = () => this.desenha(); this.imagem.src = f.img; } const m = this.imagem; if (m.complete && m.naturalWidth) { c.globalAlpha = a0 * (f.op ?? .5); c.drawImage(m, f.x * v.k + v.x, f.y * v.k + v.y, f.w * v.k, f.w * m.naturalHeight / m.naturalWidth * v.k); } } c.globalAlpha = a0;
   }
+  pintaNiveis(w) { // as vias que se procuraram em «Criar no jogo», por cima das linhas esbatidas
+    const { c, rede } = this, N = rede.m.niv, g = rede.ajusteGeo(), v = this.V.geo; if (!N || !g) return; if (this.nivC?.de !== N) { const f = l => l.map(q => { let x = 0, y = 0; const r = []; for (let i = 0; i < q.length; i += 2) r.push((x += q[i]) / 1e8, (y += q[i + 1]) / 1e8); return r; }); this.nivC = { de: N, t: f(N.t), s: f(N.s), p: f(N.p), o: Object.fromEntries(Object.entries(N.o ?? {}).map(([e, l]) => [e, f(l)])) }; }
+    const X = x => (x - g.x) / g.k * v.k + v.x, Y = y => (y - g.y) / g.k * v.k + v.y; c.globalAlpha = 1; pintaEstados((l, cor, tr) => { c.beginPath(); for (const q of l) for (let i = 0; i < q.length; i += 2) c[i ? 'lineTo' : 'moveTo'](X(q[i]), Y(q[i + 1])); c.setLineDash(tr); c.strokeStyle = cor; c.lineWidth = 2; c.stroke(); c.setLineDash([]); }, this.nivC.o, this.cor); c.lineCap = 'round'; pintaNiveis((k, cor, lw) => { c.beginPath(); for (const q of this.nivC[k]) for (let i = 0; i < q.length; i += 2) c[i ? 'lineTo' : 'moveTo'](X(q[i]), Y(q[i + 1])); c.strokeStyle = cor; c.lineWidth = lw; c.stroke(); }, this.cor, Math.max(2, w * .5), this.cor.fundo); c.lineCap = 'butt';
+    if (!this.mapa) { c.font = `500 11px ${LETRA}`; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = this.cor.tinta; c.fillText('© contribuidores do OpenStreetMap', this.W - 72, this.yCred); } // a licença dos dados pede-o
+  }
+  get yCred() { return this.H - (this.hora === null ? 3 : 74); } // por cima do relógio, senão ele tapa o crédito
   pintaFantasma(w) { // estações que ainda se estão a escrever
     const { c, cor } = this, v = this.V.geo, p = this.fantasma.map(o => [o.x * v.k + v.x, o.y * v.k + v.y]); c.strokeStyle = cor.l0; c.lineWidth = Math.max(2, w * .6); c.setLineDash([6, 5]); c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.stroke(); c.setLineDash([]); c.font = `500 13px ${LETRA}`; c.textAlign = 'left'; c.textBaseline = 'middle'; this.fantasma.forEach((o, i) => { if (o.ja) return; c.beginPath(); c.arc(...p[i], 5, 0, 7); c.fillStyle = cor.fundo; c.fill(); c.lineWidth = 2; c.stroke(); c.fillStyle = cor.tinta; c.fillText(o.nome, p[i][0] + 10, p[i][1]); });
   }
