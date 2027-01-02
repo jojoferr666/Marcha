@@ -155,9 +155,9 @@ Os testes abrem o editor num Chrome e experimentam o motor, os formatos, o ecrã
 1. Sobe o número em `package.json`, em `android/app/build.gradle.kts` (`versionName` e `versionCode`) e em `VERSAO`, no `docs/editor/definicoes.js`.
 2. `npm test`.
 3. Faz commit e push. O site atualiza-se sozinho em poucos minutos.
-4. Cria a etiqueta com o mesmo número e envia-a: `git tag v5.1.3` e `git push origin v5.1.3`.
+4. Cria a etiqueta com o mesmo número e envia-a: `git tag v5.1.4` e `git push origin v5.1.4`.
 
-A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Uma etiqueta acabada em `-teste` (`v5.1.3-teste`) lança uma versão de teste, que as aplicações instaladas não propõem a ninguém. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
+A etiqueta põe o GitHub a trabalhar (`.github/workflows/lancar.yml`): corre os testes, compila o `Marcha-win.exe` e o `Marcha.apk` e cria a Release com os dois. Se já tiveres criado a Release à mão no site do GitHub, junta-lhe os ficheiros. Se alguma coisa falhar, não há Release. Uma etiqueta acabada em `-teste` (`v5.1.4-teste`) lança uma versão de teste, que as aplicações instaladas não propõem a ninguém. Em **Actions › Lançar versão › Run workflow** faz tudo menos a Release, para experimentar.
 
 O `.apk` só sai assinado se o repositório tiver estes segredos, em **Settings › Secrets and variables › Actions**:
 

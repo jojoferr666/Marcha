@@ -44,8 +44,10 @@ class RedeVias {
 
 // ---- de onde vêm as vias ----
 const velOsm = t => { const m = /^(\d+)\s*(mph)?/.exec(t ?? ''); return m ? +m[1] / 3.6 * (m[2] ? 1.609344 : 1) : 0; };
+// alta velocidade: as vias que o OpenStreetMap marca assim, mesmo nos bocados lentos, e as de 250 km/h para cima
+const tipoM = (t, alta, ms) => t === 'rail' && (alta || ms >= 249.9 / 3.6) ? 'alta' : t;
 function juntaOsm(R, els) { // a resposta da Overpass, com «out geom»
-  let n = 0; for (const w of els) { if (w.type !== 'way' || !w.geometry || !w.nodes || !FERRO.test(w.tags?.railway ?? '')) continue; const t = w.tags; R.via('w' + w.id, w.geometry.map(g => paraMerc(g.lat, g.lon)), w.nodes, { s: t.service ?? '', n: parseInt(t.layer) || (t.tunnel && t.tunnel !== 'no' ? -1 : t.bridge && t.bridge !== 'no' ? 1 : 0), v: velOsm(t.maxspeed), t: t.railway, g: t.gauge ?? '' }); n++; } return n;
+  let n = 0; for (const w of els) { if (w.type !== 'way' || !w.geometry || !w.nodes || !FERRO.test(w.tags?.railway ?? '')) continue; const t = w.tags; R.via('w' + w.id, w.geometry.map(g => paraMerc(g.lat, g.lon)), w.nodes, { s: t.service ?? '', n: parseInt(t.layer) || (t.tunnel && t.tunnel !== 'no' ? -1 : t.bridge && t.bridge !== 'no' ? 1 : 0), v: velOsm(t.maxspeed), t: tipoM(t.railway, t.highspeed === 'yes', velOsm(t.maxspeed)), g: t.gauge ?? '' }); n++; } return n;
 }
 const memoOsm = new Set();
 async function trazOsm(R, caixas, passo, cedo = () => false) { // caixas: [[sul, oeste, norte, leste]]
@@ -91,9 +93,9 @@ async function azulejosM(az, passo, cedo = () => false) { // → { vias: Map nú
   const fila = l.values(); await Promise.all(Array.from({ length: 16 }, async () => { for (const [r, x, y] of fila) { if (cedo()) throw Error(CANCELADO); const d = await (await arquivoM(r)).azulejo(z, x, y); passo?.(++feitos / l.length); if (!d) continue; for (const v of JSON.parse(td.decode(d))) vias.set(r.f === 'demolidas' ? `h${v[0]}` : v[0], v); usadas.add(r.data); } }));
   return { vias, data: [...usadas].sort()[0] ?? null };
 }
-const NOME_M = { rail: 'Comboio', light_rail: 'Metro ligeiro', subway: 'Metro', narrow_gauge: 'Via estreita', tram: 'Elétrico', monorail: 'Monocarril', funicular: 'Funicular' };
-function poeVia(O, R, id, [, e, t, s, n, vm, g, cs, nome]) { // as vias em uso e as dos estados que a pessoa aceita servem de caminho; as outras só se veem. O ficheiro traz km/h
-  const p = [], k = []; let a = 0, b = 0; for (let i = 0; i < cs.length; i += 2) { a += cs[i]; b += cs[i + 1]; p.push(paraMerc(a / 1e6, b / 1e6)); k.push(`${a},${b}`); } if (!e || O.aceita.has(e)) R.via('w' + id, p, k, { s, n, v: vm / 3.6, t: TIPOS_M[t], g, e }); else O.outras.push({ e, nome, p, t: TIPOS_M[t] });
+const NOME_M = { rail: 'Comboio', alta: 'Alta velocidade', light_rail: 'Metro ligeiro', subway: 'Metro', narrow_gauge: 'Via estreita', tram: 'Elétrico', monorail: 'Monocarril', funicular: 'Funicular' };
+function poeVia(O, R, id, [, e, t0, s, n, vm, g, cs, nome, alta]) { // as vias em uso e as dos estados que a pessoa aceita servem de caminho; as outras só se veem. O ficheiro traz km/h
+  const t = tipoM(TIPOS_M[t0], alta, vm / 3.6), p = [], k = []; let a = 0, b = 0; for (let i = 0; i < cs.length; i += 2) { a += cs[i]; b += cs[i + 1]; p.push(paraMerc(a / 1e6, b / 1e6)); k.push(`${a},${b}`); } if (!e || O.aceita.has(e)) R.via('w' + id, p, k, { s, n, v: vm / 3.6, t, g, e }); else O.outras.push({ e, nome, p, t });
 }
 function poeVias(O) { // todas as vias do mapa do Marcha na obra
   const meios = l => [...l].map(e => O.R.A[e]).filter(Boolean).map(o => [(O.R.X[o.a] + O.R.X[o.b]) / 2, (O.R.Y[o.a] + O.R.Y[o.b]) / 2]), mao = [O.mais, O.menos].map(l => [l, meios(l)]); // o que se juntou e tirou à mão fica: os números mudam, os sítios não
@@ -225,7 +227,7 @@ class Obra {
   // o jogo só mostra de −3 a +3. O que passa daí encosta ao limite, e o que estava por cima afasta-se, para as vias não trocarem de ordem
   // shortcut: com mais de três níveis debaixo do chão (ou por cima), os mais perto da superfície ficam juntos no 1
   nivel(n) { const s = Math.sign(n), l = [...this.feito.niv ??= new Set(this.feito.vias.flatMap(v => v.p.map(p => p.v.n)))].map(x => x * s).filter(x => x > 0).sort((a, b) => b - a); return !n || l[0] <= 3 ? n : s * Math.max(1, Math.min(Math.abs(n), 3 - l.indexOf(Math.abs(n)))); }
-  viaDe(v) { return this.o.vias?.[v.t] ?? BASE_VIA[v.t === 'tram' ? 2 : this.ms(v) * 3.6 > 165 ? 0 : 1]; } // a que a pessoa escolheu para este tipo, ou as do jogo
+  viaDe(v) { return this.o.vias?.[v.t] ?? BASE_VIA[v.t === 'tram' ? 2 : v.t === 'alta' || this.ms(v) * 3.6 > 165 ? 0 : 1]; } // a que a pessoa escolheu para este tipo, ou as do jogo
   ms(v) { return this.o.vels?.[v.t] / 3.6 || v.v || (v.t === 'tram' ? 0 : (this.o.vel || 0) / 3.6); } // a que a pessoa escreveu para este tipo, a do mapa, ou a das vias sem velocidade
   limite(v) { const m = this.ms(v); return (this.o.lim === false && !this.o.vels?.[v.t]) || !m || m * 3.6 >= this.viaDe(v).v ? 0 : m; }
   // as agulhas: a que ponto da outra via se liga, e em que sítio do pedaço dele, de 0 a 1 ao longo da curva

@@ -4319,6 +4319,7 @@ const EN = {
 "Escolhe uma via por tipo, do jogo ou de um mod, e a velocidade: a do mapa em cada troço, ou a que escreveres": "Choose one track per type, from the game or a mod, and the speed: the map's on each stretch, or the one you type",
 "À frente de cada tipo de via estão os quilómetros que vão no blueprint": "Next to each type of track are the kilometres that go into the blueprint",
 "Em Que vias usar, carrega na via do Comboio para usares uma dos teus mods. Em cada troço, fica com a velocidade do mapa. Se quiseres outra, escreve-a em Velocidade. Se não mexeres, vão as do jogo.": "Under Which tracks to use, press the track next to Train to use one from your mods. On each stretch it gets the map speed. If you want another, type it in Speed. If you change nothing, the game's own are used.",
+"Comboio e alta velocidade são tipos à parte: cada um com a sua via": "Train and high speed are separate types, each with its own track",
 "Serviços: letras = nome, de-até": "Services: letters = name, from-to",
 "Séries: letras = séries": "Series: letters = series",
 "Mostrar a lista": "Show the list",
