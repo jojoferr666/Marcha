@@ -93,7 +93,7 @@ async function azulejosM(az, passo, cedo = () => false) { // → { vias: Map nú
 }
 const NOME_M = { rail: 'Comboio', light_rail: 'Metro ligeiro', subway: 'Metro', narrow_gauge: 'Via estreita', tram: 'Elétrico', monorail: 'Monocarril', funicular: 'Funicular' };
 function poeVia(O, R, id, [, e, t, s, n, vm, g, cs, nome]) { // as vias em uso e as dos estados que a pessoa aceita servem de caminho; as outras só se veem. O ficheiro traz km/h
-  const p = [], k = []; let a = 0, b = 0; for (let i = 0; i < cs.length; i += 2) { a += cs[i]; b += cs[i + 1]; p.push(paraMerc(a / 1e6, b / 1e6)); k.push(`${a},${b}`); } if (!e || O.aceita.has(e)) R.via('w' + id, p, k, { s, n, v: vm / 3.6, t: TIPOS_M[t], g }); else O.outras.push({ e, nome, p, t: TIPOS_M[t] });
+  const p = [], k = []; let a = 0, b = 0; for (let i = 0; i < cs.length; i += 2) { a += cs[i]; b += cs[i + 1]; p.push(paraMerc(a / 1e6, b / 1e6)); k.push(`${a},${b}`); } if (!e || O.aceita.has(e)) R.via('w' + id, p, k, { s, n, v: vm / 3.6, t: TIPOS_M[t], g, e }); else O.outras.push({ e, nome, p, t: TIPOS_M[t] });
 }
 function poeVias(O) { // todas as vias do mapa do Marcha na obra
   const meios = l => [...l].map(e => O.R.A[e]).filter(Boolean).map(o => [(O.R.X[o.a] + O.R.X[o.b]) / 2, (O.R.Y[o.a] + O.R.Y[o.b]) / 2]), mao = [O.mais, O.menos].map(l => [l, meios(l)]); // o que se juntou e tirou à mão fica: os números mudam, os sítios não
@@ -116,7 +116,7 @@ const pecaNb = (p, i, n) => curvaNb(i ? entreNb(p[i - 1], p[i], p[i - 1].w) : p[
 const BASE_VIA = [{ id: 'waw_track_hs_1', nome: 'High speed', n: 1, v: 350, p: [33e5, 5e5, 4e6], e: 10 }, { id: 'waw_track_mid_1', nome: 'Medium speed', n: 3, v: 160, p: [11e5, 2e5, 2e6], e: 10 }, { id: 'waw_track_tram_1', nome: 'Tram', n: 2, v: 60, p: [75e4, 12e4, 85e4], e: 10 }];
 const numViaNb = T => { const M = new Map([...T].map(([n, o]) => [o.id, n])); return k => M.get(k.id) ?? k.n ?? (() => { throw Error(`Este jogo não tem a via «${k.nome}»${k.mod ? `, do mod «${k.mod}»` : ''}. Ativa o mod no jogo e grava, ou escolhe outra via.`); })(); };
 class Obra {
-  constructor(P, trocos) { this.P = P; this.tr = trocos.map(([a, b]) => ({ a, b, ch: `${a.id}|${b.id}`, por: [] })); this.R = new RedeVias(); this.o = { larg: 25, estLarg: 80, plat: 200, pontas: 200, dep: 0, vias: {} }; this.deps = new Map(); this.mais = new Set(); this.menos = new Set(); this.antes = []; this.outras = []; this.aceita = new Set(); this.esconde = new Set(); this.az = null; this.brutas = null; this.semGeo = []; const ids = new Set(trocos.flat().map(e => e.id)); this.ests = P.estacoes.filter(e => ids.has(e.id)); this.xy = new Map(); for (const e of this.ests) { const g = P.geo(e); if (g) this.xy.set(e.id, paraMerc(g[0], g[1])); else this.semGeo.push(e); } this.tr = this.tr.filter(t => this.xy.has(t.a.id) && this.xy.has(t.b.id)); this.minhas = this.ests; this.perto = []; }
+  constructor(P, trocos) { this.P = P; this.tr = trocos.map(([a, b]) => ({ a, b, ch: `${a.id}|${b.id}`, por: [] })); this.R = new RedeVias(); this.o = { larg: 25, estLarg: 80, plat: 200, pontas: 200, dep: 0, vias: {} }; this.deps = new Map(); this.mais = new Set(); this.menos = new Set(); this.antes = []; this.outras = []; this.aceita = new Set(); this.esconde = new Set(); this.oculto = new Set(); this.az = null; this.brutas = null; this.semGeo = []; const ids = new Set(trocos.flat().map(e => e.id)); this.ests = P.estacoes.filter(e => ids.has(e.id)); this.xy = new Map(); for (const e of this.ests) { const g = P.geo(e); if (g) this.xy.set(e.id, paraMerc(g[0], g[1])); else this.semGeo.push(e); } this.tr = this.tr.filter(t => this.xy.has(t.a.id) && this.xy.has(t.b.id)); this.minhas = this.ests; this.perto = []; }
   areas(mg = 1500) { return this.tr.map(t => { const p = [t.a, t.b].map(e => this.xy.get(e.id)), k = escMerc(p[0][1]), d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) * k, g = Math.max(mg, Math.min(6000, d * .25)); return { p: p[0], q: p[1], g, caixa: [Math.min(p[0][1], p[1][1]) - g / k, Math.min(p[0][0], p[1][0]) - g / k, Math.max(p[0][1], p[1][1]) + g / k, Math.max(p[0][0], p[1][0]) + g / k] }; }); }
   caixas() { return this.areas().map(({ caixa: [s, o, n, l] }) => [...deMerc(o, s), ...deMerc(l, n)]); }
   faixas() { return this.areas().map(({ p, q, g }) => [p, q, g]); }
@@ -133,7 +133,10 @@ class Obra {
     const { R, o } = this, rot = new Set(this.tr.flatMap(t => [...t.r?.e ?? [], ...t.r && t.par?.e || []])), C = R.ao([...rot], o.larg), larga = new Set(C); for (const e of this.minhas) { const p = this.xy.get(e.id); if (!p) continue; const pe = [...rot].filter(i => Math.hypot(R.X[R.A[i].a] - p[0], R.Y[R.A[i].a] - p[1]) * escMerc(p[1]) < 450); for (const i of R.ao(pe, o.estLarg)) larga.add(i); for (const q of R.perto(p[0], p[1], o.plat / 2 + 80)) larga.add(q.e); } // e o bastante para lá da estação, para a plataforma caber
     // só o que está ligado ao caminho; as vias de parque entram inteiras quando se escolhe o depósito
     const liga = de => { const s = new Set(), F = [...de], vis = new Set(F); while (F.length) { const e = F.pop(); s.add(e); for (const n of [R.A[e].a, R.A[e].b]) for (const f of R.viz[n]) if (!vis.has(f) && larga.has(f) && !(/^(yard|spur)$/.test(R.A[f].v.s) && !o.parque)) { vis.add(f); F.push(f); } } return s; }, alem = this.prolonga(liga(rot)), fica = new Set([...rot, ...alem]); for (const e of alem) larga.add(e); const s = liga(fica); this.rot = rot;
-    this.achaDep(s); for (const d of this.deps.values()) if (d.sim) for (const e of d.e) s.add(e); this.sel = this.poda(s, fica); for (const e of this.mais) if (R.A[e]) this.sel.add(e); for (const e of this.menos) this.sel.delete(e); this.vizinhas(); return s;
+    this.achaDep(s); for (const d of this.deps.values()) if (d.sim) for (const e of d.e) s.add(e); this.base = this.poda(s, fica); this.aMao(); return s;
+  }
+  aMao() { // por cima do corredor, o que se juntou e tirou à mão. Sozinho chega quando só isso mudou
+    this.sel = new Set([...this.base].filter(e => this.R.A[e])); for (const e of this.mais) if (this.R.A[e]) this.sel.add(e); for (const e of this.menos) this.sel.delete(e); this.vizinhas();
   }
   vizinhas() { // as estações do horário que são de outras linhas e ficam junto das vias escolhidas: { e, sim }. Entram por si só as das vias que se juntaram à mão
     const { R } = this, minhas = new Set(this.minhas.map(e => e.id)), P0 = this.minhas.map(e => this.xy.get(e.id)).filter(Boolean); for (const s of this.perto) this.xy.delete(s.e.id); this.perto = [];
@@ -151,11 +154,16 @@ class Obra {
     const { R } = this, C = 2 * Math.PI * MERC, r = { t: [], s: [], p: [] }; for (const c of this.cadeias()) for (let i = 0; i < c.e.length;) { const k = nivelK(R.A[c.e[i]]), pts = [c.n[i]]; for (; i < c.e.length && nivelK(R.A[c.e[i]]) === k; i++) pts.push(c.n[i + 1]); let a = 0, b = 0; r[k].push(simplifica(pts.map(n => [Math.round((R.X[n] / C + .5) * 1e8), Math.round((.5 - R.Y[n] / C) * 1e8)]), 12).flatMap(([x, y]) => { const q = [x - a, y - b]; a = x; b = y; return q; })); }
     const ca = this.areas(0).map(o => o.caixa), o = {}; for (const { e, p } of this.outras) if (p.some(([x, y]) => ca.some(([s, w, n, l]) => y >= s && y <= n && x >= w && x <= l))) { let a = 0, b = 0; (o[e] ??= []).push(simplifica(p.map(([x, y]) => [Math.round((x / C + .5) * 1e8), Math.round((.5 - y / C) * 1e8)]), 12).flatMap(([x, y]) => { const q = [x - a, y - b]; a = x; b = y; return q; })); } if (Object.keys(o).length) r.o = o; return r;
   }
+  tapada(o) { return this.oculto.has(o.v.t) || this.oculto.has(o.v.e); } // não se vê no mapa. oculto: tipos de via ('rail') e estados (1 a 5)
+  poeRede(t, sim) { // um tipo de via pode entrar, ou não. Os caminhos só se procuram outra vez quando podem mudar
+    const { R } = this, novos = sim ? [...R.fora.values()].filter(o => o.v.t === t).map(o => [R.X[o.a], R.Y[o.a]]) : [], cx = this.areas(3000); sim ? this.esconde.delete(t) : this.esconde.add(t); R.esconde(this.esconde); this.antes = [];
+    this.tr.forEach((q, i) => { const [s, w, n, l] = cx[i].caixa; if (sim ? !q.r || novos.some(([x, y]) => x > w && x < l && y > s && y < n) : [q.r, q.alt, q.par].some(r => r?.e.some(e => !R.A[e]))) this.procura(q); }); this.corredor(); this.monta();
+  }
   guarda() { this.antes.push([new Set(this.mais), new Set(this.menos)]); if (this.antes.length > 30) this.antes.shift(); }
   anula() { const a = this.antes.pop(); if (a) [this.mais, this.menos] = a; }
   zona([x0, y0, x1, y1], junta) { // todas as vias que passam pelo retângulo, de uma vez. Devolve quantos metros mudaram
     const toca = (ax, ay, bx, by) => { let t0 = 0, t1 = 1; for (const [p, d, a, b] of [[ax, bx - ax, x0, x1], [ay, by - ay, y0, y1]]) { if (!d) { if (p < a || p > b) return false; continue; } const u = (a - p) / d, w = (b - p) / d; t0 = Math.max(t0, Math.min(u, w)); t1 = Math.min(t1, Math.max(u, w)); } return t0 <= t1; };
-    const { R } = this; let m = 0; this.guarda(); R.A.forEach((o, e) => { if (!o || this.sel.has(e) === junta) return; if (!toca(R.X[o.a], R.Y[o.a], R.X[o.b], R.Y[o.b])) return; (junta ? this.menos : this.mais).delete(e); (junta ? this.mais : this.menos).add(e); m += o.m; }); if (!m) this.antes.pop(); return m;
+    const { R } = this; let m = 0; this.guarda(); R.A.forEach((o, e) => { if (!o || this.sel.has(e) === junta || (junta && this.tapada(o))) return; if (!toca(R.X[o.a], R.Y[o.a], R.X[o.b], R.Y[o.b])) return; (junta ? this.menos : this.mais).delete(e); (junta ? this.mais : this.menos).add(e); m += o.m; }); if (!m) this.antes.pop(); return m;
   }
   toca(e0) { // junta ou tira, à mão, a via onde se tocou: de uma agulha à outra, até 400 m para cada lado
     this.guarda(); const { R } = this, l = [e0], { a, b } = R.A[e0], tem = this.sel.has(e0); for (let n of [a, b]) { let e = e0, m = 0; while (R.viz[n].length === 2 && m < 400) { const f = R.viz[n].find(x => x !== e); if (f === undefined || l.includes(f) || this.sel.has(f) !== tem) break; l.push(f); m += R.A[f].m; n = R.outro(f, n); e = f; } } for (const e of l) { this.mais.delete(e); this.menos.delete(e); (tem ? this.menos : this.mais).add(e); }
@@ -184,10 +192,11 @@ class Obra {
     const feitas = new Map(), ponta = l => { const d = l && feitas.get(l.d); if (!d?.p) return null; const [x, y] = em(l.d, l.s); let m = null; d.p.forEach((o, i) => { if (o.f < l.s - 60 || (d.p[i - 1]?.f ?? 0) > l.s + 60) return; const c = pecaNb(d.p, i), T = c.at(-1).m; for (let q = 1; q < c.length; q++) { const a = c[q - 1], b = c[q], h = b.m - a.m || 1, t = Math.max(0, Math.min(1, ((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / (h * h))), o = entreNb(a, b, t), e = Math.hypot(o.x - x, o.y - y); if (!m || e < m.e) m = { e, i, t: (a.m + h * t) / (T || 1), u: [(b.x - a.x) / h * l.dir, (b.y - a.y) / h * l.dir] }; } }); if (!m) return null; m.t = Math.max(.01, Math.min(.99, m.t)); return Object.assign(l, m, naCurva(pecaNb(d.p, m.i), m.t)); };
     const faz = c => { if (feitas.has(c)) return; feitas.set(c, {}); for (const l of [c.ini, c.fim]) if (l) faz(l.d); feitas.set(c, { c, p: this.tracada(c, em, ponta(c.ini), ponta(c.fim)), ini: c.ini, fim: c.fim }); }; this.novas = new Map(); C.forEach(faz); this.tc = { R, m: this.novas }; const vias = C.map(c => feitas.get(c)); for (let q = 0; q < 2; q++) for (const v of vias) for (const [l, o] of [[v.ini, v.p[0]], [v.fim, v.p.at(-1)]]) if (l && ponta(l)) { o.x = l.x; o.y = l.y; } // duas vezes: uma via de onde saem outras também pode acabar numa agulha
     for (const v of vias) v.c.curva = q => v.p.flatMap((o, i) => o.pl === q ? pecaNb(v.p, i, 6) : []);
-    return this.feito = { vias, ests: E, av, m: soma(vias, v => v.c.m), n: soma(vias, v => v.p.length), agu: soma(C, c => c.agu.length) };
+    const km = new Map(); for (const c of C) for (const e of c.e) { const { v, m } = R.A[e]; for (const k of [v.t, v.e]) if (k) km.set(k, (km.get(k) ?? 0) + m); } // por tipo e por estado, só do que vai ser escrito
+    return this.feito = { vias, ests: E, av, km, m: soma(vias, v => v.c.m), n: soma(vias, v => v.p.length), agu: soma(C, c => c.agu.length) };
   }
   tracada(c, em, ini, fim) { // o traçado é o que mais demora: uma via que ficou igual à da última vez não se refaz
-    const { o } = this, k = JSON.stringify([c.e, c.pl.map(q => [q.a, q.b]), [ini, fim].map(l => l && [l.x, l.y, ...l.u]), Object.entries(o.vias ?? {}).map(([t, l]) => [t, l.map(x => x.id)]), o.lim, o.vel]), p = (this.tc?.R === this.R && this.tc.m.get(k)) || this.traca(c, em, ini, fim).map(x => ({ ...x, pl: x.pl ? c.pl.indexOf(x.pl) : -1 })); this.novas.set(k, p); return p.map(x => ({ ...x, pl: c.pl[x.pl] ?? null }));
+    const { o } = this, k = JSON.stringify([c.e, c.pl.map(q => [q.a, q.b]), [ini, fim].map(l => l && [l.x, l.y, ...l.u]), Object.entries(o.vias ?? {}).map(([t, x]) => [t, x.id]), o.vels, o.lim, o.vel]), p = (this.tc?.R === this.R && this.tc.m.get(k)) || this.traca(c, em, ini, fim).map(x => ({ ...x, pl: x.pl ? c.pl.indexOf(x.pl) : -1 })); this.novas.set(k, p); return p.map(x => ({ ...x, pl: c.pl[x.pl] ?? null }));
   }
   // de uma via do mapa aos pontos do jogo: [{ x, y, w, v, pl, f }], em que w é onde acaba o pedaço do ponto, e f os metros da via aí
   // Quanto mais afastados os pontos, mais larga a curva, e no jogo é o raio que manda na velocidade (cerca de 5 × a raiz do raio). Por isso só se apertam onde a curva fugia da via do mapa, e aos poucos
@@ -215,15 +224,10 @@ class Obra {
   }
   // o jogo só mostra de −3 a +3. O que passa daí encosta ao limite, e o que estava por cima afasta-se, para as vias não trocarem de ordem
   // shortcut: com mais de três níveis debaixo do chão (ou por cima), os mais perto da superfície ficam juntos no 1
-  nivel(n) { const s = Math.sign(n), l = [...new Set(this.feito.vias.flatMap(v => v.p.map(p => p.v.n * s)))].filter(x => x > 0).sort((a, b) => b - a); return !n || l[0] <= 3 ? n : s * Math.max(1, Math.min(Math.abs(n), 3 - l.indexOf(Math.abs(n)))); }
-  viaDe(v) { // das vias que a pessoa escolheu para esta rede, a mais barata que chega à velocidade do mapa. Sem escolha, as do jogo
-    const l = this.o.vias?.[v.t], kmh = this.ms(v) * 3.6; if (!l?.length) return BASE_VIA[v.t === 'tram' ? 2 : kmh > 165 ? 0 : 1]; const quer = kmh || (/^(rail|narrow_gauge)$/.test(v.t) ? 160 : 80), da = l.filter(x => x.v * 1.035 >= quer); return da.length ? da.reduce((a, b) => b.p[1] < a.p[1] || (b.p[1] === a.p[1] && b.v < a.v) ? b : a) : l.reduce((a, b) => b.v > a.v ? b : a);
-  }
-  custo() { // [{ via, m, c }]: metros e dinheiro por cada via, com as plataformas mais caras. Não conta passagens por cima de estradas
-    const r = new Map(); for (const { p } of this.feito.vias) p.forEach((o, i) => { const via = this.viaDe(o.v), m = pecaNb(p, i, 6).at(-1).m * escMerc(o.y), n = this.nivel(o.v.n), q = r.get(via.id) ?? r.set(via.id, { via, m: 0, c: 0 }).get(via.id); q.m += m; q.c += m / 1000 * via.p[n > 0 ? 0 : n < 0 ? 2 : 1] * (o.pl ? via.e : 1); }); return [...r.values()].sort((a, b) => b.c - a.c);
-  }
-  ms(v) { return v.v || (v.t === 'tram' ? 0 : (this.o.vel || 0) / 3.6); } // a do mapa, ou a que a pessoa escolheu para as vias sem velocidade
-  limite(v) { const m = this.ms(v); return this.o.lim === false || !m || m * 3.6 >= this.viaDe(v).v ? 0 : m; }
+  nivel(n) { const s = Math.sign(n), l = [...this.feito.niv ??= new Set(this.feito.vias.flatMap(v => v.p.map(p => p.v.n)))].map(x => x * s).filter(x => x > 0).sort((a, b) => b - a); return !n || l[0] <= 3 ? n : s * Math.max(1, Math.min(Math.abs(n), 3 - l.indexOf(Math.abs(n)))); }
+  viaDe(v) { return this.o.vias?.[v.t] ?? BASE_VIA[v.t === 'tram' ? 2 : this.ms(v) * 3.6 > 165 ? 0 : 1]; } // a que a pessoa escolheu para este tipo, ou as do jogo
+  ms(v) { return this.o.vels?.[v.t] / 3.6 || v.v || (v.t === 'tram' ? 0 : (this.o.vel || 0) / 3.6); } // a que a pessoa escreveu para este tipo, a do mapa, ou a das vias sem velocidade
+  limite(v) { const m = this.ms(v); return (this.o.lim === false && !this.o.vels?.[v.t]) || !m || m * 3.6 >= this.viaDe(v).v ? 0 : m; }
   // as agulhas: a que ponto da outra via se liga, e em que sítio do pedaço dele, de 0 a 1 ao longo da curva
   aponta(ids, l) { const V = this.feito.vias.find(v => v.c === l.d); return { id: ids(V, l.i), t: l.t, dir: l.dir }; }
 }
