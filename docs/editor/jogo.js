@@ -7,6 +7,20 @@ const MERC = 6378137, paraMerc = (lat, lon) => [MERC * lon * Math.PI / 180, MERC
 const f32 = v => [...new Uint8Array(Float32Array.of(v).buffer)], f64 = v => [...new Uint8Array(Float64Array.of(v).buffer)], txtNb = s => { const b = new TextEncoder().encode(s ?? ''); return [...uvNb(b.length), ...b]; }, listaNb = l => [...uvNb(l.length), ...l.flatMap(uvNb)], ZERO = n => Array(n).fill(0), hexB = h => h.match(/../g).map(x => parseInt(x, 16));
 const nivelNb = v => v % 2 ? -(v + 1) / 2 : v / 2, deNivel = n => n < 0 ? -2 * n - 1 : 2 * n;
 
+// ---- a curva do jogo ----
+// Cada ponto (c) manda num pedaço de via, da fronteira com o ponto anterior (a) à fronteira com o seguinte (b). A curva é a de Hobby: passa nas fronteiras e só se chega ao ponto.
+// O peso (w) diz onde fica a fronteira entre um ponto e o seguinte: .5 é a meio. O que é do ponto (nível, velocidade, tipo, plataforma) vale no pedaço inteiro. Conferido ao milímetro em 3400 agulhas e 1100 paragens feitas no jogo
+const entreNb = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+function curvaNb(a, c, b, n = 24) { // [{ x, y, m }]: m é o caminho feito desde a, na medida do mapa
+  const r = [{ x: a.x, y: a.y, m: 0 }], poe = (x, y) => { const u = r.at(-1); r.push({ x, y, m: u.m + Math.hypot(x - u.x, y - u.y) }); }, igual = (p, q) => p.x === q.x && p.y === q.y, { sin, cos, atan2 } = Math, dir = (p, q) => atan2(q.y - p.y, q.x - p.x), volta = x => atan2(sin(x), cos(x)), f = dir(a, b), t = volta(dir(a, c) - f), p = volta(f - dir(c, b));
+  if (igual(a, c) || igual(b, c) || Math.abs(t) + Math.abs(p) < 1e-6) { poe(b.x, b.y); return r; }
+  const d = Math.hypot(b.x - a.x, b.y - a.y) / 3, h = (5 ** .5 - 1) / 2, k = 2 ** .5 * (sin(t) - sin(p) / 16) * (sin(p) - sin(t) / 16) * (cos(t) - cos(p)), R = d * (2 + k) / (1 + h * cos(t) + (1 - h) * cos(p)), S = d * (2 - k) / (1 + h * cos(p) + (1 - h) * cos(t)), P = [a, { x: a.x + R * cos(f + t), y: a.y + R * sin(f + t) }, { x: b.x - S * cos(f - p), y: b.y - S * sin(f - p) }, b];
+  for (let i = 1; i <= n; i++) { const u = i / n, v = 1 - u, B = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u]; poe(P.reduce((m, q, i) => m + q.x * B[i], 0), P.reduce((m, q, i) => m + q.y * B[i], 0)); } return r;
+}
+const naCurva = (l, t) => { const m = l.at(-1).m * t; let i = 1; while (i < l.length - 1 && l[i].m < m) i++; return entreNb(l[i - 1], l[i], (m - l[i - 1].m) / (l[i].m - l[i - 1].m || 1)); };
+// em que troço cai uma agulha, e a que parte dele: { s: o ponto onde o troço começa, f: de 0 a 1 }. lt conta ao longo do pedaço do ponto a que ela se liga
+const ondeLiga = (V, o) => { const p = V.get(o.liga); if (!p) return null; const ant = V.get(p.ant), seg = V.get(p.seg), mm = (a, b) => a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0, A = mm(ant, p) * (1 - (ant?.w ?? 0)), B = mm(p, seg) * p.w, k = o.lt * (A + B), s = ant && (k < A || !seg) ? ant : p; return s.seg ? { s, f: s === p ? (k - A) / (B || 1) * p.w : 1 - (1 - k / A) * (1 - ant.w) } : null; };
+const MARCA_VIA = '\0\0\0\0\0\0\x04@\0\0\0\0\0\0\0@', utf8Nb = t => new TextDecoder().decode(Uint8Array.from(t, c => c.charCodeAt(0)));
 class JogoNb {
   constructor(sv) { this.sv = sv; this.b = sv.b; this.v = sv.v; this.s = sv.s; this.falhas = {}; }
   // ---- achar e ler os registos ----
@@ -21,7 +35,7 @@ class JogoNb {
   get rv() { return this._rv ??= this.lugares(0, JT.via) ?? this.acha(JT.via) ?? { p: 0, a: 1, z: 1, n: 0, ids: [], vivos: [], m: 0, r: 2 }; }
   no(p) { // um ponto de via: a parte que se conhece
     const { b, v, sv } = this, o = { p }; [o.id, p] = sv.u(p); o.est = b[p]; o.pe = p++; if (o.est > 1) return null; o.pt = p; [o.tipo, p] = sv.u(p); o.pn = p; [o.niv, p] = sv.u(p); o.zn = p; o.dir = b[p++]; if ((o.dir !== 1 && o.dir !== 255) || o.tipo % 2 || o.niv > 200) return null;
-    [o.ant, p] = sv.u(p); [o.seg, p] = sv.u(p); if ((o.ant && tipoId(o.ant) !== 1) || (o.seg && tipoId(o.seg) !== 1) || b[p]) return null; o.vmax = v.getFloat32(p + 1, true); o.x = v.getFloat64(p + 5, true); o.y = v.getFloat64(p + 13, true); if (!(o.vmax >= 0 && o.vmax <= 400) || !(Math.abs(o.x) < 2.01e7) || !(Math.abs(o.y) < 3e7) || !o.x) return null; p += 29; [o.esta, p] = sv.u(p); if (o.esta && tipoId(o.esta) !== 2) return null; [o.plat, p] = sv.u(p); o.q = p; return o;
+    [o.ant, p] = sv.u(p); [o.seg, p] = sv.u(p); if ((o.ant && tipoId(o.ant) !== 1) || (o.seg && tipoId(o.seg) !== 1) || b[p]) return null; o.vmax = v.getFloat32(p + 1, true); o.x = v.getFloat64(p + 5, true); o.y = v.getFloat64(p + 13, true); o.w = v.getFloat32(p + 25, true); if (!(o.vmax >= 0 && o.vmax <= 400) || !(Math.abs(o.x) < 2.01e7) || !(Math.abs(o.y) < 3e7) || !o.x) return null; p += 29; [o.esta, p] = sv.u(p); if (o.esta && tipoId(o.esta) !== 2) return null; [o.plat, p] = sv.u(p); o.q = p; return o;
   }
   get vias() { // Map(número → ponto)
     if (this._vias) return this._vias; const M = this._vias = new Map(), { rv, s } = this; let p = rv.r; rv.vivos.forEach((id, i) => { const k = i ? String.fromCharCode(...uvNb(id)) : null, u = p; let o = null; if (!i) o = this.no(p); else for (let q = s.indexOf(k, p); q >= 0; q = s.indexOf(k, q + 1)) { o = this.no(q); if (o) break; if (q > u + 60000) break; } if (!o) throw Error('Não consegui ler as vias deste jogo.'); if (i) M.get(rv.vivos[i - 1]).z = o.p; M.set(id, o); p = o.q; });
@@ -95,12 +109,21 @@ class JogoNb {
   tag(id) { return this._tn ??= new Map((this.etiquetas?.d ?? []).map(o => [o.id, o])), this._tn.get(id) ?? null; }
   caminhoTag(id) { const r = []; for (let o = this.tag(id), k = 0; o && k < 12; o = this.tag(o.mae), k++) r.unshift(o.nome); return r; }
   // ---- plataformas ----
+  // as vias que o jogo conhece, com as dos mods: Map(número → { id, nome, mod, v: km/h, f: fator da curva, usa: quantos pontos de via a usam, p: preço por km em [viaduto, superfície, túnel], e: vezes o preço nas plataformas })
+  // O número muda de jogo para jogo; o id não. Cada camada traz velocidade, fator da curva, preço por metro, vezes nas estações e nas oficinas, e três constantes, que servem de marca
+  get tiposVia() {
+    if (this._tv) return this._tv; const { s, sv, v } = this, T = this._tv = new Map(), t0 = s.indexOf('\x0ewaw_track_hs_1'), L = []; if (t0 < 0) return T; const lt = (p, z) => { let n; [n, p] = sv.u(p); return n > 0 && n < 120 && p + n <= z ? [utf8Nb(s.slice(p, p + n)), p + n] : null; };
+    const usa = new Map(); for (const o of this.vias.values()) usa.set(o.tipo / 2, (usa.get(o.tipo / 2) ?? 0) + 1);
+    for (let i = s.indexOf(MARCA_VIA, t0); i > 0; i = s.indexOf(MARCA_VIA, i + 16)) L.push(i - 48); for (let k = 0; k + 2 < L.length; k++) { const z = L[k]; for (let p = z - 9; p >= 0 && p > z - 300; p--) { const a = lt(p, z); if (!a || this.b[a[1]] !== 1) continue; let [n, q] = sv.u(a[1] + 1); if (n < 2 || n % 2) continue; const nome = lt(q, z), loc = nome && lt(nome[1], z); if (!loc) continue; let [et, r] = sv.u(loc[1]); while (et-- > 0 && r) r = lt(r, z)?.[1]; if (r !== z) continue;
+      const g = (c, d) => v.getFloat64(L[k + c] + d, true), id = a[0], m = s.indexOf(String.fromCharCode(id.length) + id, t0), h = [...s.slice(Math.max(0, m - 30000), m).matchAll(/\x04[\x06-\x0c]\d{6,12}/g)].at(-1), mod = h && lt(m - Math.min(m, 30000) + h.index + h[0].length, m)?.[0]; T.set(n / 2, { id, nome: nome[0], mod: mod ?? '', v: Math.round(g(1, 0) * 3.6), f: g(1, 8), p: [0, 1, 2].map(c => Math.round(g(c, 16) * 1000)), e: g(1, 24), usa: usa.get(n / 2) ?? 0 }); k += 2; break; } } return T;
+  }
   get plataformas() { // Map('estação|índice' → { est, i, nos: [seguidos], m: comprimento })
-    if (this._pl) return this._pl; const M = this._pl = new Map(); for (const o of this.vias.values()) if (o.esta) { const k = `${o.esta}|${o.plat / 2}`; (M.get(k) ?? M.set(k, { est: o.esta, i: o.plat / 2, nos: [] }).get(k)).nos.push(o); } for (const q of M.values()) { q.m = 0; for (const o of q.nos) { const n = this.vias.get(o.seg); if (n) q.m += this.troco(o, n); } } return M; // cada ponto manda no troço que começa nele: o último conta até ao ponto seguinte
+    if (this._pl) return this._pl; const M = this._pl = new Map(); for (const o of this.vias.values()) if (o.esta) { const k = `${o.esta}|${o.plat / 2}`; (M.get(k) ?? M.set(k, { est: o.esta, i: o.plat / 2, nos: [] }).get(k)).nos.push(o); } for (const q of M.values()) { q.m = 0; for (const o of q.nos) q.m += this.metros(o); } return M;
   }
-  troco(a, b) { // metros entre dois pontos seguidos, pela curva
-    const h = Math.hypot(b.x - a.x, b.y - a.y); if (!h) return 0; const w = x => (x + 3 * Math.PI) % (2 * Math.PI) - Math.PI, t = (u, v) => Math.atan2(v.y - u.y, v.x - u.x), m = t(a, b), pa = this.vias.get(a.ant), sb = this.vias.get(b.seg), d = [pa && w(t(pa, a) - m), sb && w(t(b, sb) - m)].filter(x => x !== undefined && x !== null && isFinite(x)).map(Math.abs), x = d.length ? soma(d, y => y) / d.length / 2 : 0; return h * escMerc(a.y) * (x > 1e-6 && x < .8 ? x / Math.sin(x) : 1);
-  }
+  peca(o) { const a = this.vias.get(o.ant), b = this.vias.get(o.seg); return curvaNb(a ? entreNb(a, o, a.w) : o, o, b ? entreNb(o, b, o.w) : o); } // o pedaço de via de um ponto
+  // a velocidade a que se pode passar no pedaço de um ponto, em km/h: a do tipo de via, a que lá puseram, e a da curva, que é o fator da via vezes a raiz do raio médio. Conferido em 300 troços de jogos do João
+  vmaxDe(o) { const M = this._vm ??= new Map(); let r = M.get(o.id); if (r === undefined) { const T = this.tiposVia.get(o.tipo / 2), c = this.peca(o); let g = 0; for (let i = 2; i < c.length; i++) { const x = c[i - 1].x - c[i - 2].x, y = c[i - 1].y - c[i - 2].y, u = c[i].x - c[i - 1].x, v = c[i].y - c[i - 1].y; g += Math.abs(Math.atan2(x * v - y * u, x * u + y * v)); } M.set(o.id, r = Math.min(T?.v ?? 160, o.vmax * 3.6 || Infinity, (T?.f ?? 5.21) * Math.sqrt(c.at(-1).m * escMerc(o.y) / Math.max(g, 1e-9)))); } return r; }
+  metros(o) { return this.peca(o).at(-1).m * escMerc(o.y); }
   nomePlat(q) { return String(q.i + 1); }
   platDe(pl) { const n = this.vias.get(pl.a.id) ?? this.vias.get(pl.b.id); if (!n?.esta) { const m = this.vias.get(pl.b.id); return m?.esta ? `${m.esta}|${m.plat / 2}` : null; } return `${n.esta}|${n.plat / 2}`; }
 }

@@ -32,7 +32,7 @@ Editor de redes, horários e gráficos de marchas de comboios. O mesmo editor no
 | **NIMBY Rails** | Traz o horário, o mapa, o jogo gravado, os resultados (`.tsv`) e os mods de comboios. Escreve uma cópia do jogo com as tuas horas, turnos, plataformas, nomes e etiquetas. Mostra o que aconteceu em cada dia, diz que comboios vão cheios e quantos faltam, e deixa experimentar outra frequência antes de mudares. A partir de um GTFS, desenha as vias e as estações em blueprint e depois cria as linhas, as listas e os turnos. Juntas ou tiras vias uma a uma ou por zonas, e vês as linhas em construção, planeadas, desativadas e demolidas. Escreve só na versão 1.20.5 do jogo. |
 | **Janelas** | Quantas quiseres: encostam às bordas e umas às outras, ou flutuam. Faixa de ferramentas completa ou numa linha, e painéis que mudam de lado. Guardas as tuas arrumações com um nome. |
 | **Comandos** | Um painel onde se escreve `moveTrain(13101, -4)` em vez de carregar, com `\help`, exemplos e o registo de tudo o que se fez, com as horas. Os que repetes juntam-se em botões teus. |
-| **Aprender** | 74 tutoriais, 71 deles guiados dentro do editor, com a percentagem do que já fizeste, 12 vídeos curtos e [dois vídeos com voz](https://jojoferr666.github.io/Marcha/videos.html), por capítulos. |
+| **Aprender** | 75 tutoriais, 72 deles guiados dentro do editor, com a percentagem do que já fizeste, 12 vídeos curtos e [dois vídeos com voz](https://jojoferr666.github.io/Marcha/videos.html), por capítulos. |
 | **Vários projetos** | Abre na página dos projetos. Cada projeto tem a sua janela, e fecha-se sem fechar o Marcha. |
 | **Dois aparelhos** | O mesmo ficheiro numa pasta partilhada, com as mudanças dos dois lados juntas. |
 
@@ -62,7 +62,7 @@ docs/                 o site (é esta pasta que o GitHub Pages publica)
   documentacao.html   o manual
   comandos.html       manual do painel de comandos
   onde-esta.html      onde está cada função da 3.5.0
-  tutoriais.html      74 tutoriais
+  tutoriais.html      75 tutoriais
   exemplos.html       página dos exemplos
   extensoes.html      página das extensões; os ficheiros estão em extensoes/
   en/                 as mesmas páginas em inglês

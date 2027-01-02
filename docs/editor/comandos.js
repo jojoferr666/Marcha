@@ -94,7 +94,7 @@ exportarGtfs|exportGtfs|Exporta em GTFS.|Exports as GTFS.
 exportarGeo|exportGeo|Exporta a rede num mapa GeoJSON.|Exports the network as a GeoJSON map.
 trazTsv|importResults|Lê os resultados que o NIMBY Rails exportou (.tsv).|Reads the results exported by NIMBY Rails (.tsv).
 vigiarNb|watchGame|Escolhe a pasta do NIMBY Rails, para o Marcha avisar quando há um ficheiro novo.|Picks the NIMBY Rails folder, so that Marcha tells you when there is a new file.
-agulhasNb|gameSwitches|Põe no Quadro as agulhas que as estações têm no jogo.|Puts on the Board the switches that the stations have in the game.
+agulhasNb|gameSwitches|Põe no Quadro as agulhas que as estações têm no jogo ou, sem jogo, as do mapa que está em Criar no jogo.|Puts on the Board the switches that the stations have in the game or, without a game, those of the map in Build in the game.
 ese|whatIf|Experimenta outra frequência num serviço, sem mudar o horário.|Tries another frequency on a service, without changing the timetable.
 botoes|commandButtons|Cria botões teus, cada um com uma lista de comandos.|Creates your own buttons, each with a list of commands.
 palavras|glossary|Explica as palavras do caminho de ferro.|Explains the railway words.

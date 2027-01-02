@@ -4141,6 +4141,157 @@ const EN = {
 "nos dois sentidos": "both ways",
 " certos": " exactly",
 ", nos dois sentidos": ", both ways",
+"Na 5.0.1: as vias que o Marcha faz no jogo seguem a curva do jogo, com as agulhas e as velocidades no sítio certo": "In 5.0.1: the tracks Marcha makes in the game follow the game's own curve, with switches and speeds in the right place",
+"Aproxima o mapa para trazer mais vias.": "Zoom in to bring in more tracks.",
+"A trazer mais vias…": "Bringing in more tracks…",
+"Não consegui trazer mais vias. Mexe no mapa para tentar outra vez.": "Could not bring in more tracks. Move the map to try again.",
+"sem velocidade no mapa": "no speed on the map",
+"Que redes entram": "Which networks to include",
+"Tira as que não queres ver nem seguir.": "Untick the ones you do not want to see or follow.",
+"Vias sem velocidade no mapa (km/h)": "Tracks with no speed on the map (km/h)",
+"Escreve um número entre 5 e 350.": "Type a number between 5 and 350.",
+"Muitas vias antigas ou fora de uso não trazem velocidade. Ficam em via de 160 km/h, e só a curva as limita.": "Many old or disused tracks have no speed. They become 160 km/h track, and only the curves limit them.",
+"Em Criar no jogo: escolhe se entram comboio, metro ou elétrico, e anda no mapa do Marcha para trazer mais vias": "In Create in the game: choose whether to include rail, metro or tram, and move around the Marcha map to bring in more tracks",
+"Via estreita": "Narrow gauge",
+"Monocarril": "Monorail",
+"Funicular": "Funicular",
+"Vias dos teus mods: escolhe-as pelo nome, com a velocidade e o preço, e vê quanto custa a obra": "Tracks from your mods: pick them by name, with speed and price, and see what the work costs",
+"Que vias usar": "Which tracks to use",
+"As do jogo": "The game's own",
+"via escolhida": "track chosen",
+"vias escolhidas": "tracks chosen",
+"por km": "per km",
+"Jogo base": "Base game",
+"Com as plataformas, e sem as passagens por cima de estradas.": "Includes platforms, but not road overpasses.",
+"Procurar pelo nome da via ou do mod": "Search by track or mod name",
+"Procurar uma via": "Search for a track",
+"Nenhuma via com este nome.": "No track with this name.",
+"Marca as que queres usar. Em cada troço ponho a mais barata que chega à velocidade do mapa. Sem nenhuma marcada, uso as do jogo.": "Tick the ones you want to use. On each stretch I put the cheapest one that reaches the map speed. With none ticked, I use the game's own.",
+"Escolhe um jogo gravado com os teus mods ativos. Só o leio.": "Choose a saved game with your mods active. I only read it.",
+"A ler as vias do jogo": "Reading the game's tracks",
+"Não encontrei a lista das vias neste jogo. Grava-o outra vez no jogo e tenta de novo.": "I could not find the list of tracks in this game. Save it again in the game and try once more.",
+"O blueprint para os mods só leva as vias do jogo base. Com vias de mods, usa «Criar a cópia do jogo».": "The mods blueprint only takes the base game's tracks. With mod tracks, use “Create the copy of the game”.",
+"mil": "k",
+"Partem daqui cheios: mais comboios, ou maiores": "They leave here full: more trains, or bigger ones",
+"Já vêm cheios: faltam lugares antes daqui": "They arrive full: seats are missing before here",
+"Enchem aqui: um comboio a começar aqui ajudava": "They fill up here: a train starting here would help",
+"Há lugar, mas muita gente não os apanha: vê a frequência e o preço": "There is room, but many people do not catch them: check frequency and price",
+"O que o jogo mediu": "What the game measured",
+"Para quem já vem cheio, mais frequência ou comboios maiores. Onde enchem, outro comboio a partir dali.": "Where they arrive full, more frequency or bigger trains. Where they fill up, another train from there.",
+"Já chegam cheios": "Arrive full",
+"Partem cheios": "Leave full",
+"O que quer dizer": "What it means",
+"Faltam lugares: comboios maiores ou mais seguidos": "Not enough seats: bigger or more frequent trains",
+"Transbordos que falham no jogo": "Connections that fail in the game",
+"Saem para mudar": "Get off to change",
+"Falham": "Fail",
+"Quem recusou o preço": "Who refused the price",
+"Apareceram": "Turned up",
+"Acharam caro": "Found it expensive",
+"De quem apareceu": "Of those who turned up",
+"Choques entre comboios": "Train collisions",
+"Dois comboios ocuparam a mesma via. Vê os sinais e os conflitos do horário.": "Two trains were on the same track. Check the signals and the timetable conflicts.",
+"Dinheiro em intervenções": "Money spent on interventions",
+"O jogo teve de ir buscar um comboio preso. Vê se alguma linha ficou sem caminho.": "The game had to rescue a stuck train. Check whether a line lost its path.",
+"Pessoas levadas para o depósito": "People taken to the depot",
+"Um comboio foi para o depósito com gente lá dentro. Confirma que a última paragem do turno deixa sair todos.": "A train went to the depot with people on board. Make sure the last stop of the shift lets everyone off.",
+"Pessoas retiradas numa intervenção": "People removed in an intervention",
+"Estavam num comboio que o jogo teve de tirar da via.": "They were on a train the game had to take off the track.",
+"Pessoas que encontraram a estação cheia": "People who found the station full",
+"A estação chegou ao limite. Precisa de comboios mais seguidos ou maiores, ou de mais plataformas.": "The station reached its limit. It needs more frequent or bigger trains, or more platforms.",
+"Pessoas que acharam o bilhete caro": "People who found the ticket expensive",
+"Não chegaram a viajar por causa do preço. Experimenta baixá-lo nas linhas que lá passam.": "They never travelled because of the price. Try lowering it on the lines that call there.",
+"Pessoas que desistiram num transbordo": "People who gave up at a connection",
+"Para ver já": "Look at this first",
+"Lucro por linha, dia a dia": "Profit per line, day by day",
+"Lucro é o que entra em bilhetes menos a circulação e a manutenção. As compensações e as devoluções são lançadas nas estações, e não na linha.": "Profit is ticket income minus running and maintenance. Compensation and refunds are charged to stations, not to the line.",
+"Fim de semana": "Weekend",
+"Do lucro todo": "Of all profit",
+"Por viagem": "Per trip",
+"Por pessoa": "Per person",
+"Melhor dia": "Best day",
+"Pior dia": "Worst day",
+"Quando se paga cada comboio": "When each train pays for itself",
+"Com o lucro dos últimos dias. As viagens são uma estimativa: os quilómetros de um dia a dividir pela viagem média do projeto. Não conta compensações nem devoluções.": "Based on the profit of the last days. Trips are an estimate: one day's kilometres divided by the project's average trip. Compensation and refunds are not counted.",
+"Custou": "Cost",
+"Já rendeu": "Earned so far",
+"Lucro por dia": "Profit per day",
+"Paga-se em": "Pays for itself in",
+"Viagens até lá": "Trips until then",
+"já se pagou": "already paid for",
+"com este lucro, nunca": "at this profit, never",
+"não andou nestes dias": "did not run on these days",
+"de quem mudou de comboio desistiu": "of those changing trains gave up",
+"Apareceram nas estações": "Turned up at stations",
+"Entraram no primeiro comboio": "Boarded their first train",
+"Nunca tiveram comboio": "Never had a train",
+"Faltam comboios ou lugares. Vê Conselhos, Frequência.": "Trains or seats are missing. See Advice, Frequency.",
+"Acharam o bilhete caro": "Found the ticket expensive",
+"Experimenta baixar o preço.": "Try lowering the price.",
+"Encontraram a estação cheia": "Found the station full",
+"Mais comboios, ou uma estação maior.": "More trains, or a bigger station.",
+"Ficaram sem caminho para o destino": "Lost their way to the destination",
+"A linha, o horário ou as paragens deixaram de servir.": "The line, the timetable or the stops no longer served them.",
+"Saíram para mudar de comboio": "Got off to change trains",
+"Desistiram à espera do segundo comboio": "Gave up waiting for the second train",
+"Ligação demorada, ou o segundo já vinha cheio.": "Slow connection, or the second one was already full.",
+"Chegaram ao destino": "Reached their destination",
+"Foram a pé de uma estação para outra": "Walked from one station to another",
+"Foram parar ao depósito": "Ended up at the depot",
+"Algo correu mal: o comboio recolheu com gente.": "Something went wrong: the train was put away with people on board.",
+"Retiradas numa intervenção": "Removed in an intervention",
+"Algo correu mal: o comboio ficou preso.": "Something went wrong: the train got stuck.",
+"Para onde foram as pessoas, por dia": "Where people went, per day",
+"O jogo devolve o bilhete a quem não chega ao destino, e quase sempre ainda paga uma compensação.": "The game refunds those who do not reach their destination, and almost always pays compensation too.",
+"Saíram para mudar": "Got off to change",
+"Desistiram à espera": "Gave up waiting",
+"Desistiram junta todos os que não chegaram ao destino. O separador Pessoas diz porquê.": "Gave up adds everyone who did not reach their destination. The People section says why.",
+"Devoluções": "Refunds",
+"O saldo não conta a compra do comboio.": "The balance does not include buying the train.",
+"Desistiram num transbordo": "Gave up at a connection",
+"Resultado no jogo: para onde foram as pessoas, transbordos que falham, lucro por linha e quando se paga cada comboio": "Results in the game: where people went, connections that fail, profit per line and when each train pays for itself",
+"Custo de circular": "Running costs",
+"O que fazer": "What to do",
+"Por dia": "Per day",
+"de saldo por dia, com as compras de comboios": "of balance per day, train purchases included",
+"Agulhas do mapa real no Quadro: as vias de cada estação, as de cada troço e as mudanças de linha, a partir de Criar no jogo": "Real map switches on the Board: the tracks of each station, those of each section and the crossovers, from Build in the game",
+"As vias que o Marcha faz no jogo seguem a curva do jogo, com as agulhas e as velocidades no sítio certo": "Tracks made by Marcha follow the game’s curve, with switches and speeds in the right place",
+"Vias dos teus mods: primeiro as que já usas, com a velocidade e o preço, e quanto custa a obra": "Tracks from your mods: the ones you already use first, with speed and price, and the cost of the work",
+"Os tempos no jogo contam com a velocidade verdadeira de cada via e com as curvas apertadas": "Times in the game count the real speed of each track and the tight curves",
+"Conselhos com o que o jogo mediu: onde os comboios já chegam cheios": "Advice with what the game measured: where trains already arrive full",
+"Nomes e vias": "Names and tracks",
+"contribuidores do OpenStreetMap": "OpenStreetMap contributors",
+"Agulhas do mapa real no Quadro": "Real map switches on the Board",
+"Agulhas do mapa real": "Real map switches",
+"Vias dos troços": "Section tracks",
+"O Quadro fica com as vias das estações, as vias de cada troço e as mudanças de linha que o mapa tem. Os números das vias são os das plataformas que vão para o jogo.": "The Board gets the station tracks, the tracks of each section and the crossovers the map has. Track numbers are those of the platforms that go to the game.",
+"Vias agora": "Tracks now",
+"No mapa": "On the map",
+"O número de vias já está certo: só entram as mudanças de linha.": "The number of tracks is already right: only the crossovers come in.",
+"Ficam como estão, porque o mapa dá menos vias do que o projeto:": "Left as they are, because the map has fewer tracks than the project:",
+"Levar para o Quadro": "Take to the Board",
+"O mapa não deu plataformas em nenhuma estação.": "The map gave no platforms at any station.",
+"As vias ficaram certas, mas nenhuma ponta de estação deu para descrever.": "The tracks are right, but no station end could be described.",
+"Para teres as agulhas do mapa real, procura primeiro as vias em NIMBY Rails, Criar no jogo. Para teres as de um jogo, abre-o em Jogo do NIMBY Rails.": "For real map switches, first find the tracks in NIMBY Rails, Build in the game. For those of a game, open it in NIMBY Rails game.",
+"Mostrar as outras": "Show the others",
+"Primeiro estão as que já usas neste jogo.": "The ones you already use in this game come first.",
+"O blueprint para os mods só leva as vias do jogo base. Com vias de mods, usa «Criar a cópia do jogo»: no jogo, podes guardá-las daí na tua coleção de blueprints.": "The blueprint for the mods folder only takes base game tracks. With mod tracks, use “Create the copy of the game”: in the game, you can save them from there to your blueprint collection.",
+"As agulhas do mapa real no Quadro": "Real map switches on the Board",
+"Agulhas do mapa": "Map switches",
+"Em Criar no jogo, escolhe as linhas e o mapa. Não precisas de ter o NIMBY Rails: o mapa do Marcha chega. «Faz por mim» traz a rede e o mapa inventados do Vale.": "In Build in the game, choose the lines and the map. You do not need NIMBY Rails: Marcha’s map is enough. “Do it for me” brings the made-up network and map of Vale.",
+"Ao fundo, carrega em Agulhas no Quadro. Três estações passam de 2 para 4 vias, e dois troços de via única para via dupla: é o que está no mapa.": "At the bottom, press Switches on the Board. Three stations go from 2 to 4 tracks, and two sections from single to double track: that is what the map has.",
+"Leva para o Quadro": "Take it to the Board",
+"Carrega em Levar para o Quadro. Um só Anular desfaz tudo, se não gostares.": "Press Take to the Board. A single Undo takes it all back if you do not like it.",
+"Vê as mudanças de linha": "See the crossovers",
+"Os traços inclinados são as mudanças. Um comboio só passa de uma via para a outra onde há um. Toca numa estação para acertares as vias dela.": "The slanted strokes are the crossovers. A train only changes track where there is one. Tap a station to adjust its tracks.",
+"Vê quem não passa": "See who cannot pass",
+"As Verificações avisam quando um comboio não chega à via que lhe deste. Aqui chegam todos.": "Checks warns you when a train cannot reach the track you gave it. Here they all can.",
+"Vê para onde foram": "See where they went",
+"Escolhe Pessoas. Está lá a razão de cada desistência. No exemplo, quase metade de quem muda de comboio desiste à espera do segundo.": "Choose People. It has the reason behind each person who gave up. In the example, almost half of those who change trains give up waiting for the second.",
+"Vê o lucro": "See the profit",
+"Em Linhas está o lucro de cada uma, dia a dia. Em Comboios, quantos dias faltam para cada um se pagar.": "Lines has the profit of each one, day by day. Trains says how many days each one still needs to pay for itself.",
+"Escolhe as vias": "Choose the tracks",
+"Em Que vias usar, carrega em Comboio para usares as dos teus mods. Primeiro vêm as que já tens no jogo. Em cada troço entra a mais barata que chega à velocidade do mapa, e o custo aparece por baixo. Se não escolheres, vão as do jogo.": "Under Which tracks to use, press Train to use those from your mods. The ones you already have in the game come first. Each stretch gets the cheapest one that reaches the map speed, and the cost appears below. If you choose none, the game’s own are used.",
 "Serviços: letras = nome, de-até": "Services: letters = name, from-to",
 "Séries: letras = séries": "Series: letters = series",
 "Mostrar a lista": "Show the list",
@@ -4319,6 +4470,10 @@ const EN_COM = [
 "The link has {} thousand characters. Some programs cut addresses this long; for a project like this it is better to send the .fpl file."
 ],
 [
+"O jogo mediu: {} dos comboios já chegam cheios às estações. Para levar toda a gente eram precisos cerca de {} vezes os lugares de hoje.",
+"The game measured it: {} of trains already arrive full at stations. To carry everyone you would need about {} times today's seats."
+],
+[
 "{}, {} e {}. No jogo, compra um comboio por turno e põe-no lá. Para mudar o horário daqui em diante, exporta-o no jogo e importa-o aqui.",
 "{}, {} and {}. In the game, buy one train per shift and put it there. To change the timetable from now on, export it in the game and import it here."
 ],
@@ -4385,6 +4540,10 @@ const EN_COM = [
 [
 "O comboio de referência passa a ser o {}. Sem contar as paragens, a viagem demora {}, em vez de {}.",
 "The reference train becomes {}. Without the stops, the trip takes {}, instead of {}."
+],
+[
+"São {} de quem mudou de comboio. Esperaram pelo segundo e não couberam, ou ele demorou demais.",
+"That is {} of those who changed trains. They waited for the second one and did not fit, or it took too long."
 ],
 [
 "{}: {} linhas, {} com comboios. Já estão escolhidas as que têm comboios. Entram no projeto aberto.",
@@ -4461,6 +4620,10 @@ const EN_COM = [
 [
 "Anda-se a {} km/h, quando o normal desse serviço é {}. Perdem-se {} minutos por dia.",
 "Trains run at {} km/h, when the normal speed of that service is {}. {} minutes are lost per day."
+],
+[
+"Este jogo não tem a via «{}»{}. Ativa o mod no jogo e grava, ou escolhe outra via.",
+"This game does not have the track “{}”{}. Enable the mod in the game and save, or choose another track."
 ],
 [
 "{} faz parte de {}, à mesma hora. Fica guardado, mas não conta para os conflitos.",
@@ -4737,6 +4900,10 @@ const EN_COM = [
 [
 "O {} espera {} min. No dia todo: {} min de atraso, o melhor.",
 "{} waits {} min. Over the whole day: {} min of delay, the best."
+],
+[
+"Um comboio novo a render o mesmo paga-se em cerca de {}.",
+"A new train earning the same pays for itself in about {}."
 ],
 [
 "tiro {} estações sem linha, sem quilómetro ou repetidas",
@@ -5301,6 +5468,10 @@ const EN_COM = [
 [
 "Os comboios desta linha começam em {}.",
 "The trains of this line start at {}."
+],
+[
+"de devoluções por dia, {} dos bilhetes",
+"in refunds per day, {} of ticket income"
 ],
 [
 "{} noutros percursos ou noutros dias.",
@@ -6179,6 +6350,10 @@ const EN_COM = [
 "{} belongs to another company."
 ],
 [
+"Mudanças de linha em {}.",
+"Crossovers at {}."
+],
+[
 "Positiva se sobe para {}",
 "Positive if it climbs towards {}"
 ],
@@ -6729,6 +6904,10 @@ const EN_COM = [
 [
 "{} fica {} parado em {}",
 "{} stays idle for {} at {}"
+],
+[
+"Cerca de {} em vias",
+"About {} in track"
 ],
 [
 "Número {} repetido",
@@ -7423,6 +7602,14 @@ const EN_COM = [
 "{}{}. © {}, ODbL."
 ],
 [
+"Vias para: {}",
+"Tracks for: {}"
+],
+[
+", do mod «{}»",
+", from the mod “{}”"
+],
+[
 "Partidas, {}.",
 "Departures, {}."
 ],
@@ -7659,6 +7846,10 @@ const EN_COM = [
 "{} of {} mods"
 ],
 [
+"Total de {}",
+"Total of {}"
+],
+[
 "Veículo {}",
 "Vehicle {}"
 ],
@@ -7761,6 +7952,14 @@ const EN_COM = [
 [
 "{} de nome",
 "{} name"
+],
+[
+"{} por dia",
+"{} per day"
+],
+[
+", de {} a {}",
+", from {} to {}"
 ],
 [
 "{} e mais {}",
@@ -8021,6 +8220,10 @@ const EN_COM = [
 [
 "De {}",
 "From {}"
+],
+[
+"em {}",
+"at {}"
 ],
 [
 "{} e {}",
